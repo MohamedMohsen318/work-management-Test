@@ -1,0 +1,60 @@
+name: Feature request
+description: Suggest a change or a new part of the app.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve
+      description: Describe the situation where the app is missing something, not the solution yet.
+      placeholder: When a sprint closes, I cannot see which tickets were moved out of it.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you suggest
+      description: What should the app do instead? Keep it to one change.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of the app
+      options:
+        - Login and accounts
+        - Roles and permissions
+        - Dashboard
+        - Tickets
+        - Tasks
+        - Backlog
+        - Sprints
+        - Comments and attachments
+        - Notifications
+        - Search
+        - Reports and export
+        - Public customer page
+        - Something else
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What else you considered
+      description: Other ways to solve it, and why you think this one is better.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send
+      options:
+        - label: I searched the open issues and this is not already there.
+          required: true
+        - label: I am willing to open a pull request for this.
+          required: false

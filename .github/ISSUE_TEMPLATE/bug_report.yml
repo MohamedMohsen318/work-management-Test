@@ -1,0 +1,87 @@
+name: Bug report
+description: Something in the app does not work as it should.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please do not paste passwords or other people's data.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did you do, and what did the app do instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Sign in as a project manager
+        2. Open a ticket and change its status
+        3. Reload the page
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of the app
+      options:
+        - Login and accounts
+        - Roles and permissions
+        - Dashboard
+        - Tickets
+        - Tasks
+        - Backlog
+        - Sprints
+        - Comments and attachments
+        - Notifications
+        - Search
+        - Reports and export
+        - Public customer page
+        - Something else
+    validations:
+      required: true
+
+  - type: dropdown
+    id: role
+    attributes:
+      label: Signed in as
+      options:
+        - Admin
+        - Project manager
+        - Member
+        - Client
+        - Not signed in
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: PHP version, database, browser, and whether this is a local install or the demo.
+      placeholder: PHP 8.2, MySQL 8.0, Chrome 131, local
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error message or log
+      description: The message from the browser or from storage/logs/laravel.log, with anything private removed.
+      render: shell
+    validations:
+      required: false
