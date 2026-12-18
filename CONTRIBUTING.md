@@ -26,7 +26,7 @@ To use MySQL instead, create an empty database, set the `DB_*` values in `.env`,
 
 ```powershell
 vendor/bin/pint --test
-vendor/bin/phpstan analyse
+vendor/bin/phpstan analyse --memory-limit=512M
 php vendor/bin/phpunit
 ```
 
@@ -58,3 +58,18 @@ Every change goes through a pull request, mine included. Nothing is pushed to `m
 5. I merge with a merge commit and delete the branch.
 
 If a change touches a page, add a before and after screenshot.
+
+## Versioning
+
+Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html), written as `MAJOR.MINOR.PATCH`.
+
+- `MAJOR` changes when a release breaks something a user relies on: a route removed, a permission tightened, a stored format that no longer matches.
+- `MINOR` changes when functionality is added and everything that worked still works.
+- `PATCH` changes for a fix that adds no functionality.
+
+The rules:
+
+- A version is a git tag on `main`, written `v1.4.2`, created after the pull request that completes the release is merged. Never on a branch, never moved, never reused.
+- Every tag gets its section in [CHANGELOG.md](CHANGELOG.md) in the same pull request, and the date in that file is the tag date.
+- Until the first release the work is unreleased and lives under `[Unreleased]`. The first tag will be `v1.0.0`, when the system is deployed.
+- A tag is never created without an explicit decision from me. Until then a change ships as a merge to `main` and nothing more.

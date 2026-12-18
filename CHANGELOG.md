@@ -1,0 +1,20 @@
+# Changelog
+
+All notable changes to this project are recorded here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+No version is tagged yet, so everything sits under Unreleased. The first tag will be v1.0.0, when the system is deployed. The rule for versions is in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
+
+## [Unreleased]
+
+### Added
+
+- A fresh Laravel 12 application with the default migrations and the two example tests.
+- Continuous integration: Pint, PHPStan with Larastan at level 5, and PHPUnit on PHP 8.2 and 8.3 against MySQL 8.0.
+- Issue forms, a pull request template, CONTRIBUTING.md and SECURITY.md.
+- AGENTS.md with the rules for working in this repository.
+- A versioning section in CONTRIBUTING.md and this changelog.
+
+### Changed
+
+- README.md replaced with a project README.
+- The test suite runs against the `work_management_test` database, the way CI does.
