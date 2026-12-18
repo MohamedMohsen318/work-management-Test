@@ -13,6 +13,7 @@ No version is tagged yet, so everything sits under Unreleased. The first tag wil
 - Issue forms, a pull request template, CONTRIBUTING.md and SECURITY.md.
 - AGENTS.md with the rules for working in this repository.
 - A versioning section in CONTRIBUTING.md and this changelog.
+- A login page in Arabic with validation, rate limiting and a logout route, a seeded admin account, and the tests that cover them.
 
 ### Changed
 
