@@ -17,7 +17,7 @@ class TranslationStorageTest extends TestCase
     {
         parent::setUp();
 
-        config(['app.locale' => 'ar', 'app.fallback_locale' => 'en']);
+        config(['app.locale' => 'ar', 'app.fallback_locale' => 'ar']);
 
         $this->ticket = Ticket::create([
             'number' => 1,
@@ -76,11 +76,22 @@ class TranslationStorageTest extends TestCase
     {
         $this->ticket->setTranslation('en', ['title' => 'The invoice is not saved']);
 
+        config(['app.fallback_locale' => 'en']);
         app()->setLocale('fr');
 
         $this->assertSame('The invoice is not saved', $this->ticket->translated('title'));
 
+        config(['app.fallback_locale' => 'ar']);
         app()->setLocale('ar');
+
+        $this->assertSame('الفاتورة لا تُحفظ عند إضافة خصم', $this->ticket->translated('title'));
+    }
+
+    public function test_a_reader_without_a_translation_gets_the_column(): void
+    {
+        $this->ticket->setTranslation('en', ['title' => 'The invoice is not saved']);
+
+        app()->setLocale('fr');
 
         $this->assertSame('الفاتورة لا تُحفظ عند إضافة خصم', $this->ticket->translated('title'));
     }

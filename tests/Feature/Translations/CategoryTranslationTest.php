@@ -18,7 +18,7 @@ class CategoryTranslationTest extends TestCase
     {
         parent::setUp();
 
-        config(['app.locale' => 'ar', 'app.fallback_locale' => 'en']);
+        config(['app.locale' => 'ar', 'app.fallback_locale' => 'ar']);
 
         $this->seed(RoleSeeder::class);
         $this->seed(CategorySeeder::class);

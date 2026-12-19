@@ -35,27 +35,22 @@ trait HasTranslationsTrait
     }
 
     /**
-     * What a reader of one locale should see. The base column holds the language
-     * the record was written in, so a reader of that language gets it straight
-     * away; a reader of another language gets their own translation, then the
-     * configured fallback, then the base column. No accessor shadows a column:
-     * $model->title is still the column, and this method is how a translation is
-     * asked for.
+     * What a reader of one locale should see: their own translation, then the
+     * configured fallback locale, then the base column. The fallback is the
+     * language the columns are written in, which is why it is the same as the
+     * app's own locale: a reader of another language falls back to the wording
+     * the record was written in, never to a blank.
+     *
+     * No accessor shadows a column: $model->title is still the column, and this
+     * method is how a translation is asked for.
      */
     public function translated(string $field, ?string $locale = null): mixed
     {
         $locale ??= app()->getLocale();
 
-        if ($locale !== (string) config('app.locale')) {
-            $value = $this->translationValue($field, $locale)
-                ?? $this->translationValue($field, (string) config('app.fallback_locale'));
-
-            if ($value !== null) {
-                return $value;
-            }
-        }
-
-        return $this->getAttribute($field);
+        return $this->translationValue($field, $locale)
+            ?? $this->translationValue($field, (string) config('app.fallback_locale'))
+            ?? $this->getAttribute($field);
     }
 
     /**
