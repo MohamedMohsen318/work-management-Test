@@ -40,3 +40,5 @@ No version is tagged yet, so everything sits under Unreleased. The first tag wil
 - The ticket seeder takes the creator from `ADMIN_EMAIL` instead of a fixed address.
 - The assignee picker and its validation agree: only a user who holds a role can be assigned, and a member no longer runs the assignee query to see a filter they do not get.
 - A ticket the user may not see answers 404 instead of 403, so the response does not reveal which ids exist.
+- Deleting a user keeps the tickets they created instead of deleting them with them: the creator becomes null, and the ticket page shows غير معروف in its place.
+- Creating a ticket tries the number again when two creates read the same max(number), so a race ends in the next number instead of a duplicate key error.
