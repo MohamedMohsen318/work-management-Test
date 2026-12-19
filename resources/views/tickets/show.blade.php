@@ -2,8 +2,12 @@
     <section class="panel">
         <div class="detail-head">
             <div>
-                <h2>#{{ $ticket->number }} {{ $ticket->title }}</h2>
+                <h2>#{{ $ticket->number }} {{ $ticket->translated('title') }}</h2>
                 <p class="muted">أنشأها {{ $ticket->creator?->name ?? 'غير معروف' }}</p>
+
+                @if ($ticket->description)
+                    <p class="muted">{{ $ticket->translated('description') }}</p>
+                @endif
             </div>
 
             <a href="{{ route('tickets.index') }}" class="link">رجوع إلى القائمة</a>
@@ -27,7 +31,7 @@
 
             <div class="meta-item">
                 <dt>التصنيف</dt>
-                <dd>{{ $ticket->category?->name ?? 'بدون تصنيف' }}</dd>
+                <dd>{{ $ticket->category?->translated('name') ?? 'بدون تصنيف' }}</dd>
             </div>
 
             <div class="meta-item">

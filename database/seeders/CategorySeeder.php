@@ -9,21 +9,25 @@ class CategorySeeder extends Seeder
 {
     public function run(): void
     {
-        foreach ($this->names() as $name) {
-            Category::updateOrCreate(['name' => $name]);
+        foreach ($this->names() as $name => $english) {
+            $category = Category::updateOrCreate(['name' => $name]);
+
+            $category->setTranslation('en', ['name' => $english]);
         }
     }
 
     /**
-     * @return array<int, string>
+     * The Arabic name the app writes, and the English wording beside it.
+     *
+     * @return array<string, string>
      */
     private function names(): array
     {
         return [
-            'دعم فني',
-            'تطوير',
-            'صيانة',
-            'استشارة',
+            'دعم فني' => 'Technical support',
+            'تطوير' => 'Development',
+            'صيانة' => 'Maintenance',
+            'استشارة' => 'Consulting',
         ];
     }
 }

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Traits\HasMediaTrait;
+use App\Models\Traits\HasTranslationsTrait;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -10,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Ticket extends Model
 {
     use HasMediaTrait;
+    use HasTranslationsTrait;
 
     public const STATUS_OPEN = 'open';
 
@@ -40,6 +42,7 @@ class Ticket extends Model
     protected $fillable = [
         'number',
         'title',
+        'description',
         'category_id',
         'status',
         'priority',

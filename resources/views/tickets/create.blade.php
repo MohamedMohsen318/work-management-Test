@@ -16,6 +16,14 @@
                 @enderror
             </div>
 
+            <div class="field field-wide">
+                <label for="description">الوصف</label>
+                <textarea id="description" name="description" rows="4">{{ old('description') }}</textarea>
+                @error('description')
+                    <span class="field-error">{{ $message }}</span>
+                @enderror
+            </div>
+
             <div class="field">
                 <label for="status">الحالة</label>
                 <select id="status" name="status">
@@ -45,7 +53,7 @@
                 <select id="category_id" name="category_id">
                     <option value="">بدون تصنيف</option>
                     @foreach ($categories as $category)
-                        <option value="{{ $category->id }}" @selected((string) old('category_id') === (string) $category->id)>{{ $category->name }}</option>
+                        <option value="{{ $category->id }}" @selected((string) old('category_id') === (string) $category->id)>{{ $category->translated('name') }}</option>
                     @endforeach
                 </select>
                 @error('category_id')
@@ -72,6 +80,22 @@
                 <label for="due_date">الاستحقاق</label>
                 <input id="due_date" type="date" name="due_date" value="{{ old('due_date') }}">
                 @error('due_date')
+                    <span class="field-error">{{ $message }}</span>
+                @enderror
+            </div>
+
+            <div class="field field-wide">
+                <label for="title_en">العنوان بالإنجليزية</label>
+                <input id="title_en" type="text" name="title_en" value="{{ old('title_en') }}" maxlength="255" dir="ltr">
+                @error('title_en')
+                    <span class="field-error">{{ $message }}</span>
+                @enderror
+            </div>
+
+            <div class="field field-wide">
+                <label for="description_en">الوصف بالإنجليزية</label>
+                <textarea id="description_en" name="description_en" rows="4" dir="ltr">{{ old('description_en') }}</textarea>
+                @error('description_en')
                     <span class="field-error">{{ $message }}</span>
                 @enderror
             </div>
