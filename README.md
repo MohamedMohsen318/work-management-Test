@@ -38,6 +38,29 @@ The first `migrate` offers to create `database/database.sqlite`; answer yes. The
 
 To use MySQL instead, create an empty database, set the `DB_*` values in `.env`, and run `php artisan migrate` again.
 
+## Seed the database
+
+```powershell
+php artisan db:seed
+```
+
+The seed always creates the three roles, the four categories and one admin. In `local` and `testing` it also creates a project manager, a member and fifty sample tickets. Production never gets the demo accounts or the sample tickets.
+
+### The first admin
+
+The admin seeder creates one account, once. Put its address and password in `.env` before seeding:
+
+```
+ADMIN_EMAIL=you@example.com
+ADMIN_PASSWORD=a-long-password-only-you-know
+```
+
+On a server, seed with `php artisan db:seed --force`, because Laravel asks for confirmation in production.
+
+- Outside `local` and `testing`, `ADMIN_PASSWORD` is required to create the account, and the seed stops without it. Only local work and the tests fall back to a known password.
+- The seeder never changes an account that already exists. Seeding again keeps the password, so you can remove `ADMIN_PASSWORD` from `.env` after the first run.
+- If `ADMIN_EMAIL` belongs to an account that is not an admin, the seed stops instead of promoting it. Use a new address, or give that account the admin role yourself.
+
 ## The three gates
 
 ```powershell
