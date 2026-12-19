@@ -156,12 +156,18 @@ class Ticket extends Model
     {
         $term = trim($term);
 
+        if (str_starts_with($term, '#') && strlen($term) > 1) {
+            $term = substr($term, 1);
+        }
+
+        $pattern = '%'.addcslashes($term, '%_\\').'%';
+
         if (ctype_digit($term)) {
-            return $query->where(function (Builder $query) use ($term) {
-                $query->where('number', (int) $term)->orWhere('title', 'like', '%'.$term.'%');
+            return $query->where(function (Builder $query) use ($term, $pattern) {
+                $query->where('number', (int) $term)->orWhere('title', 'like', $pattern);
             });
         }
 
-        return $query->where('title', 'like', '%'.$term.'%');
+        return $query->where('title', 'like', $pattern);
     }
 }
