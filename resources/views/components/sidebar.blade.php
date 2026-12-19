@@ -5,16 +5,16 @@
     </div>
 
     <nav class="nav" aria-label="القائمة الرئيسية">
-        <a href="{{ route('home') }}" class="nav-item {{ request()->routeIs('home') ? 'active' : '' }}">
+        <a href="{{ route('home') }}" @class(['nav-item', 'active' => request()->routeIs('home')])@if (request()->routeIs('home')) aria-current="page"@endif>
             لوحة التحكم
         </a>
 
-        <a href="{{ route('tickets.index') }}" class="nav-item {{ request()->routeIs('tickets.*') ? 'active' : '' }}">
+        <a href="{{ route('tickets.index') }}" @class(['nav-item', 'active' => request()->routeIs('tickets.*')])@if (request()->routeIs('tickets.*')) aria-current="page"@endif>
             التذاكر
         </a>
 
         @can('viewAny', App\Models\User::class)
-            <a href="{{ route('admin.users.index') }}" class="nav-item {{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
+            <a href="{{ route('admin.users.index') }}" @class(['nav-item', 'active' => request()->routeIs('admin.users.*')])@if (request()->routeIs('admin.users.*')) aria-current="page"@endif>
                 المستخدمون
             </a>
         @endcan

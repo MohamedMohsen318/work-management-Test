@@ -45,7 +45,7 @@
     <section class="panel">
         <nav class="tabs" aria-label="أقسام التذكرة">
             @foreach ($tabs as $key => $content)
-                <a class="tab {{ $current === $key ? 'active' : '' }}" href="{{ route('tickets.show', ['ticket' => $ticket, 'tab' => $key]) }}">{{ $content['label'] }}</a>
+                <a @class(['tab', 'active' => $current === $key])@if ($current === $key) aria-current="page"@endif href="{{ route('tickets.show', ['ticket' => $ticket, 'tab' => $key]) }}">{{ $content['label'] }}</a>
             @endforeach
         </nav>
 

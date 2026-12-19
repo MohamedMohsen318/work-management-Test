@@ -58,12 +58,12 @@
             <table class="table">
                 <thead>
                     <tr>
-                        <th>الرقم</th>
-                        <th>العنوان</th>
-                        <th>الحالة</th>
-                        <th>الأولوية</th>
-                        <th>المسؤول</th>
-                        <th>الاستحقاق</th>
+                        <th scope="col">الرقم</th>
+                        <th scope="col">العنوان</th>
+                        <th scope="col">الحالة</th>
+                        <th scope="col">الأولوية</th>
+                        <th scope="col">المسؤول</th>
+                        <th scope="col">الاستحقاق</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -88,7 +88,7 @@
         </div>
 
         @if ($tickets->hasPages())
-            <nav class="pager">
+            <nav class="pager" aria-label="ترقيم الصفحات">
                 @if ($tickets->onFirstPage())
                     <span class="pager-item disabled">السابق</span>
                 @else
