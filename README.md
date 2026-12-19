@@ -6,7 +6,7 @@ I am building it in the open as a portfolio project, one issue and one pull requ
 
 ## Status
 
-Early. The repository today has a login page, roles, the app shell, the tickets list, its create form and the ticket page: the framework skeleton, the login and logout routes, three roles with a role-based menu, an admin-only users page behind a policy, a dashboard with live counts and an empty state, a tickets table with filters, search and pagination, a create form that numbers each ticket inside a transaction, a ticket page with its own tabs, one shared layout every page uses, a seeded account for each role, the tests that cover them, continuous integration and the repository files. There is no task and no sprint yet. I keep this section honest as the work lands, so read the roadmap as the plan, not as a description of what exists.
+Early. What exists today: a login page and logout, three roles with a role-based menu, one shared layout every page uses, an admin-only users page behind a policy, a dashboard that shows the tickets a person may see with a count per status and the five newest, a tickets table with filters, search and pagination, a create form that saves a category and numbers each ticket inside a transaction, and a ticket page with its own tabs. One rule decides who sees what: an admin and a project manager see every ticket, a member sees only the tickets assigned to them. The seed gives each role an account, the pages have tests, and continuous integration runs the three gates. There is no task and no sprint yet. I keep this section honest as the work lands, so read the roadmap as the plan, not as a description of what exists.
 
 ## Who it is for
 

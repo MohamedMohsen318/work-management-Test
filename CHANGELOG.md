@@ -21,12 +21,15 @@ No version is tagged yet, so everything sits under Unreleased. The first tag wil
 - A ticket page with the ticket data, its assignee, creator and category, tabs for activity, tasks and attachments that each show a deliberate empty state, a view rule that keeps a member to their own ticket, and the tests that cover them.
 - A category on the create form, saved with the ticket, with بدون تصنيف as the empty choice.
 - A dashboard that shows the tickets the current user may see: a count per status from one grouped query, the five newest tickets, and the user, role and admin counts only for someone who may see users. The member greeting panel stands only while there is nothing to show.
+- A script that stops the create form being sent twice: the first submit disables its button and gives it a label that says it is saving.
+- The current menu item and the current ticket tab marked with `aria-current`, scoped table headers, a label on the pager, and an error alert beside the status alert.
 
 ### Changed
 
 - README.md replaced with a project README.
 - The test suite runs against the `work_management_test` database, the way CI does.
 - The ticket list asks three separate role questions instead of one, and the roles of a user are read once per request instead of once per question.
+- The stylesheet writes the sidebar edge and the table alignment in logical properties, and its three button rules are one.
 
 ### Fixed
 
