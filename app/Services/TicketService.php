@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Ticket;
+use App\Models\TicketCounter;
 use App\Models\User;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
@@ -98,19 +99,33 @@ class TicketService
     }
 
     /**
-     * The number this create takes. The locking read holds the row it read, but on
-     * an empty table there is no row to hold, so two creates can read the same
-     * maximum; the unique index is what settles that.
+     * The number this create takes. It is read from the counter row and the row is
+     * held until the transaction ends, so two creates take turns instead of reading
+     * the same value. The number comes from the counter, not from the highest row
+     * in the tickets table, so a deleted ticket does not give its number back.
      */
     protected function nextNumber(): int
     {
-        return (int) Ticket::query()->lockForUpdate()->max('number') + 1;
+        $counter = TicketCounter::query()->orderBy('id')->lockForUpdate()->first();
+
+        if ($counter === null) {
+            TicketCounter::syncWithTickets();
+
+            $counter = TicketCounter::query()->orderBy('id')->lockForUpdate()->firstOrFail();
+        }
+
+        $number = (int) $counter->next_number;
+
+        $counter->update(['next_number' => $number + 1]);
+
+        return $number;
     }
 
     /**
-     * A lost race arrives as a duplicate on the number from the unique index, or as
-     * a deadlock when two creates hold the read. Nothing else is tried again: a
-     * foreign key or any other integrity error is a real failure and is raised.
+     * A lost race arrives as a deadlock or a lock wait timeout when two creates want
+     * the counter row, and as a duplicate on the number if a number ever comes from
+     * somewhere other than the counter. Nothing else is tried again: a foreign key
+     * or any other integrity error is a real failure and is raised.
      */
     private function lostTheRace(QueryException $exception): bool
     {

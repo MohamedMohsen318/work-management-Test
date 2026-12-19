@@ -5,9 +5,9 @@ namespace Tests\Support;
 use App\Services\TicketService;
 
 /**
- * Reads the number once before another create commits its own, which is what a
- * race on an empty table looks like: the first insert meets the unique index and
- * the retry reads the number again.
+ * Answers with a number that a row already took, the way a number written outside
+ * the counter does: the first insert meets the unique index and the retry reads
+ * the counter again.
  */
 class StaleNumberOnceTicketService extends TicketService
 {

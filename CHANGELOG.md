@@ -34,6 +34,7 @@ No version is tagged yet, so everything sits under Unreleased. The first tag wil
 - A ticket's files are served through a route that runs the ticket policy, on a private disk, so a file URL no longer downloads for someone who cannot see the ticket.
 - The attachment form checks the upload policy before it validates, so a ticket the user may not see answers 404 instead of validation errors.
 - Storing a file drops the loaded media relation, so a file that was just stored is the one the model sees.
+- A ticket's number now comes from a counter row that the create locks, so two creates take turns instead of both reading the highest number. A number that was handed out stays spent: deleting the newest ticket no longer gives its number back, so the numbers can have gaps.
 
 ### Fixed
 

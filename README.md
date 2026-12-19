@@ -104,7 +104,7 @@ php vendor/bin/phpunit
 Each phase is its own issue and pull request.
 
 - Accounts: login, roles, a role-based menu, the app shell and the dashboard
-- Tickets: the list, creating one with a gapless number, the details page, and the status rules in one place
+- Tickets: the list, creating one with a number that is never handed out twice, the details page, and the status rules in one place
 - Work: comments and attachments, an activity timeline, tasks, backlog ordering, sprints that close safely
 - Finding things: notifications, search, reports and export
 - The customer page, users and team scoping, Arabic and English with RTL
