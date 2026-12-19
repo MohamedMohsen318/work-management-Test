@@ -9,17 +9,18 @@ class TicketPolicy
 {
     public function create(User $user): bool
     {
-        return true;
+        return $user->mayUseTickets();
     }
 
     public function viewAny(User $user): bool
     {
-        return true;
+        return $user->mayUseTickets();
     }
 
     public function view(User $user, Ticket $ticket): bool
     {
-        return $user->canSeeAllTickets() || $ticket->assignee_id === $user->id;
+        return $user->mayUseTickets()
+            && ($user->canSeeAllTickets() || $ticket->assignee_id === $user->id);
     }
 
     /**

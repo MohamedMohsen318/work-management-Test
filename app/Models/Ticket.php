@@ -127,6 +127,10 @@ class Ticket extends Model
      */
     public function scopeVisibleTo(Builder $query, User $user): Builder
     {
+        if (! $user->mayUseTickets()) {
+            return $query->whereRaw('1 = 0');
+        }
+
         if ($user->canSeeAllTickets()) {
             return $query;
         }
