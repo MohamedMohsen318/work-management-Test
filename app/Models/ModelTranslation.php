@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 class ModelTranslation extends Model
 {
@@ -27,14 +26,6 @@ class ModelTranslation extends Model
         return [
             'content' => 'array',
         ];
-    }
-
-    /**
-     * @return MorphTo<Model, $this>
-     */
-    public function model(): MorphTo
-    {
-        return $this->morphTo();
     }
 
     /**
