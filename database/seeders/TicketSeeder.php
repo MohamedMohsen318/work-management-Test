@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Category;
 use App\Models\Ticket;
+use App\Models\TicketCounter;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use RuntimeException;
@@ -21,8 +22,11 @@ class TicketSeeder extends Seeder
         $statuses = array_keys(Ticket::statuses());
         $priorities = array_keys(Ticket::priorities());
 
+        $highest = 0;
+
         foreach ($this->titles() as $index => $title) {
             $number = $index + 1;
+            $highest = $number;
 
             Ticket::updateOrCreate(
                 ['number' => $number],
@@ -37,6 +41,8 @@ class TicketSeeder extends Seeder
                 ],
             );
         }
+
+        TicketCounter::advancePast($highest);
     }
 
     /**
