@@ -47,29 +47,6 @@ fix: count only open tasks as overdue
 
 Types: `feat`, `fix`, `docs`, `test`, `refactor`, `ci`, `chore`, `build`, `style`. One commit per logical step.
 
-## Working with AI assistants
-
-AI coding assistants are used in this project. A change made with one follows
-the same rules as any other change.
-
-- Say in the pull request when an assistant wrote or substantially shaped the
-  change. The author still reviews it and answers for it.
-- Run the three gates yourself and put the output in the pull request. An
-  assistant's claim that they pass is not evidence.
-- Fix the cause, never the gate: do not lower the Larastan level, do not add
-  ignore rules to `phpstan.neon`, and do not skip or delete a test to get green.
-- A failing test is a finding. Never edit a test so that it passes: if a test
-  asserts the wrong thing, say so and propose the fix in the pull request.
-  A new feature arrives with tests, and a bug fix arrives with a test that
-  failed before the fix.
-- Do not add a dependency, a service or a config flag without saying in the
-  pull request what it is for.
-- Never commit `.env`, keys, tokens or anything from `vendor/` or `storage/`.
-- Keep the Status section of the README true: it describes what exists, not
-  what is planned.
-- Comments explain why, not what. No commented-out code.
-- Never force push, and never rewrite a branch someone else may have pulled.
-
 ## Pull requests
 
 Every change goes through a pull request, mine included. Nothing is pushed to `main` directly.
