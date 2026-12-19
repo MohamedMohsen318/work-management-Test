@@ -8,20 +8,56 @@
     @endcan
 
     @cannot('viewAny', App\Models\User::class)
-        <section class="panel">
-            <h2>أهلًا {{ auth()->user()->name }}</h2>
-            <p class="muted">مساحة عملك ستظهر هنا أول ما تبدأ التذاكر والمهام.</p>
-        </section>
+        @if ($ticketTotal === 0)
+            <section class="panel">
+                <h2>أهلًا {{ auth()->user()->name }}</h2>
+                <p class="muted">مساحة عملك ستظهر هنا أول ما تبدأ التذاكر والمهام.</p>
+            </section>
+        @endif
     @endcannot
 
     <section class="panel">
         <div class="panel-head">
             <h2>التذاكر</h2>
+            <div class="panel-actions">
+                <a href="{{ route('tickets.index') }}" class="link">كل التذاكر</a>
+            </div>
         </div>
 
-        <x-empty-state
-            title="لا توجد تذاكر بعد"
-            description="أول ما تُضاف تذاكر، ستجد هنا آخر ما تحرّك عليها. النظام ما زال في بدايته."
-        />
+        @if ($ticketTotal === 0)
+            <x-empty-state
+                title="لا توجد تذاكر بعد"
+                description="أول ما تُضاف تذاكر، ستجد هنا آخر ما تحرّك عليها. النظام ما زال في بدايته."
+            />
+        @else
+            <section class="stats">
+                @foreach ($statusCounts as $status => $row)
+                    <x-stat-card :label="$row['label']" :value="$row['count']" />
+                @endforeach
+            </section>
+
+            <div class="table-wrap">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>الرقم</th>
+                            <th>العنوان</th>
+                            <th>الحالة</th>
+                            <th>المسؤول</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($latestTickets as $ticket)
+                            <tr>
+                                <td class="ltr"><a href="{{ route('tickets.show', $ticket) }}" class="ticket-link">#{{ $ticket->number }}</a></td>
+                                <td>{{ $ticket->title }}</td>
+                                <td><span class="badge {{ $ticket->status }}">{{ $ticket->statusLabel() }}</span></td>
+                                <td>{{ $ticket->assignee?->name ?? 'بدون مسؤول' }}</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        @endif
     </section>
 </x-layouts.app>
