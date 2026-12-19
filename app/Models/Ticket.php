@@ -30,6 +30,7 @@ class Ticket extends Model
     protected $fillable = [
         'number',
         'title',
+        'category_id',
         'status',
         'priority',
         'assignee_id',
@@ -81,6 +82,14 @@ class Ticket extends Model
     public function priorityLabel(): string
     {
         return self::priorities()[$this->priority] ?? $this->priority;
+    }
+
+    /**
+     * @return BelongsTo<Category, $this>
+     */
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(Category::class);
     }
 
     /**
