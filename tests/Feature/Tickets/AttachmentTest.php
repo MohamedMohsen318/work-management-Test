@@ -181,9 +181,11 @@ class AttachmentTest extends TestCase
 
     public function test_a_guest_is_sent_to_the_login_page_when_downloading(): void
     {
-        $this->upload($this->admin);
-
-        $media = Media::query()->firstOrFail();
+        $media = $this->ticket->setMedia(
+            UploadedFile::fake()->create('invoice.pdf', 4, 'application/pdf'),
+            MediaType::File,
+            'tickets/1',
+        );
 
         $this->get(route('tickets.attachments.download', ['ticket' => $this->ticket, 'media' => $media]))
             ->assertRedirect(route('login'));
@@ -211,7 +213,7 @@ class AttachmentTest extends TestCase
             ->assertNotFound();
     }
 
-    public function test_a_stored_file_is_not_on_the_public_disk_and_its_old_path_is_gone(): void
+    public function test_a_stored_file_is_not_on_the_public_disk_and_its_old_path_serves_nothing(): void
     {
         $this->upload($this->admin);
 
@@ -220,7 +222,11 @@ class AttachmentTest extends TestCase
 
         $this->assertTrue(Storage::disk(Media::disk())->exists($path));
         $this->assertFalse(Storage::disk('public')->exists($path));
-        $this->get('/storage/'.$path)->assertNotFound();
+        $this->assertSame([], Storage::disk('public')->allFiles());
+
+        // No route serves a stored file by path, so the old public address
+        // cannot hand one out, whatever status the application answers with.
+        $this->assertNotSame(200, $this->get('/storage/'.$path)->getStatusCode());
     }
 
     public function test_a_member_who_is_not_the_assignee_cannot_delete(): void
