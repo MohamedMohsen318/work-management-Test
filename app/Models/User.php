@@ -4,6 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -36,6 +37,11 @@ class User extends Authenticatable
     ];
 
     /**
+     * @var array<int, string>|null
+     */
+    private ?array $roleNames = null;
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>
@@ -56,9 +62,17 @@ class User extends Authenticatable
         return $this->belongsToMany(Role::class)->withTimestamps();
     }
 
+    /**
+     * @return array<int, string>
+     */
+    public function roleNames(): array
+    {
+        return $this->roleNames ??= $this->roles()->pluck('name')->all();
+    }
+
     public function hasRole(string $role): bool
     {
-        return $this->roles()->where('name', $role)->exists();
+        return in_array($role, $this->roleNames(), true);
     }
 
     /**
@@ -66,7 +80,7 @@ class User extends Authenticatable
      */
     public function hasAnyRole(array $roles): bool
     {
-        return $this->roles()->whereIn('name', $roles)->exists();
+        return array_intersect($roles, $this->roleNames()) !== [];
     }
 
     public function assignRole(string $role): void
@@ -74,10 +88,40 @@ class User extends Authenticatable
         $this->roles()->syncWithoutDetaching(
             Role::where('name', $role)->firstOrFail()
         );
+
+        $this->roleNames = null;
     }
 
+    /**
+     * Who may see every ticket, not only the ones assigned to them.
+     */
     public function canSeeAllTickets(): bool
     {
         return $this->hasAnyRole([Role::ADMIN, Role::PROJECT_MANAGER]);
+    }
+
+    /**
+     * Who may choose the assignee of a ticket.
+     */
+    public function canAssignTickets(): bool
+    {
+        return $this->hasAnyRole([Role::ADMIN, Role::PROJECT_MANAGER]);
+    }
+
+    /**
+     * Who may narrow the ticket list by assignee.
+     */
+    public function canFilterByAssignee(): bool
+    {
+        return $this->hasAnyRole([Role::ADMIN, Role::PROJECT_MANAGER]);
+    }
+
+    /**
+     * @param  Builder<User>  $query
+     * @return Builder<User>
+     */
+    public function scopeAssignable(Builder $query): Builder
+    {
+        return $query->whereHas('roles');
     }
 }
