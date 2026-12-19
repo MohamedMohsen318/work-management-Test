@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Services\TicketService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
@@ -22,10 +23,16 @@ class TicketController extends Controller
             abort(403);
         }
 
+        $canFilterByAssignee = $user->canFilterByAssignee();
+
+        $assignable = $canFilterByAssignee ? $this->assignable() : collect();
+
+        $assigneeIds = $assignable->pluck('id')->map(fn (int $id) => (string) $id)->all();
+
         $filters = [
             'status' => $this->known($request->query('status'), array_keys(Ticket::statuses())),
             'priority' => $this->known($request->query('priority'), array_keys(Ticket::priorities())),
-            'assignee' => $this->known($request->query('assignee'), $this->assigneeIds()),
+            'assignee' => $canFilterByAssignee ? $this->known($request->query('assignee'), $assigneeIds) : '',
             'search' => is_string($request->query('search')) ? trim($request->query('search')) : '',
         ];
 
@@ -54,13 +61,13 @@ class TicketController extends Controller
             'filters' => $filters,
             'statuses' => Ticket::statuses(),
             'priorities' => Ticket::priorities(),
-            'assignees' => $user->canSeeAllTickets() ? $this->assignees() : [],
+            'assignees' => $assignable,
         ]);
     }
 
     public function show(Request $request, Ticket $ticket): View
     {
-        Gate::authorize('view', $ticket);
+        abort_unless(Gate::allows('view', $ticket), 404);
 
         $ticket->load(['assignee', 'creator', 'category']);
 
@@ -105,7 +112,7 @@ class TicketController extends Controller
             'statuses' => Ticket::statuses(),
             'priorities' => Ticket::priorities(),
             'categories' => Category::query()->orderBy('name')->get(),
-            'assignees' => $user->canSeeAllTickets() ? $this->assignees() : [],
+            'assignees' => $user->canAssignTickets() ? $this->assignable() : collect(),
             'defaults' => [
                 'status' => Ticket::STATUS_OPEN,
                 'priority' => Ticket::PRIORITY_MEDIUM,
@@ -141,27 +148,10 @@ class TicketController extends Controller
     }
 
     /**
-     * @return array<int, string>
+     * @return Collection<int, User>
      */
-    private function assigneeIds(): array
+    private function assignable(): Collection
     {
-        return User::query()
-            ->whereHas('roles')
-            ->orderBy('name')
-            ->pluck('id')
-            ->map(fn (int $id) => (string) $id)
-            ->all();
-    }
-
-    /**
-     * @return array<int, User>
-     */
-    private function assignees(): array
-    {
-        return User::query()
-            ->whereHas('roles')
-            ->orderBy('name')
-            ->get()
-            ->all();
+        return User::query()->assignable()->orderBy('name')->get();
     }
 }
