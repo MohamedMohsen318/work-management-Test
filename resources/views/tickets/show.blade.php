@@ -53,7 +53,62 @@
             @endforeach
         </nav>
 
-        @if ($current === 'attachments')
+        @if ($current === 'activity')
+            @if ($activities->isEmpty())
+                <x-empty-state :title="$tabs['activity']['title']" :description="$tabs['activity']['description']" />
+            @else
+                <div class="table-wrap">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th scope="col">الحدث</th>
+                                <th scope="col">التغيير</th>
+                                <th scope="col">بواسطة</th>
+                                <th scope="col">التاريخ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($activities as $activity)
+                                <tr>
+                                    <td>{{ $activity->eventLabel() }}</td>
+                                    <td>
+                                        @if ($activity->old_value !== null || $activity->new_value !== null)
+                                            من {{ $activity->old_value ?? '-' }} إلى {{ $activity->new_value ?? '-' }}
+                                        @else
+                                            -
+                                        @endif
+
+                                        @if ($activity->note)
+                                            <p class="muted">{{ $activity->note }}</p>
+                                        @endif
+                                    </td>
+                                    <td>{{ $activity->actor_name }}</td>
+                                    <td class="ltr">{{ $activity->created_at?->format('Y-m-d H:i') ?? '-' }}</td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+
+                @if ($activities->hasPages())
+                    <nav class="pager" aria-label="ترقيم صفحات النشاط">
+                        @if ($activities->onFirstPage())
+                            <span class="pager-item disabled">السابق</span>
+                        @else
+                            <a class="pager-item" href="{{ $activities->previousPageUrl() }}" rel="prev">السابق</a>
+                        @endif
+
+                        <span class="pager-info">صفحة {{ $activities->currentPage() }} من {{ $activities->lastPage() }}</span>
+
+                        @if ($activities->hasMorePages())
+                            <a class="pager-item" href="{{ $activities->nextPageUrl() }}" rel="next">التالي</a>
+                        @else
+                            <span class="pager-item disabled">التالي</span>
+                        @endif
+                    </nav>
+                @endif
+            @endif
+        @elseif ($current === 'attachments')
             @if ($ticket->media->isEmpty())
                 <x-empty-state :title="$tabs['attachments']['title']" :description="$tabs['attachments']['description']" />
             @else
