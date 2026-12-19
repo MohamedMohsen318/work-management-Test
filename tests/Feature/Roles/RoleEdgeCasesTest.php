@@ -124,4 +124,48 @@ class RoleEdgeCasesTest extends TestCase
             ->assertOk()
             ->assertDontSee('تذكرة بلا دور');
     }
+
+    public function test_a_user_with_two_roles_sees_every_ticket_and_reaches_the_admin_pages(): void
+    {
+        $both = User::factory()->create(['email' => 'both@work-management.test']);
+
+        $both->assignRole(Role::MEMBER);
+        $both->assignRole(Role::ADMIN);
+
+        $this->ticket(2, 'تذكرة عضو آخر', $this->member->id);
+
+        $this->actingAs($both)
+            ->get('/tickets')
+            ->assertOk()
+            ->assertSee('تذكرة عضو آخر');
+
+        $this->actingAs($both)->get('/admin/users')->assertOk();
+    }
+
+    public function test_a_member_opening_a_ticket_with_no_assignee_gets_404(): void
+    {
+        $unassigned = $this->ticket(3, 'تذكرة بلا مسؤول', null);
+
+        $this->actingAs($this->member)
+            ->get(route('tickets.show', $unassigned))
+            ->assertNotFound();
+    }
+
+    public function test_a_guest_is_redirected_to_login_on_the_ticket_pages(): void
+    {
+        $media = $this->theirs->setMedia(
+            UploadedFile::fake()->create('invoice.pdf', 4, 'application/pdf'),
+            MediaType::File,
+            'tickets/1',
+        );
+
+        $this->get('/tickets/create')->assertRedirect(route('login'));
+
+        $this->post('/tickets', $this->payload())->assertRedirect(route('login'));
+
+        $this->post(route('tickets.attachments.store', $this->theirs))->assertRedirect(route('login'));
+
+        $this->get(route('tickets.attachments.download', ['ticket' => $this->theirs, 'media' => $media]))
+            ->assertRedirect(route('login'));
+    }
 }
