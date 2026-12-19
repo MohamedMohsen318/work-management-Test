@@ -8,7 +8,7 @@ The last commit of every branch passes all three. A commit that only adds a fail
 
 ```powershell
 vendor/bin/pint --test
-vendor/bin/phpstan analyse
+vendor/bin/phpstan analyse --memory-limit=512M
 php vendor/bin/phpunit
 ```
 

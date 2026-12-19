@@ -54,7 +54,7 @@ class TicketController extends Controller
             $query->search($filters['search']);
         }
 
-        $tickets = $query->orderBy('number')->paginate(15)->withQueryString();
+        $tickets = $query->orderByDesc('number')->paginate(15)->withQueryString();
 
         return view('tickets.index', [
             'tickets' => $tickets,

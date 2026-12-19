@@ -39,7 +39,7 @@ class User extends Authenticatable
     /**
      * @var array<int, string>|null
      */
-    private ?array $roleNames = null;
+    private ?array $cachedRoleNames = null;
 
     /**
      * Get the attributes that should be cast.
@@ -67,7 +67,22 @@ class User extends Authenticatable
      */
     public function roleNames(): array
     {
-        return $this->roleNames ??= $this->roles()->pluck('name')->all();
+        return $this->cachedRoleNames ??= $this->readRoleNames();
+    }
+
+    /**
+     * A page that reads the roles relation has the rows in memory already, so
+     * the names come from there and the same rows are not read twice.
+     *
+     * @return array<int, string>
+     */
+    private function readRoleNames(): array
+    {
+        if (! $this->relationLoaded('roles')) {
+            $this->load('roles');
+        }
+
+        return $this->roles->map(static fn (Role $role): string => $role->name)->all();
     }
 
     public function hasRole(string $role): bool
@@ -89,7 +104,8 @@ class User extends Authenticatable
             Role::where('name', $role)->firstOrFail()
         );
 
-        $this->roleNames = null;
+        $this->cachedRoleNames = null;
+        $this->unsetRelation('roles');
     }
 
     /**

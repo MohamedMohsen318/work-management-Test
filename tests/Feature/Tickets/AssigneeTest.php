@@ -7,6 +7,7 @@ use App\Models\Ticket;
 use App\Models\User;
 use Database\Seeders\RoleSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\ViewErrorBag;
 use Tests\TestCase;
 
 class AssigneeTest extends TestCase
@@ -106,5 +107,28 @@ class AssigneeTest extends TestCase
             ->get('/tickets?assignee='.$this->other->id)
             ->assertSee('تذكرة كريم')
             ->assertDontSee('تذكرة هدى');
+    }
+
+    public function test_a_non_numeric_assignee_gives_one_message(): void
+    {
+        $this->actingAs($this->admin)
+            ->post('/tickets', $this->payload(['assignee_id' => 'not-a-number']))
+            ->assertSessionHasErrors(['assignee_id' => 'المسؤول المختار غير صحيح.']);
+
+        $errors = session('errors');
+
+        $this->assertInstanceOf(ViewErrorBag::class, $errors);
+        $this->assertCount(1, $errors->get('assignee_id'));
+
+        $this->assertDatabaseCount('tickets', 0);
+    }
+
+    public function test_an_unknown_assignee_gets_the_message_from_the_request(): void
+    {
+        $this->actingAs($this->admin)
+            ->post('/tickets', $this->payload(['assignee_id' => 999999]))
+            ->assertSessionHasErrors(['assignee_id' => 'المسؤول المختار غير موجود.']);
+
+        $this->assertDatabaseCount('tickets', 0);
     }
 }
