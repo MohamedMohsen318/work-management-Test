@@ -52,6 +52,22 @@ class TicketTransitions
     }
 
     /**
+     * The statuses a new ticket may start in, with their labels. The rest come only
+     * from a move, so a ticket cannot be born closed with no reason in the log.
+     *
+     * @return array<string, string>
+     */
+    public static function creatable(): array
+    {
+        $labels = TicketStatus::labels();
+
+        return array_intersect_key($labels, array_flip([
+            TicketStatus::Open->value,
+            TicketStatus::InProgress->value,
+        ]));
+    }
+
+    /**
      * @return array<string, string>
      */
     public static function labels(): array

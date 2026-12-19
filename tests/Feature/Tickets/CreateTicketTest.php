@@ -169,6 +169,17 @@ class CreateTicketTest extends TestCase
         $this->assertDatabaseCount('tickets', 0);
     }
 
+    public function test_a_ticket_cannot_be_created_resolved_or_closed(): void
+    {
+        foreach ([Ticket::STATUS_RESOLVED, Ticket::STATUS_CLOSED] as $status) {
+            $this->actingAs($this->member)
+                ->post('/tickets', $this->payload(['status' => $status]))
+                ->assertSessionHasErrors('status');
+        }
+
+        $this->assertDatabaseCount('tickets', 0);
+    }
+
     public function test_the_priority_must_be_known(): void
     {
         $this->actingAs($this->member)

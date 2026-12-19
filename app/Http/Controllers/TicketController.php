@@ -120,7 +120,7 @@ class TicketController extends Controller
         }
 
         return view('tickets.create', [
-            'statuses' => TicketStatus::labels(),
+            'statuses' => TicketTransitions::creatable(),
             'priorities' => Ticket::priorities(),
             'categories' => Category::query()->orderBy('name')->get(),
             'assignees' => $user->canAssignTickets() ? $this->assignable() : collect(),
