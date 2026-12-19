@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\TicketStatus;
 use App\Http\Requests\CreateTicketRequest;
 use App\Models\Category;
 use App\Models\Ticket;
@@ -30,7 +31,7 @@ class TicketController extends Controller
         $assigneeIds = $assignable->pluck('id')->map(fn (int $id) => (string) $id)->all();
 
         $filters = [
-            'status' => $this->known($request->query('status'), array_keys(Ticket::statuses())),
+            'status' => $this->known($request->query('status'), TicketStatus::values()),
             'priority' => $this->known($request->query('priority'), array_keys(Ticket::priorities())),
             'assignee' => $canFilterByAssignee ? $this->known($request->query('assignee'), $assigneeIds) : '',
             'search' => is_string($request->query('search')) ? trim($request->query('search')) : '',
@@ -59,7 +60,7 @@ class TicketController extends Controller
         return view('tickets.index', [
             'tickets' => $tickets,
             'filters' => $filters,
-            'statuses' => Ticket::statuses(),
+            'statuses' => TicketStatus::labels(),
             'priorities' => Ticket::priorities(),
             'assignees' => $assignable,
         ]);
@@ -117,7 +118,7 @@ class TicketController extends Controller
         }
 
         return view('tickets.create', [
-            'statuses' => Ticket::statuses(),
+            'statuses' => TicketStatus::labels(),
             'priorities' => Ticket::priorities(),
             'categories' => Category::query()->orderBy('name')->get(),
             'assignees' => $user->canAssignTickets() ? $this->assignable() : collect(),

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\TicketStatus;
 use App\Models\Traits\HasActivitiesTrait;
 use App\Models\Traits\HasMediaTrait;
 use App\Models\Traits\HasTranslationsTrait;
@@ -15,13 +16,13 @@ class Ticket extends Model
     use HasMediaTrait;
     use HasTranslationsTrait;
 
-    public const STATUS_OPEN = 'open';
+    public const STATUS_OPEN = TicketStatus::Open->value;
 
-    public const STATUS_IN_PROGRESS = 'in_progress';
+    public const STATUS_IN_PROGRESS = TicketStatus::InProgress->value;
 
-    public const STATUS_RESOLVED = 'resolved';
+    public const STATUS_RESOLVED = TicketStatus::Resolved->value;
 
-    public const STATUS_CLOSED = 'closed';
+    public const STATUS_CLOSED = TicketStatus::Closed->value;
 
     public const PRIORITY_LOW = 'low';
 
@@ -68,12 +69,7 @@ class Ticket extends Model
      */
     public static function statuses(): array
     {
-        return [
-            self::STATUS_OPEN => 'مفتوحة',
-            self::STATUS_IN_PROGRESS => 'قيد التنفيذ',
-            self::STATUS_RESOLVED => 'تم الحل',
-            self::STATUS_CLOSED => 'مغلقة',
-        ];
+        return TicketStatus::labels();
     }
 
     /**
@@ -91,7 +87,7 @@ class Ticket extends Model
 
     public function statusLabel(): string
     {
-        return self::statuses()[$this->status] ?? $this->status;
+        return TicketStatus::tryFrom($this->status)?->label() ?? $this->status;
     }
 
     public function priorityLabel(): string

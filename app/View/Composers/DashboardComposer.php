@@ -2,6 +2,7 @@
 
 namespace App\View\Composers;
 
+use App\Enums\TicketStatus;
 use App\Models\Role;
 use App\Models\Ticket;
 use App\Models\User;
@@ -24,7 +25,7 @@ class DashboardComposer
 
         $statusCounts = [];
 
-        foreach (Ticket::statuses() as $status => $label) {
+        foreach (TicketStatus::labels() as $status => $label) {
             $statusCounts[$status] = [
                 'label' => $label,
                 'count' => $byStatus[$status] ?? 0,
