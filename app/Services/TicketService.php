@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\DB;
 class TicketService
 {
     /**
-     * How many times a create is tried before the failure is reported.
+     * How many times a create is tried before the failure is raised.
      */
     private const ATTEMPTS = 3;
 
@@ -35,15 +35,16 @@ class TicketService
     }
 
     /**
+     * One transaction per attempt, so a failed attempt leaves nothing behind and
+     * the next one reads the number again.
+     *
      * @param  array<string, mixed>  $data
      */
     private function store(User $user, array $data): Ticket
     {
         return DB::transaction(function () use ($user, $data): Ticket {
-            $number = (int) Ticket::query()->lockForUpdate()->max('number') + 1;
-
             return Ticket::create([
-                'number' => $number,
+                'number' => $this->nextNumber(),
                 'title' => (string) $data['title'],
                 'status' => (string) $data['status'],
                 'priority' => (string) $data['priority'],
@@ -52,19 +53,41 @@ class TicketService
                 'due_date' => $data['due_date'] ?? null,
                 'created_by' => $user->id,
             ]);
-        }, self::ATTEMPTS);
+        });
     }
 
     /**
-     * A lost race on the number meets the unique index and comes back as a
-     * duplicate key, which DB::transaction does not retry on its own: it retries
-     * a deadlock and a lock wait only. 23000 is that duplicate key.
+     * The number this create takes. The locking read holds the row it read, but on
+     * an empty table there is no row to hold, so two creates can read the same
+     * maximum; the unique index is what settles that.
+     */
+    protected function nextNumber(): int
+    {
+        return (int) Ticket::query()->lockForUpdate()->max('number') + 1;
+    }
+
+    /**
+     * A lost race arrives as a duplicate on the number from the unique index, or as
+     * a deadlock when two creates hold the read. Nothing else is tried again: a
+     * foreign key or any other integrity error is a real failure and is raised.
      */
     private function lostTheRace(QueryException $exception): bool
     {
-        $state = (string) ($exception->errorInfo[0] ?? $exception->getCode());
+        $code = $exception->errorInfo[1] ?? null;
+        $message = $exception->getMessage();
 
-        return $state === '23000';
+        if ($code === 1062) {
+            // MySQL names the index tickets_number_unique, older builds name the
+            // column instead.
+            return str_contains($message, 'tickets_number_unique') || str_contains($message, "key 'number'");
+        }
+
+        if (in_array($code, [1213, 1205], true)) {
+            return true;
+        }
+
+        return str_contains($message, 'UNIQUE constraint failed: tickets.number')
+            || str_contains($message, 'database is locked');
     }
 
     /**
