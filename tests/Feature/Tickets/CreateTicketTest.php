@@ -88,6 +88,15 @@ class CreateTicketTest extends TestCase
             ->assertSee('name="due_date"', false);
     }
 
+    public function test_the_form_offers_only_the_statuses_a_ticket_may_start_in(): void
+    {
+        $this->actingAs($this->member)->get('/tickets/create')
+            ->assertSee('مفتوحة')
+            ->assertSee('قيد التنفيذ')
+            ->assertDontSee('تم الحل')
+            ->assertDontSee('مغلقة');
+    }
+
     public function test_a_valid_submit_creates_a_ticket_and_redirects_with_the_number(): void
     {
         $response = $this->actingAs($this->member)->post('/tickets', $this->payload());
