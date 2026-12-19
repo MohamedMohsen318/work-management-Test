@@ -34,6 +34,9 @@ No version is tagged yet, so everything sits under Unreleased. The first tag wil
 - The stylesheet writes the sidebar edge and the table alignment in logical properties, and its three button rules are one.
 - The rules for AI assistants moved from AGENTS.md into CONTRIBUTING.md.
   AGENTS.md now points there.
+- A ticket's files are served through a route that runs the ticket policy, on a private disk, so a file URL no longer downloads for someone who cannot see the ticket.
+- The attachment form checks the upload policy before it validates, so a ticket the user may not see answers 404 instead of validation errors.
+- Storing a file drops the loaded media relation, so a file that was just stored is the one the model sees.
 
 ### Fixed
 
