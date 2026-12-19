@@ -43,4 +43,25 @@ class Media extends Model
     {
         return Storage::disk(self::disk())->url((string) $this->file);
     }
+
+    protected static function booted(): void
+    {
+        static::deleting(function (Media $media): void {
+            $media->deleteFile();
+        });
+    }
+
+    /**
+     * A row that is gone must not leave its file behind. A file that is already
+     * missing is not an error: the row still has to go.
+     */
+    public function deleteFile(): void
+    {
+        $disk = Storage::disk(self::disk());
+        $path = (string) $this->file;
+
+        if ($disk->exists($path)) {
+            $disk->delete($path);
+        }
+    }
 }

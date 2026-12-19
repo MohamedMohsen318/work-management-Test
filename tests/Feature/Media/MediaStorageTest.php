@@ -65,4 +65,51 @@ class MediaStorageTest extends TestCase
         $this->assertNotNull($url);
         $this->assertStringContainsString('/storage/tickets/1/', $url);
     }
+
+    public function test_deleting_the_row_removes_the_file(): void
+    {
+        $media = $this->ticket->setMedia(
+            UploadedFile::fake()->create('invoice.pdf', 10, 'application/pdf'),
+            MediaType::File,
+            'tickets/1',
+        );
+
+        $path = (string) $media->file;
+
+        $media->delete();
+
+        $this->assertDatabaseCount('media', 0);
+        $this->assertFalse(Storage::disk(Media::disk())->exists($path));
+    }
+
+    public function test_deleting_the_owner_removes_its_rows_and_files(): void
+    {
+        $media = $this->ticket->setMedia(
+            UploadedFile::fake()->create('invoice.pdf', 10, 'application/pdf'),
+            MediaType::File,
+            'tickets/1',
+        );
+
+        $path = (string) $media->file;
+
+        $this->ticket->delete();
+
+        $this->assertDatabaseCount('media', 0);
+        $this->assertFalse(Storage::disk(Media::disk())->exists($path));
+    }
+
+    public function test_deleting_a_row_whose_file_is_already_gone_still_removes_the_row(): void
+    {
+        $media = $this->ticket->setMedia(
+            UploadedFile::fake()->create('invoice.pdf', 10, 'application/pdf'),
+            MediaType::File,
+            'tickets/1',
+        );
+
+        Storage::disk(Media::disk())->delete((string) $media->file);
+
+        $media->delete();
+
+        $this->assertDatabaseCount('media', 0);
+    }
 }

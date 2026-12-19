@@ -4,6 +4,7 @@ namespace App\Models\Traits;
 
 use App\Enums\MediaType;
 use App\Models\Media;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
@@ -52,6 +53,27 @@ trait HasMediaTrait
 
             throw $exception;
         }
+    }
+
+    /**
+     * The rows of a deleted owner go with it, and each row takes its file with
+     * it through the deleting hook on the media model.
+     */
+    protected static function bootHasMediaTrait(): void
+    {
+        static::deleting(function ($model): void {
+            if (! $model instanceof Model) {
+                return;
+            }
+
+            Media::query()
+                ->where('model_type', $model->getMorphClass())
+                ->where('model_id', $model->getKey())
+                ->get()
+                ->each(function (Media $media): void {
+                    $media->delete();
+                });
+        });
     }
 
     public function getFirstImageUrl(): ?string
