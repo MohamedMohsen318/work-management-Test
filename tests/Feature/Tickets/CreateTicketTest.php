@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Tickets;
 
+use App\Models\Category;
 use App\Models\Role;
 use App\Models\Ticket;
 use App\Models\User;
@@ -76,6 +77,7 @@ class CreateTicketTest extends TestCase
             ->assertSee('name="title"', false)
             ->assertSee('name="status"', false)
             ->assertSee('name="priority"', false)
+            ->assertSee('name="category_id"', false)
             ->assertSee('name="due_date"', false);
     }
 
@@ -83,7 +85,7 @@ class CreateTicketTest extends TestCase
     {
         $response = $this->actingAs($this->member)->post('/tickets', $this->payload());
 
-        $response->assertRedirect(route('tickets.index'));
+        $response->assertRedirect(route('tickets.show', Ticket::query()->firstOrFail()));
         $response->assertSessionHas('status', fn (string $message) => str_contains($message, '#1'));
 
         $this->assertDatabaseHas('tickets', [
@@ -96,12 +98,50 @@ class CreateTicketTest extends TestCase
         ]);
     }
 
-    public function test_the_list_shows_the_success_message_with_the_number(): void
+    public function test_the_page_shows_the_success_message_with_the_number(): void
     {
         $response = $this->actingAs($this->member)->followingRedirects()->post('/tickets', $this->payload());
 
         $response->assertOk();
         $response->assertSee('تم إنشاء التذكرة رقم #1');
+    }
+
+    public function test_the_category_is_saved_from_the_form(): void
+    {
+        $category = Category::create(['name' => 'دعم فني']);
+
+        $this->actingAs($this->member)
+            ->post('/tickets', $this->payload(['category_id' => $category->id]))
+            ->assertSessionHasNoErrors();
+
+        $this->assertDatabaseHas('tickets', ['number' => 1, 'category_id' => $category->id]);
+    }
+
+    public function test_a_ticket_can_be_created_without_a_category(): void
+    {
+        $this->actingAs($this->member)
+            ->post('/tickets', $this->payload(['category_id' => '']))
+            ->assertSessionHasNoErrors();
+
+        $this->assertDatabaseHas('tickets', ['number' => 1, 'category_id' => null]);
+    }
+
+    public function test_an_unknown_category_is_rejected(): void
+    {
+        $this->actingAs($this->member)
+            ->post('/tickets', $this->payload(['category_id' => 999]))
+            ->assertSessionHasErrors('category_id');
+
+        $this->assertDatabaseCount('tickets', 0);
+    }
+
+    public function test_the_form_offers_the_categories(): void
+    {
+        Category::create(['name' => 'دعم فني']);
+
+        $this->actingAs($this->member)->get('/tickets/create')
+            ->assertSee('دعم فني')
+            ->assertSee('بدون تصنيف');
     }
 
     public function test_the_title_is_required(): void

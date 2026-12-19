@@ -150,6 +150,39 @@ class TicketListTest extends TestCase
         $response->assertDontSee('تذكرة رقم ثلاثة عشر');
     }
 
+    public function test_the_search_matches_a_number_written_with_a_hash(): void
+    {
+        $this->ticket(['number' => 12, 'title' => 'تذكرة رقم اثني عشر']);
+        $this->ticket(['number' => 13, 'title' => 'تذكرة رقم ثلاثة عشر']);
+
+        $response = $this->actingAs($this->admin)->get('/tickets?search='.urlencode('#12'));
+
+        $response->assertSee('تذكرة رقم اثني عشر');
+        $response->assertDontSee('تذكرة رقم ثلاثة عشر');
+    }
+
+    public function test_the_search_treats_a_percent_sign_literally(): void
+    {
+        $this->ticket(['number' => 1, 'title' => 'خصم 50% على الفاتورة']);
+        $this->ticket(['number' => 2, 'title' => 'خطأ في الطباعة']);
+
+        $response = $this->actingAs($this->admin)->get('/tickets?search='.urlencode('%'));
+
+        $response->assertSee('خصم 50% على الفاتورة');
+        $response->assertDontSee('خطأ في الطباعة');
+    }
+
+    public function test_the_search_treats_an_underscore_literally(): void
+    {
+        $this->ticket(['number' => 1, 'title' => 'ملف التقرير_السنوي']);
+        $this->ticket(['number' => 2, 'title' => 'خطأ في الطباعة']);
+
+        $response = $this->actingAs($this->admin)->get('/tickets?search='.urlencode('_'));
+
+        $response->assertSee('ملف التقرير_السنوي');
+        $response->assertDontSee('خطأ في الطباعة');
+    }
+
     public function test_a_filter_survives_pagination(): void
     {
         for ($number = 1; $number <= 20; $number++) {

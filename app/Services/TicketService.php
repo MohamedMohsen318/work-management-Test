@@ -21,6 +21,7 @@ class TicketService
                 'title' => (string) $data['title'],
                 'status' => (string) $data['status'],
                 'priority' => (string) $data['priority'],
+                'category_id' => $this->optionalId($data, 'category_id'),
                 'assignee_id' => $this->assigneeId($user, $data),
                 'due_date' => $data['due_date'] ?? null,
                 'created_by' => $user->id,
@@ -37,8 +38,16 @@ class TicketService
             return $user->id;
         }
 
-        $assignee = $data['assignee_id'] ?? null;
+        return $this->optionalId($data, 'assignee_id');
+    }
 
-        return is_numeric($assignee) ? (int) $assignee : null;
+    /**
+     * @param  array<string, mixed>  $data
+     */
+    private function optionalId(array $data, string $key): ?int
+    {
+        $value = $data[$key] ?? null;
+
+        return is_numeric($value) ? (int) $value : null;
     }
 }

@@ -27,6 +27,7 @@ class CreateTicketRequest extends FormRequest
             'title' => ['required', 'string', 'max:255'],
             'status' => ['required', 'string', Rule::in(array_keys(Ticket::statuses()))],
             'priority' => ['required', 'string', Rule::in(array_keys(Ticket::priorities()))],
+            'category_id' => ['nullable', 'integer', Rule::exists('categories', 'id')],
             'assignee_id' => $mayChooseAssignee
                 ? ['nullable', 'integer', Rule::exists('users', 'id')]
                 : ['prohibited'],
@@ -46,6 +47,8 @@ class CreateTicketRequest extends FormRequest
             'status.in' => 'الحالة غير معروفة.',
             'priority.required' => 'الأولوية مطلوبة.',
             'priority.in' => 'الأولوية غير معروفة.',
+            'category_id.integer' => 'التصنيف المختار غير صحيح.',
+            'category_id.exists' => 'التصنيف المختار غير موجود.',
             'assignee_id.integer' => 'المسؤول المختار غير صحيح.',
             'assignee_id.exists' => 'المسؤول المختار غير موجود.',
             'assignee_id.prohibited' => 'لا يمكنك تعيين مسؤول لهذه التذكرة.',
