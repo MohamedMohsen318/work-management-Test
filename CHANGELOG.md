@@ -25,6 +25,7 @@ No version is tagged yet, so everything sits under Unreleased. The first tag wil
 
 - README.md replaced with a project README.
 - The test suite runs against the `work_management_test` database, the way CI does.
+- The ticket list asks three separate role questions instead of one, and the roles of a user are read once per request instead of once per question.
 
 ### Fixed
 
@@ -37,3 +38,5 @@ No version is tagged yet, so everything sits under Unreleased. The first tag wil
 
 - Seeding again no longer resets the admin password: the admin is created once and an existing account is left alone. An existing account that is not an admin stops the seed instead of being promoted, `ADMIN_PASSWORD` is needed only to create the account, and the known fallback password works only in `local` and `testing`.
 - The ticket seeder takes the creator from `ADMIN_EMAIL` instead of a fixed address.
+- The assignee picker and its validation agree: only a user who holds a role can be assigned, and a member no longer runs the assignee query to see a filter they do not get.
+- A ticket the user may not see answers 404 instead of 403, so the response does not reveal which ids exist.
