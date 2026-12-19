@@ -31,7 +31,7 @@
             />
         @else
             <section class="stats">
-                @foreach ($statusCounts as $status => $row)
+                @foreach ($statusCounts as $row)
                     <x-stat-card :label="$row['label']" :value="$row['count']" />
                 @endforeach
             </section>

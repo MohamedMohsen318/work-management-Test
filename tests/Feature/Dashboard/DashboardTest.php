@@ -15,6 +15,14 @@ class DashboardTest extends TestCase
 {
     use RefreshDatabase;
 
+    /**
+     * The dashboard asks for its data in a fixed number of queries: one grouped
+     * count, one for the five newest tickets, one for their assignees, three for
+     * the user counts and the request itself. The ceiling leaves room for that
+     * without hiding a query per ticket.
+     */
+    private const QUERY_CEILING = 15;
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -85,6 +93,7 @@ class DashboardTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('class="shell"', false);
+        $response->assertSee('class="sidebar"', false);
         $response->assertSee($admin->email);
     }
 
@@ -229,6 +238,6 @@ class DashboardTest extends TestCase
         $many = $this->queriesFor($admin)->count();
 
         $this->assertSame($few, $many);
-        $this->assertLessThan(15, $many);
+        $this->assertLessThan(self::QUERY_CEILING, $many);
     }
 }
