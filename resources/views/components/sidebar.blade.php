@@ -9,6 +9,10 @@
             لوحة التحكم
         </a>
 
+        <a href="{{ route('tickets.index') }}" class="nav-item {{ request()->routeIs('tickets.*') ? 'active' : '' }}">
+            التذاكر
+        </a>
+
         @can('viewAny', App\Models\User::class)
             <a href="{{ route('admin.users.index') }}" class="nav-item {{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
                 المستخدمون
