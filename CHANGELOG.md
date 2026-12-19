@@ -24,3 +24,4 @@ No version is tagged yet, so everything sits under Unreleased. The first tag wil
 
 - README.md replaced with a project README.
 - The test suite runs against the `work_management_test` database, the way CI does.
+- Seeding creates the demo accounts and the sample tickets only outside production, and the admin password comes from `ADMIN_PASSWORD`.
