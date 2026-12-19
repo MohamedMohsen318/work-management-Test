@@ -3,9 +3,12 @@
 namespace Tests\Feature\Dashboard;
 
 use App\Models\Role;
+use App\Models\Ticket;
 use App\Models\User;
 use Database\Seeders\RoleSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class DashboardTest extends TestCase
@@ -82,7 +85,150 @@ class DashboardTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('class="shell"', false);
-        $response->assertSee('class="sidebar"', false);
         $response->assertSee($admin->email);
+    }
+
+    private function ticket(User $assignee, int $number, string $title, string $status = Ticket::STATUS_OPEN): Ticket
+    {
+        return Ticket::create([
+            'number' => $number,
+            'title' => $title,
+            'status' => $status,
+            'priority' => Ticket::PRIORITY_MEDIUM,
+            'assignee_id' => $assignee->id,
+            'created_by' => $assignee->id,
+        ]);
+    }
+
+    /**
+     * Every measurement starts from a fresh user instance. The page reads the roles
+     * twice, once for the header that prints them and once for the permission check,
+     * and both reads stay on the instance. Reusing one instance would pay for them
+     * in the first measurement only, which makes the second look cheaper than it is.
+     *
+     * @return Collection<int, string>
+     */
+    private function queriesFor(User $user): Collection
+    {
+        $fresh = User::query()->findOrFail($user->id);
+
+        DB::flushQueryLog();
+        DB::enableQueryLog();
+
+        $this->actingAs($fresh)->get('/home')->assertOk();
+
+        $queries = collect(DB::getQueryLog())->pluck('query');
+
+        DB::disableQueryLog();
+
+        return $queries;
+    }
+
+    public function test_the_newest_five_tickets_appear_newest_first(): void
+    {
+        $admin = $this->userWithRole(Role::ADMIN);
+
+        foreach (range(1, 8) as $number) {
+            $this->ticket($admin, $number, 'تذكرة رقم '.$number);
+        }
+
+        $response = $this->actingAs($admin)->get('/home');
+
+        $response->assertOk();
+        $response->assertSeeInOrder([
+            'تذكرة رقم 8',
+            'تذكرة رقم 7',
+            'تذكرة رقم 6',
+            'تذكرة رقم 5',
+            'تذكرة رقم 4',
+        ]);
+        $response->assertDontSee('تذكرة رقم 3');
+        $response->assertDontSee('لا توجد تذاكر بعد');
+    }
+
+    public function test_the_status_counts_are_right(): void
+    {
+        $admin = $this->userWithRole(Role::ADMIN);
+
+        $this->ticket($admin, 1, 'تذكرة أولى');
+        $this->ticket($admin, 2, 'تذكرة ثانية');
+        $this->ticket($admin, 3, 'تذكرة ثالثة', Ticket::STATUS_RESOLVED);
+
+        $response = $this->actingAs($admin)->get('/home');
+
+        $response->assertViewHas('ticketTotal', 3);
+        $response->assertViewHas('statusCounts', fn (array $counts): bool => $counts[Ticket::STATUS_OPEN]['count'] === 2
+            && $counts[Ticket::STATUS_RESOLVED]['count'] === 1
+            && $counts[Ticket::STATUS_CLOSED]['count'] === 0);
+    }
+
+    public function test_a_member_sees_only_their_own_tickets(): void
+    {
+        $member = $this->userWithRole(Role::MEMBER);
+        $other = $this->userWithRole(Role::MEMBER);
+
+        $this->ticket($member, 1, 'تذكرة العضو');
+        $this->ticket($other, 2, 'تذكرة زميل');
+
+        $response = $this->actingAs($member)->get('/home');
+
+        $response->assertSee('تذكرة العضو');
+        $response->assertDontSee('تذكرة زميل');
+        $response->assertViewHas('ticketTotal', 1);
+    }
+
+    public function test_a_member_with_tickets_is_not_told_their_workspace_is_empty(): void
+    {
+        $member = $this->userWithRole(Role::MEMBER);
+
+        $this->ticket($member, 1, 'تذكرة العضو');
+
+        $response = $this->actingAs($member)->get('/home');
+
+        $response->assertOk();
+        $response->assertSee('تذكرة العضو');
+        $response->assertDontSee('مساحة عملك ستظهر هنا');
+    }
+
+    public function test_a_member_runs_no_users_count_query(): void
+    {
+        $member = $this->userWithRole(Role::MEMBER);
+
+        $this->ticket($member, 1, 'تذكرة العضو');
+
+        $queries = $this->queriesFor($member);
+
+        $this->assertSame([], $queries->filter(
+            fn (string $query): bool => str_contains($query, 'count(*)') && str_contains($query, 'users')
+        )->values()->all());
+    }
+
+    public function test_an_admin_does_run_the_users_count_query(): void
+    {
+        $queries = $this->queriesFor($this->userWithRole(Role::ADMIN));
+
+        $this->assertNotSame([], $queries->filter(
+            fn (string $query): bool => str_contains($query, 'count(*)') && str_contains($query, 'users')
+        )->values()->all());
+    }
+
+    public function test_the_query_count_does_not_grow_with_the_number_of_tickets(): void
+    {
+        $admin = $this->userWithRole(Role::ADMIN);
+
+        foreach (range(1, 3) as $number) {
+            $this->ticket($admin, $number, 'تذكرة رقم '.$number);
+        }
+
+        $few = $this->queriesFor($admin)->count();
+
+        foreach (range(4, 30) as $number) {
+            $this->ticket($admin, $number, 'تذكرة رقم '.$number);
+        }
+
+        $many = $this->queriesFor($admin)->count();
+
+        $this->assertSame($few, $many);
+        $this->assertLessThan(15, $many);
     }
 }

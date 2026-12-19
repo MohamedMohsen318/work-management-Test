@@ -20,6 +20,7 @@ No version is tagged yet, so everything sits under Unreleased. The first tag wil
 - A create ticket page with validation in a form request, a service that numbers each ticket inside a transaction with a locking read, a success message with the number, and the tests that cover them.
 - A ticket page with the ticket data, its assignee, creator and category, tabs for activity, tasks and attachments that each show a deliberate empty state, a view rule that keeps a member to their own ticket, and the tests that cover them.
 - A category on the create form, saved with the ticket, with بدون تصنيف as the empty choice.
+- A dashboard that shows the tickets the current user may see: a count per status from one grouped query, the five newest tickets, and the user, role and admin counts only for someone who may see users. The member greeting panel stands only while there is nothing to show.
 
 ### Changed
 
