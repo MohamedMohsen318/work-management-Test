@@ -34,7 +34,7 @@ body {
     width: 240px;
     padding: 20px 16px;
     background: var(--surface);
-    border-left: 1px solid var(--line);
+    border-inline-end: 1px solid var(--line);
 }
 
 .brand {
@@ -207,7 +207,7 @@ h1 {
 .table th,
 .table td {
     padding: 12px 16px;
-    text-align: right;
+    text-align: start;
     border-bottom: 1px solid var(--line);
     font-size: 15px;
 }
@@ -225,7 +225,7 @@ h1 {
 
 .ltr {
     direction: ltr;
-    text-align: right;
+    text-align: end;
 }
 
 .badge {
@@ -382,7 +382,11 @@ h1 {
     gap: 12px;
 }
 
-.filter-actions button {
+.filter-actions button,
+.button,
+.form-actions button {
+    display: inline-flex;
+    align-items: center;
     padding: 9px 18px;
     border: 0;
     border-radius: 8px;
@@ -391,10 +395,14 @@ h1 {
     font-family: inherit;
     font-size: 14px;
     font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
     cursor: pointer;
 }
 
-.filter-actions button:hover {
+.filter-actions button:hover,
+.button:hover,
+.form-actions button:hover {
     background: var(--brand-dark);
 }
 
@@ -419,21 +427,10 @@ h1 {
     font-size: 14px;
 }
 
-.button {
-    display: inline-flex;
-    align-items: center;
-    padding: 9px 18px;
-    border-radius: 8px;
-    background: var(--brand);
-    color: #fff;
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
-    white-space: nowrap;
-}
-
-.button:hover {
-    background: var(--brand-dark);
+.alert-error {
+    border-color: #f0b9b9;
+    background: #fdecec;
+    color: #9b2c2c;
 }
 
 .panel-actions {
@@ -493,22 +490,6 @@ h1 {
     display: flex;
     align-items: center;
     gap: 12px;
-}
-
-.form-actions button {
-    padding: 9px 18px;
-    border: 0;
-    border-radius: 8px;
-    background: var(--brand);
-    color: #fff;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.form-actions button:hover {
-    background: var(--brand-dark);
 }
 
 .detail-head {
@@ -666,7 +647,7 @@ h1 {
     .sidebar {
         width: auto;
         padding: 14px 16px;
-        border-left: 0;
+        border-inline-end: 0;
         border-bottom: 1px solid var(--line);
     }
 

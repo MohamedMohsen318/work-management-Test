@@ -5,7 +5,7 @@
             <span class="muted">الرقم يتولد تلقائيًا</span>
         </div>
 
-        <form method="POST" action="{{ route('tickets.store') }}" class="form">
+        <form method="POST" action="{{ route('tickets.store') }}" class="form" data-once data-saving-label="جارٍ الحفظ…">
             @csrf
 
             <div class="field field-wide">
