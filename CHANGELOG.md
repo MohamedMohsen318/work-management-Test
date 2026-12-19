@@ -15,6 +15,7 @@ No version is tagged yet, so everything sits under Unreleased. The first tag wil
 - A versioning section in CONTRIBUTING.md and this changelog.
 - A login page in Arabic with validation, rate limiting and a logout route, a seeded admin account, and the tests that cover them.
 - Three roles with a role-based menu, an admin-only users page behind a policy and middleware, a seeded account for each role, and the tests that cover them.
+- One Blade layout with a sidebar, a header and a breadcrumb, a dashboard with live counts and a deliberate empty state, and styles that work down to phone width.
 
 ### Changed
 
