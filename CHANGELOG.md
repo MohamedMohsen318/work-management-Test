@@ -24,4 +24,10 @@ No version is tagged yet, so everything sits under Unreleased. The first tag wil
 
 - README.md replaced with a project README.
 - The test suite runs against the `work_management_test` database, the way CI does.
-- Seeding creates the demo accounts and the sample tickets only outside production, and the admin password comes from `ADMIN_PASSWORD`.
+- Seeding creates the demo accounts and the sample tickets only in `local` and `testing`, and the admin password comes from `ADMIN_PASSWORD`.
+- AGENTS.md lets a commit that only adds a failing test stand when the fix follows in the same pull request; the last commit of a branch stays green.
+
+### Fixed
+
+- Seeding again no longer resets the admin password: the admin is created once and an existing account is left alone. An existing account that is not an admin stops the seed instead of being promoted, `ADMIN_PASSWORD` is needed only to create the account, and the known fallback password works only in `local` and `testing`.
+- The ticket seeder takes the creator from `ADMIN_EMAIL` instead of a fixed address.

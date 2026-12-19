@@ -11,7 +11,7 @@ class TicketSeeder extends Seeder
 {
     public function run(): void
     {
-        $creator = User::query()->where('email', 'admin@work-management.test')->firstOrFail();
+        $creator = User::query()->where('email', (string) config('app.admin_email'))->firstOrFail();
         $assigneeIds = User::query()->orderBy('id')->pluck('id')->all();
         $categoryIds = Category::query()->orderBy('id')->pluck('id')->all();
 

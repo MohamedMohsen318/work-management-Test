@@ -4,7 +4,7 @@ This file tells an AI assistant how to work here: the gates, the git convention 
 
 ## The three gates
 
-Every change passes all three before it is committed:
+The last commit of every branch passes all three. A commit that only adds a failing test is allowed when the fix follows in the same pull request; the pull request body names that commit and shows its failing output. Every other commit passes all three before it is committed:
 
 ```powershell
 vendor/bin/pint --test
