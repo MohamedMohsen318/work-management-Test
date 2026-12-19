@@ -30,9 +30,15 @@
                     <div class="alert" role="status">{{ session('status') }}</div>
                 @endif
 
+                @if (session('error'))
+                    <div class="alert alert-error" role="alert">{{ session('error') }}</div>
+                @endif
+
                 {{ $slot }}
             </main>
         </div>
     </div>
+
+    <script src="{{ asset('js/app.js') }}" defer></script>
 </body>
 </html>
