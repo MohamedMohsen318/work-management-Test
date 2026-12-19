@@ -8,6 +8,7 @@ use App\Models\Category;
 use App\Models\Ticket;
 use App\Models\User;
 use App\Services\TicketService;
+use App\Support\TicketTransitions;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -106,6 +107,7 @@ class TicketController extends Controller
             'tabs' => $tabs,
             'current' => $current,
             'activities' => $activities,
+            'moves' => $this->availableMoves($ticket),
         ]);
     }
 
@@ -142,6 +144,38 @@ class TicketController extends Controller
         return redirect()
             ->route('tickets.show', $ticket)
             ->with('status', 'تم إنشاء التذكرة رقم #'.$ticket->number);
+    }
+
+    /**
+     * The buttons the page offers: the moves the workflow allows from the status
+     * the ticket has now, narrowed to the ones this user may make.
+     *
+     * @return list<array{to: string, label: string, reason: bool}>
+     */
+    private function availableMoves(Ticket $ticket): array
+    {
+        $from = TicketStatus::tryFrom($ticket->status);
+
+        if (! $from instanceof TicketStatus) {
+            return [];
+        }
+
+        $labels = TicketTransitions::labels();
+        $moves = [];
+
+        foreach (TicketTransitions::from($from) as $to => $move) {
+            if (! Gate::allows('updateStatus', [$ticket, $move])) {
+                continue;
+            }
+
+            $moves[] = [
+                'to' => $to,
+                'label' => $labels[$move],
+                'reason' => TicketTransitions::requiresReason($move),
+            ];
+        }
+
+        return $moves;
     }
 
     /**
