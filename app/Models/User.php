@@ -133,6 +133,16 @@ class User extends Authenticatable
     }
 
     /**
+     * Who may use the ticket side at all. An account with none of the three
+     * roles is not a member of the team, so no ticket reaches it, not even one
+     * that names it as the assignee.
+     */
+    public function mayUseTickets(): bool
+    {
+        return $this->hasAnyRole([Role::ADMIN, Role::PROJECT_MANAGER, Role::MEMBER]);
+    }
+
+    /**
      * @param  Builder<User>  $query
      * @return Builder<User>
      */

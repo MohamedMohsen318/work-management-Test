@@ -37,6 +37,7 @@ No version is tagged yet, so everything sits under Unreleased. The first tag wil
 
 ### Fixed
 
+- A user with none of the three roles is not a member of the team: the ticket list, the create form, a create, the ticket page and its attachments are closed to them, including a ticket that names them as the assignee, and the dashboard shows them no ticket data.
 - Creating a ticket opens the new ticket instead of returning to the list, where the new row sat on the last page out of sight.
 - Searching for a ticket number written as `#12` finds it, and `%` and `_` in a search are matched as characters instead of acting as wildcards.
 - Seeding creates the demo accounts and the sample tickets only in `local` and `testing`, and the admin password comes from `ADMIN_PASSWORD`.
