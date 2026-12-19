@@ -1,0 +1,92 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Ticket;
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+class TicketController extends Controller
+{
+    public function index(Request $request): View
+    {
+        $user = $request->user();
+
+        if (! $user instanceof User) {
+            abort(403);
+        }
+
+        $filters = [
+            'status' => $this->known($request->query('status'), array_keys(Ticket::statuses())),
+            'priority' => $this->known($request->query('priority'), array_keys(Ticket::priorities())),
+            'assignee' => $this->known($request->query('assignee'), $this->assigneeIds()),
+            'search' => is_string($request->query('search')) ? trim($request->query('search')) : '',
+        ];
+
+        $query = Ticket::query()->visibleTo($user)->with('assignee');
+
+        if ($filters['status'] !== '') {
+            $query->status($filters['status']);
+        }
+
+        if ($filters['priority'] !== '') {
+            $query->priority($filters['priority']);
+        }
+
+        if ($filters['assignee'] !== '') {
+            $query->assignee((int) $filters['assignee']);
+        }
+
+        if ($filters['search'] !== '') {
+            $query->search($filters['search']);
+        }
+
+        $tickets = $query->orderBy('number')->paginate(15)->withQueryString();
+
+        return view('tickets.index', [
+            'tickets' => $tickets,
+            'filters' => $filters,
+            'statuses' => Ticket::statuses(),
+            'priorities' => Ticket::priorities(),
+            'assignees' => $user->canSeeAllTickets() ? $this->assignees() : [],
+        ]);
+    }
+
+    /**
+     * @param  array<int, string>  $allowed
+     */
+    private function known(mixed $value, array $allowed): string
+    {
+        if (! is_string($value) || ! in_array($value, $allowed, true)) {
+            return '';
+        }
+
+        return $value;
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    private function assigneeIds(): array
+    {
+        return User::query()
+            ->whereHas('roles')
+            ->orderBy('name')
+            ->pluck('id')
+            ->map(fn (int $id) => (string) $id)
+            ->all();
+    }
+
+    /**
+     * @return array<int, User>
+     */
+    private function assignees(): array
+    {
+        return User::query()
+            ->whereHas('roles')
+            ->orderBy('name')
+            ->get()
+            ->all();
+    }
+}
