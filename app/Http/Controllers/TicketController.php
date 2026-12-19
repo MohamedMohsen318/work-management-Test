@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\CreateTicketRequest;
+use App\Models\Category;
 use App\Models\Ticket;
 use App\Models\User;
 use App\Services\TicketService;
@@ -103,6 +104,7 @@ class TicketController extends Controller
         return view('tickets.create', [
             'statuses' => Ticket::statuses(),
             'priorities' => Ticket::priorities(),
+            'categories' => Category::query()->orderBy('name')->get(),
             'assignees' => $user->canSeeAllTickets() ? $this->assignees() : [],
             'defaults' => [
                 'status' => Ticket::STATUS_OPEN,
@@ -122,7 +124,7 @@ class TicketController extends Controller
         $ticket = $service->create($user, $request->validated());
 
         return redirect()
-            ->route('tickets.index')
+            ->route('tickets.show', $ticket)
             ->with('status', 'تم إنشاء التذكرة رقم #'.$ticket->number);
     }
 

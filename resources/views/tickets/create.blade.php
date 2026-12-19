@@ -40,6 +40,19 @@
                 @enderror
             </div>
 
+            <div class="field">
+                <label for="category_id">التصنيف</label>
+                <select id="category_id" name="category_id">
+                    <option value="">بدون تصنيف</option>
+                    @foreach ($categories as $category)
+                        <option value="{{ $category->id }}" @selected((string) old('category_id') === (string) $category->id)>{{ $category->name }}</option>
+                    @endforeach
+                </select>
+                @error('category_id')
+                    <span class="field-error">{{ $message }}</span>
+                @enderror
+            </div>
+
             @if (count($assignees) > 0)
                 <div class="field">
                     <label for="assignee_id">المسؤول</label>
