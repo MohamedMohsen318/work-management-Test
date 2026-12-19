@@ -34,6 +34,12 @@ php vendor/bin/phpunit
 
 A pull request with a failing gate is not ready.
 
+Run the three gates before you commit, and put their output in the pull request. Fix the cause, never the gate: do not lower the Larastan level, do not add an ignore rule to `phpstan.neon` to silence a warning, and do not skip or delete a test to get green. A commit that only adds a failing test stands when the fix follows in the same pull request, and the pull request names that commit and shows its failing output.
+
+## Tests
+
+A failing test is a finding, not an obstacle. Never edit a test so that it passes: if a test asserts the wrong thing, say so and propose the fix in the pull request. A new feature arrives with tests for its behaviour, and a bug fix arrives with a test that failed before the fix.
+
 ## Branches and commits
 
 One branch per change, named `<type>/<short-name>`: `feat/tickets-list`, `fix/overdue-count`, `docs/contributing`.
@@ -58,6 +64,14 @@ Every change goes through a pull request, mine included. Nothing is pushed to `m
 5. I merge with a merge commit and delete the branch.
 
 If a change touches a page, add a before and after screenshot.
+
+## House rules
+
+- Do not add a dependency, a service or a config flag without saying in the pull request what it is for.
+- Never commit `.env`, keys, tokens or anything from `vendor/` or `storage/`.
+- Keep the Status section of [README.md](README.md) true. It describes what exists, not what is planned.
+- Comments explain why, not what. No commented-out code.
+- Never force push, and never rewrite a branch someone else may have pulled.
 
 ## Versioning
 
