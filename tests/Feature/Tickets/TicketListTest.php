@@ -183,6 +183,17 @@ class TicketListTest extends TestCase
         $response->assertDontSee('خطأ في الطباعة');
     }
 
+    public function test_the_search_treats_the_escape_character_literally(): void
+    {
+        $this->ticket(['number' => 1, 'title' => 'تنبيه! الفاتورة متأخرة']);
+        $this->ticket(['number' => 2, 'title' => 'خطأ في الطباعة']);
+
+        $response = $this->actingAs($this->admin)->get('/tickets?search='.urlencode('!'));
+
+        $response->assertSee('تنبيه! الفاتورة متأخرة');
+        $response->assertDontSee('خطأ في الطباعة');
+    }
+
     public function test_a_filter_survives_pagination(): void
     {
         for ($number = 1; $number <= 20; $number++) {
@@ -217,5 +228,33 @@ class TicketListTest extends TestCase
         $response = $this->actingAs($this->member)->get('/tickets');
 
         $response->assertSee('nav-item active', false);
+    }
+
+    public function test_the_list_starts_with_the_newest_ticket(): void
+    {
+        $this->ticket(['number' => 1, 'title' => 'التذكرة الأولى']);
+        $this->ticket(['number' => 2, 'title' => 'التذكرة الثانية']);
+        $this->ticket(['number' => 3, 'title' => 'التذكرة الثالثة']);
+
+        $this->actingAs($this->admin)
+            ->get('/tickets')
+            ->assertSeeInOrder(['التذكرة الثالثة', 'التذكرة الثانية', 'التذكرة الأولى']);
+    }
+
+    public function test_the_newest_tickets_sit_on_the_first_page(): void
+    {
+        for ($number = 1; $number <= 16; $number++) {
+            $this->ticket(['number' => $number, 'title' => 'تذكرة رقم '.sprintf('%02d', $number)]);
+        }
+
+        $firstPage = $this->actingAs($this->admin)->get('/tickets');
+
+        $firstPage->assertSeeInOrder(['تذكرة رقم 16', 'تذكرة رقم 15', 'تذكرة رقم 02']);
+        $firstPage->assertDontSee('تذكرة رقم 01');
+
+        $secondPage = $this->actingAs($this->admin)->get('/tickets?page=2');
+
+        $secondPage->assertSee('تذكرة رقم 01');
+        $secondPage->assertDontSee('تذكرة رقم 16');
     }
 }
