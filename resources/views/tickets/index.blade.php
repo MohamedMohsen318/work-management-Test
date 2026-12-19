@@ -69,7 +69,7 @@
                 <tbody>
                     @forelse ($tickets as $ticket)
                         <tr>
-                            <td class="ltr">#{{ $ticket->number }}</td>
+                            <td class="ltr"><a href="{{ route('tickets.show', $ticket) }}" class="ticket-link">#{{ $ticket->number }}</a></td>
                             <td>{{ $ticket->title }}</td>
                             <td><span class="badge {{ $ticket->status }}">{{ $ticket->statusLabel() }}</span></td>
                             <td><span class="badge {{ $ticket->priority }}">{{ $ticket->priorityLabel() }}</span></td>

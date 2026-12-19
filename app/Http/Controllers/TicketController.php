@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Services\TicketService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
 class TicketController extends Controller
@@ -53,6 +54,41 @@ class TicketController extends Controller
             'statuses' => Ticket::statuses(),
             'priorities' => Ticket::priorities(),
             'assignees' => $user->canSeeAllTickets() ? $this->assignees() : [],
+        ]);
+    }
+
+    public function show(Request $request, Ticket $ticket): View
+    {
+        Gate::authorize('view', $ticket);
+
+        $ticket->load(['assignee', 'creator', 'category']);
+
+        $tabs = [
+            'activity' => [
+                'label' => 'النشاط',
+                'title' => 'لا يوجد نشاط بعد',
+                'description' => 'سيظهر هنا كل تغيير على التذكرة: الحالة والأولوية والمسؤول، مع من غيّره ومتى.',
+            ],
+            'tasks' => [
+                'label' => 'المهام',
+                'title' => 'لا توجد مهام بعد',
+                'description' => 'ستظهر هنا المهام المرتبطة بهذه التذكرة، ولكل مهمة مسؤول وموعد استحقاق وحالة.',
+            ],
+            'attachments' => [
+                'label' => 'المرفقات',
+                'title' => 'لا توجد مرفقات بعد',
+                'description' => 'ستظهر هنا الملفات والصور المرفقة بهذه التذكرة، مع حجم كل ملف ومن رفعه.',
+            ],
+        ];
+
+        $requested = $request->query('tab');
+
+        $current = is_string($requested) && array_key_exists($requested, $tabs) ? $requested : 'activity';
+
+        return view('tickets.show', [
+            'ticket' => $ticket,
+            'tabs' => $tabs,
+            'current' => $current,
         ]);
     }
 

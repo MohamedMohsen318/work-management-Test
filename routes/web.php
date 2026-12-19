@@ -30,6 +30,10 @@ Route::middleware('auth')->group(function () {
         ->middleware('can:viewAny,App\Models\Ticket')
         ->name('tickets.store');
 
+    Route::get('tickets/{ticket}', [TicketController::class, 'show'])
+        ->middleware('can:viewAny,App\Models\Ticket')
+        ->name('tickets.show');
+
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 });
 
