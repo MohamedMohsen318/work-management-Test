@@ -26,6 +26,9 @@ class CreateTicketRequest extends FormRequest
 
         return [
             'title' => ['required', 'string', 'max:255'],
+            'description' => ['nullable', 'string', 'max:5000'],
+            'title_en' => ['nullable', 'string', 'max:255'],
+            'description_en' => ['nullable', 'string', 'max:5000'],
             'status' => ['required', 'string', Rule::in(array_keys(Ticket::statuses()))],
             'priority' => ['required', 'string', Rule::in(array_keys(Ticket::priorities()))],
             'category_id' => ['nullable', 'integer', Rule::exists('categories', 'id')],
@@ -44,6 +47,9 @@ class CreateTicketRequest extends FormRequest
         return [
             'title.required' => 'العنوان مطلوب.',
             'title.max' => 'العنوان أطول من 255 حرف.',
+            'description.max' => 'الوصف أطول من 5000 حرف.',
+            'title_en.max' => 'العنوان الإنجليزي أطول من 255 حرف.',
+            'description_en.max' => 'الوصف الإنجليزي أطول من 5000 حرف.',
             'status.required' => 'الحالة مطلوبة.',
             'status.in' => 'الحالة غير معروفة.',
             'priority.required' => 'الأولوية مطلوبة.',

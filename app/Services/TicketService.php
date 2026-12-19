@@ -43,9 +43,10 @@ class TicketService
     private function store(User $user, array $data): Ticket
     {
         return DB::transaction(function () use ($user, $data): Ticket {
-            return Ticket::create([
+            $ticket = Ticket::create([
                 'number' => $this->nextNumber(),
                 'title' => (string) $data['title'],
+                'description' => $this->optionalString($data, 'description'),
                 'status' => (string) $data['status'],
                 'priority' => (string) $data['priority'],
                 'category_id' => $this->optionalId($data, 'category_id'),
@@ -53,7 +54,47 @@ class TicketService
                 'due_date' => $data['due_date'] ?? null,
                 'created_by' => $user->id,
             ]);
+
+            $this->storeTranslations($ticket, $data);
+
+            return $ticket;
         });
+    }
+
+    /**
+     * The English fields of the form, written only when the user filled one. A
+     * ticket with no translation keeps the column as its only wording.
+     *
+     * @param  array<string, mixed>  $data
+     */
+    private function storeTranslations(Ticket $ticket, array $data): void
+    {
+        $fields = [
+            'title' => $this->optionalString($data, 'title_en'),
+            'description' => $this->optionalString($data, 'description_en'),
+        ];
+
+        if (array_filter($fields, fn (?string $value): bool => $value !== null) === []) {
+            return;
+        }
+
+        $ticket->setTranslation('en', $fields);
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     */
+    private function optionalString(array $data, string $key): ?string
+    {
+        $value = $data[$key] ?? null;
+
+        if (! is_string($value)) {
+            return null;
+        }
+
+        $value = trim($value);
+
+        return $value === '' ? null : $value;
     }
 
     /**

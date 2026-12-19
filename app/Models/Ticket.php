@@ -42,6 +42,7 @@ class Ticket extends Model
     protected $fillable = [
         'number',
         'title',
+        'description',
         'category_id',
         'status',
         'priority',
