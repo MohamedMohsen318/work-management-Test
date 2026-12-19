@@ -19,11 +19,17 @@ No version is tagged yet, so everything sits under Unreleased. The first tag wil
 - A tickets table with a number, title, status, priority, assignee and due date, filters and search that survive pagination, a policy that keeps a member to their own tickets, and fifty seeded tickets.
 - A create ticket page with validation in a form request, a service that numbers each ticket inside a transaction with a locking read, a success message with the number, and the tests that cover them.
 - A ticket page with the ticket data, its assignee, creator and category, tabs for activity, tasks and attachments that each show a deliberate empty state, a view rule that keeps a member to their own ticket, and the tests that cover them.
+- A category on the create form, saved with the ticket, with بدون تصنيف as the empty choice.
 
 ### Changed
 
 - README.md replaced with a project README.
 - The test suite runs against the `work_management_test` database, the way CI does.
+
+### Fixed
+
+- Creating a ticket opens the new ticket instead of returning to the list, where the new row sat on the last page out of sight.
+- Searching for a ticket number written as `#12` finds it, and `%` and `_` in a search are matched as characters instead of acting as wildcards.
 - Seeding creates the demo accounts and the sample tickets only in `local` and `testing`, and the admin password comes from `ADMIN_PASSWORD`.
 - AGENTS.md lets a commit that only adds a failing test stand when the fix follows in the same pull request; the last commit of a branch stays green.
 
