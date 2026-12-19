@@ -20,8 +20,9 @@ return [
     | Seeded Admin Account
     |--------------------------------------------------------------------------
     |
-    | The account the admin seeder creates. A production seed refuses to run
-    | without ADMIN_PASSWORD, so a deployment never ships with a known one.
+    | The account the admin seeder creates once and never touches again.
+    | Outside local and testing it refuses to create the account without
+    | ADMIN_PASSWORD, so a deployment never ships with a known password.
     |
     */
 
