@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Role;
 use App\Models\User;
 use Database\Seeders\AdminUserSeeder;
 use Database\Seeders\DatabaseSeeder;
@@ -64,5 +65,94 @@ class SeedingTest extends TestCase
         $this->expectException(RuntimeException::class);
 
         app(AdminUserSeeder::class)->run();
+    }
+
+    public function test_reseeding_does_not_reset_the_admin_password(): void
+    {
+        $this->seed(RoleSeeder::class);
+        $this->seed(AdminUserSeeder::class);
+
+        User::query()->where('email', 'admin@work-management.test')->firstOrFail()
+            ->update(['password' => 'Changed@12345']);
+
+        $this->seed(AdminUserSeeder::class);
+
+        $this->assertAdminPasswordIs('Changed@12345');
+    }
+
+    public function test_a_new_configured_password_does_not_replace_the_password_of_an_existing_admin(): void
+    {
+        $this->seed(RoleSeeder::class);
+        config(['app.admin_password' => 'First@12345']);
+        $this->seed(AdminUserSeeder::class);
+
+        config(['app.admin_password' => 'Second@12345']);
+        $this->seed(AdminUserSeeder::class);
+
+        $this->assertAdminPasswordIs('First@12345');
+    }
+
+    public function test_the_admin_seeder_stops_outside_local_and_testing_without_a_password(): void
+    {
+        $this->seed(RoleSeeder::class);
+        $this->app->detectEnvironment(fn () => 'staging');
+        config(['app.admin_password' => null]);
+
+        $this->expectException(RuntimeException::class);
+
+        app(AdminUserSeeder::class)->run();
+    }
+
+    public function test_a_production_reseed_needs_no_password_when_the_admin_exists(): void
+    {
+        $this->seed(RoleSeeder::class);
+        config(['app.admin_password' => 'First@12345']);
+        $this->seed(AdminUserSeeder::class);
+
+        $this->app->detectEnvironment(fn () => 'production');
+        config(['app.admin_password' => null]);
+
+        app(AdminUserSeeder::class)->run();
+
+        $this->assertDatabaseCount('users', 1);
+        $this->assertAdminPasswordIs('First@12345');
+    }
+
+    public function test_the_admin_seeder_refuses_to_promote_an_existing_account(): void
+    {
+        $this->seed(RoleSeeder::class);
+        $member = User::factory()->create(['email' => 'admin@work-management.test']);
+        $member->assignRole(Role::MEMBER);
+
+        $message = null;
+
+        try {
+            app(AdminUserSeeder::class)->run();
+        } catch (RuntimeException $exception) {
+            $message = $exception->getMessage();
+        }
+
+        $this->assertNotNull($message, 'The seeder did not stop on an existing account that is not an admin.');
+        $this->assertStringContainsString('admin@work-management.test', $message);
+        $this->assertFalse($member->hasRole(Role::ADMIN));
+    }
+
+    public function test_seeding_twice_leaves_the_same_data(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+        $this->seed(DatabaseSeeder::class);
+
+        $this->assertDatabaseCount('users', 3);
+        $this->assertDatabaseCount('roles', 3);
+        $this->assertDatabaseCount('categories', 4);
+        $this->assertDatabaseCount('tickets', 50);
+    }
+
+    private function assertAdminPasswordIs(string $expected): void
+    {
+        $password = User::query()->where('email', 'admin@work-management.test')->value('password');
+
+        $this->assertIsString($password);
+        $this->assertTrue(Hash::check($expected, $password));
     }
 }
