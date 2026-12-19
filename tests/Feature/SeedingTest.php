@@ -3,10 +3,13 @@
 namespace Tests\Feature;
 
 use App\Models\Role;
+use App\Models\Ticket;
 use App\Models\User;
 use Database\Seeders\AdminUserSeeder;
+use Database\Seeders\CategorySeeder;
 use Database\Seeders\DatabaseSeeder;
 use Database\Seeders\RoleSeeder;
+use Database\Seeders\TicketSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Hash;
@@ -146,6 +149,20 @@ class SeedingTest extends TestCase
         $this->assertDatabaseCount('roles', 3);
         $this->assertDatabaseCount('categories', 4);
         $this->assertDatabaseCount('tickets', 50);
+    }
+
+    public function test_the_ticket_seeder_reads_the_creator_from_the_admin_email_setting(): void
+    {
+        config(['app.admin_email' => 'owner@work-management.test']);
+
+        $this->seed(RoleSeeder::class);
+        $this->seed(CategorySeeder::class);
+        $this->seed(AdminUserSeeder::class);
+        $this->seed(TicketSeeder::class);
+
+        $owner = User::query()->where('email', 'owner@work-management.test')->firstOrFail();
+
+        $this->assertSame(50, Ticket::query()->where('created_by', $owner->id)->count());
     }
 
     private function assertAdminPasswordIs(string $expected): void
