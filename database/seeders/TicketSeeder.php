@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Category;
 use App\Models\Ticket;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -12,6 +13,7 @@ class TicketSeeder extends Seeder
     {
         $creator = User::query()->where('email', 'admin@work-management.test')->firstOrFail();
         $assigneeIds = User::query()->orderBy('id')->pluck('id')->all();
+        $categoryIds = Category::query()->orderBy('id')->pluck('id')->all();
 
         $statuses = array_keys(Ticket::statuses());
         $priorities = array_keys(Ticket::priorities());
@@ -26,6 +28,7 @@ class TicketSeeder extends Seeder
                     'status' => $statuses[$index % count($statuses)],
                     'priority' => $priorities[$index % count($priorities)],
                     'assignee_id' => $assigneeIds[$index % count($assigneeIds)],
+                    'category_id' => $categoryIds === [] ? null : $categoryIds[$index % count($categoryIds)],
                     'due_date' => now()->addDays(($index % 30) - 10)->toDateString(),
                     'created_by' => $creator->id,
                 ],

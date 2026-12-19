@@ -511,6 +511,76 @@ h1 {
     background: var(--brand-dark);
 }
 
+.detail-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.detail-head .muted {
+    margin: 4px 0 0;
+    font-size: 13px;
+}
+
+.meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+}
+
+.meta-item dt {
+    margin-bottom: 4px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.meta-item dd {
+    margin: 0;
+    font-size: 14px;
+}
+
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+}
+
+.tab {
+    padding: 7px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: var(--ink);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.tab:hover {
+    border-color: #b9c2cd;
+}
+
+.tab.active {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+}
+
+.ticket-link {
+    color: var(--brand-dark);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.ticket-link:hover {
+    text-decoration: underline;
+}
+
 .badge.open {
     background: #e8f0fe;
     color: #1758bd;
@@ -640,6 +710,14 @@ h1 {
 
     .form {
         grid-template-columns: 1fr;
+    }
+
+    .meta {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-head {
+        flex-direction: column;
     }
 
     .filters {
