@@ -338,6 +338,148 @@ h1 {
     font-size: 14px;
 }
 
+.filters {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+    align-items: end;
+    gap: 12px;
+}
+
+.filter {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.filter label {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.filter input,
+.filter select {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.filter input:focus,
+.filter select:focus {
+    outline: none;
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px rgba(31, 111, 235, 0.15);
+}
+
+.filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.filter-actions button {
+    padding: 9px 18px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--brand);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.filter-actions button:hover {
+    background: var(--brand-dark);
+}
+
+.link {
+    color: var(--brand-dark);
+    font-size: 14px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.link:hover {
+    text-decoration: underline;
+}
+
+.badge.open {
+    background: #e8f0fe;
+    color: #1758bd;
+}
+
+.badge.in_progress {
+    background: #fff3e0;
+    color: #8a5300;
+}
+
+.badge.resolved {
+    background: #e7f6ec;
+    color: #1e6b3a;
+}
+
+.badge.closed {
+    background: #eef1f5;
+    color: #5d6b7a;
+}
+
+.badge.low {
+    background: #eef1f5;
+    color: #5d6b7a;
+}
+
+.badge.medium {
+    background: #e8f0fe;
+    color: #1758bd;
+}
+
+.badge.high {
+    background: #fff3e0;
+    color: #8a5300;
+}
+
+.badge.urgent {
+    background: #fdecec;
+    color: #9b1c1c;
+}
+
+.pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.pager-item {
+    padding: 7px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: var(--ink);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.pager-item:hover {
+    border-color: #b9c2cd;
+}
+
+.pager-item.disabled {
+    color: #a9b4c0;
+    border-color: #e8ecf1;
+}
+
+.pager-info {
+    color: var(--muted);
+    font-size: 14px;
+}
+
 @media (max-width: 900px) {
     .stats {
         grid-template-columns: 1fr;
@@ -392,5 +534,13 @@ h1 {
 
     .panel {
         padding: 16px;
+    }
+
+    .filters {
+        grid-template-columns: 1fr;
+    }
+
+    .pager {
+        flex-wrap: wrap;
     }
 }
