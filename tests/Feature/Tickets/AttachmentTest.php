@@ -130,4 +130,68 @@ class AttachmentTest extends TestCase
             ->assertSee('لا توجد مرفقات بعد')
             ->assertSee('رفع الملف');
     }
+
+    public function test_an_attachment_is_deleted_with_its_file(): void
+    {
+        $this->upload($this->admin);
+
+        $media = Media::query()->firstOrFail();
+        $path = (string) $media->file;
+
+        $this->actingAs($this->admin)
+            ->delete(route('tickets.attachments.destroy', ['ticket' => $this->ticket, 'media' => $media]))
+            ->assertRedirect(route('tickets.show', ['ticket' => $this->ticket, 'tab' => 'attachments']));
+
+        $this->assertDatabaseCount('media', 0);
+        $this->assertFalse(Storage::disk(Media::disk())->exists($path));
+    }
+
+    public function test_a_member_who_is_not_the_assignee_cannot_delete(): void
+    {
+        $this->upload($this->admin);
+
+        $media = Media::query()->firstOrFail();
+
+        $this->actingAs($this->other)
+            ->delete(route('tickets.attachments.destroy', ['ticket' => $this->ticket, 'media' => $media]))
+            ->assertNotFound();
+
+        $this->assertDatabaseCount('media', 1);
+    }
+
+    public function test_a_file_of_another_ticket_cannot_be_deleted_through_this_ticket(): void
+    {
+        $other = Ticket::create([
+            'number' => 2,
+            'title' => 'تذكرة أخرى',
+            'status' => Ticket::STATUS_OPEN,
+            'priority' => Ticket::PRIORITY_MEDIUM,
+            'assignee_id' => $this->member->id,
+            'created_by' => $this->admin->id,
+        ]);
+
+        $media = $other->setMedia(
+            UploadedFile::fake()->create('other.pdf', 4, 'application/pdf'),
+            MediaType::File,
+            'tickets/2',
+        );
+
+        $this->actingAs($this->admin)
+            ->delete(route('tickets.attachments.destroy', ['ticket' => $this->ticket, 'media' => $media]))
+            ->assertNotFound();
+
+        $this->assertDatabaseCount('media', 1);
+    }
+
+    public function test_the_page_shows_a_delete_action_for_each_file(): void
+    {
+        $this->upload($this->admin);
+
+        $media = Media::query()->firstOrFail();
+
+        $this->actingAs($this->admin)
+            ->get(route('tickets.show', ['ticket' => $this->ticket, 'tab' => 'attachments']))
+            ->assertOk()
+            ->assertSee(route('tickets.attachments.destroy', ['ticket' => $this->ticket, 'media' => $media]), false);
+    }
 }

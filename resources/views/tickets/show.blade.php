@@ -59,6 +59,7 @@
                             <tr>
                                 <th scope="col">الملف</th>
                                 <th scope="col">أُضيف</th>
+                                <th scope="col">إجراء</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -66,6 +67,13 @@
                                 <tr>
                                     <td><a class="link" href="{{ $media->url() }}" rel="noopener">{{ $media->name }}</a></td>
                                     <td class="ltr">{{ $media->created_at?->format('Y-m-d') ?? '-' }}</td>
+                                    <td>
+                                        <form method="POST" action="{{ route('tickets.attachments.destroy', ['ticket' => $ticket, 'media' => $media]) }}">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="link">حذف</button>
+                                        </form>
+                                    </td>
                                 </tr>
                             @endforeach
                         </tbody>

@@ -37,6 +37,9 @@ Route::middleware('auth')->group(function () {
     Route::post('tickets/{ticket}/attachments', [TicketAttachmentController::class, 'store'])
         ->name('tickets.attachments.store');
 
+    Route::delete('tickets/{ticket}/attachments/{media}', [TicketAttachmentController::class, 'destroy'])
+        ->name('tickets.attachments.destroy');
+
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 });
 

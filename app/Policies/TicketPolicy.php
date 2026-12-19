@@ -29,4 +29,12 @@ class TicketPolicy
     {
         return $this->view($user, $ticket);
     }
+
+    /**
+     * The same rule for removing one: a file is part of the ticket.
+     */
+    public function deleteAttachment(User $user, Ticket $ticket): bool
+    {
+        return $this->view($user, $ticket);
+    }
 }

@@ -17,4 +17,13 @@ class AttachmentService
     {
         return $ticket->setMedia($file, MediaType::File, 'tickets/'.$ticket->id);
     }
+
+    /**
+     * The media model takes the file with the row, so a delete leaves nothing on
+     * the disk.
+     */
+    public function destroy(Media $media): void
+    {
+        $media->delete();
+    }
 }
