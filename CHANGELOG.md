@@ -11,7 +11,6 @@ No version is tagged yet, so everything sits under Unreleased. The first tag wil
 - A fresh Laravel 12 application with the default migrations and the two example tests.
 - Continuous integration: Pint, PHPStan with Larastan at level 5, and PHPUnit on PHP 8.2 and 8.3 against MySQL 8.0.
 - Issue forms, a pull request template, CONTRIBUTING.md and SECURITY.md.
-- AGENTS.md with the rules for working in this repository.
 - A versioning section in CONTRIBUTING.md and this changelog.
 - A login page in Arabic with validation, rate limiting and a logout route, a seeded admin account, and the tests that cover them.
 - Three roles with a role-based menu, an admin-only users page behind a policy and middleware, a seeded account for each role, and the tests that cover them.
@@ -32,8 +31,6 @@ No version is tagged yet, so everything sits under Unreleased. The first tag wil
 - The test suite runs against the `work_management_test` database, the way CI does.
 - The ticket list asks three separate role questions instead of one, and the roles of a user are read once per request instead of once per question.
 - The stylesheet writes the sidebar edge and the table alignment in logical properties, and its three button rules are one.
-- The rules for AI assistants moved from AGENTS.md into CONTRIBUTING.md.
-  AGENTS.md now points there.
 - A ticket's files are served through a route that runs the ticket policy, on a private disk, so a file URL no longer downloads for someone who cannot see the ticket.
 - The attachment form checks the upload policy before it validates, so a ticket the user may not see answers 404 instead of validation errors.
 - Storing a file drops the loaded media relation, so a file that was just stored is the one the model sees.
@@ -43,7 +40,7 @@ No version is tagged yet, so everything sits under Unreleased. The first tag wil
 - Creating a ticket opens the new ticket instead of returning to the list, where the new row sat on the last page out of sight.
 - Searching for a ticket number written as `#12` finds it, and `%` and `_` in a search are matched as characters instead of acting as wildcards.
 - Seeding creates the demo accounts and the sample tickets only in `local` and `testing`, and the admin password comes from `ADMIN_PASSWORD`.
-- AGENTS.md lets a commit that only adds a failing test stand when the fix follows in the same pull request; the last commit of a branch stays green.
+- A commit that only adds a failing test stands when the fix follows in the same pull request, and the last commit of a branch stays green.
 - Seeding again no longer resets the admin password: the admin is created once and an existing account is left alone. An existing account that is not an admin stops the seed instead of being promoted, `ADMIN_PASSWORD` is needed only to create the account, and the known fallback password works only in `local` and `testing`.
 - The ticket seeder takes the creator from `ADMIN_EMAIL` instead of a fixed address.
 - The assignee picker and its validation agree: only a user who holds a role can be assigned, and a member no longer runs the assignee query to see a filter they do not get.
