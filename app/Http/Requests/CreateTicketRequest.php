@@ -30,7 +30,7 @@ class CreateTicketRequest extends FormRequest
             'priority' => ['required', 'string', Rule::in(array_keys(Ticket::priorities()))],
             'category_id' => ['nullable', 'integer', Rule::exists('categories', 'id')],
             'assignee_id' => $mayChooseAssignee
-                ? ['nullable', 'integer', new AssignableUser]
+                ? ['bail', 'nullable', 'integer', new AssignableUser]
                 : ['prohibited'],
             'due_date' => ['nullable', 'date'],
         ];
@@ -51,6 +51,7 @@ class CreateTicketRequest extends FormRequest
             'category_id.integer' => 'التصنيف المختار غير صحيح.',
             'category_id.exists' => 'التصنيف المختار غير موجود.',
             'assignee_id.integer' => 'المسؤول المختار غير صحيح.',
+            'assignee_id.assignable_user' => 'المسؤول المختار غير موجود.',
             'assignee_id.prohibited' => 'لا يمكنك تعيين مسؤول لهذه التذكرة.',
             'due_date.date' => 'تاريخ الاستحقاق غير صحيح.',
         ];
