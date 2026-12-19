@@ -34,11 +34,15 @@ trait HasMediaTrait
         $path = $file instanceof UploadedFile ? (string) $file->store($directory, $disk) : $file;
 
         try {
-            return DB::transaction(fn (): Media => $this->media()->create([
+            $media = DB::transaction(fn (): Media => $this->media()->create([
                 'name' => $name,
                 'type' => $type instanceof MediaType ? $type : MediaType::from($type),
                 'file' => $path,
             ]));
+
+            $this->unsetRelation('media');
+
+            return $media;
         } catch (Throwable $exception) {
             if ($file instanceof UploadedFile) {
                 Storage::disk($disk)->delete($path);
@@ -69,11 +73,23 @@ trait HasMediaTrait
         });
     }
 
+    /**
+     * The first image, linked through the ticket download route: a file has no
+     * public URL of its own, because the route is what runs the policy.
+     *
+     * The loaded relation answers when there is one, and a page that has not
+     * loaded it asks the database for a single image instead of every file.
+     */
     public function getFirstImageUrl(): ?string
     {
-        $media = $this->media->firstWhere('type', MediaType::Image)
-            ?? $this->media()->where('type', MediaType::Image->value)->first();
+        $media = $this->relationLoaded('media')
+            ? $this->media->firstWhere('type', MediaType::Image)
+            : $this->media()->where('type', MediaType::Image->value)->first();
 
-        return $media?->url();
+        if (! $media instanceof Media) {
+            return null;
+        }
+
+        return route('tickets.attachments.download', ['ticket' => $this->getKey(), 'media' => $media]);
     }
 }

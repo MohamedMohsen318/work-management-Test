@@ -69,7 +69,7 @@
                         <tbody>
                             @foreach ($ticket->media->sortByDesc('id') as $media)
                                 <tr>
-                                    <td><a class="link" href="{{ $media->url() }}" rel="noopener">{{ $media->name }}</a></td>
+                                    <td><a class="link" href="{{ route('tickets.attachments.download', ['ticket' => $ticket, 'media' => $media]) }}" rel="noopener">{{ $media->name }}</a></td>
                                     <td class="ltr">{{ $media->created_at?->format('Y-m-d') ?? '-' }}</td>
                                     <td>
                                         <form method="POST" action="{{ route('tickets.attachments.destroy', ['ticket' => $ticket, 'media' => $media]) }}">

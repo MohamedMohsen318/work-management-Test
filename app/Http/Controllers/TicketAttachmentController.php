@@ -11,6 +11,8 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Storage;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class TicketAttachmentController extends Controller
 {
@@ -53,6 +55,29 @@ class TicketAttachmentController extends Controller
         return redirect()
             ->route('tickets.show', ['ticket' => $ticket, 'tab' => 'attachments'])
             ->with('status', 'تم حذف الملف.');
+    }
+
+    /**
+     * A file has no public URL: this route is the only way to it, and it runs the
+     * same view rule the ticket page runs before a byte leaves the disk.
+     */
+    public function download(Request $request, Ticket $ticket, Media $media): StreamedResponse
+    {
+        $user = $request->user();
+
+        if (! $user instanceof User) {
+            abort(403);
+        }
+
+        abort_unless(Gate::allows('downloadAttachment', $ticket), 404);
+        abort_unless($this->belongsTo($ticket, $media), 404);
+
+        $disk = Storage::disk(Media::disk());
+        $path = (string) $media->file;
+
+        abort_unless($disk->exists($path), 404);
+
+        return $disk->download($path, (string) $media->name);
     }
 
     /**

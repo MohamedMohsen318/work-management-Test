@@ -7,6 +7,7 @@ use App\Models\Media;
 use App\Models\Ticket;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -54,16 +55,40 @@ class MediaStorageTest extends TestCase
         $this->assertSame('imported.pdf', $media->name);
     }
 
-    public function test_the_first_image_url_comes_from_the_configured_disk(): void
+    public function test_the_first_image_url_points_at_the_download_route(): void
     {
         $this->assertNull($this->ticket->getFirstImageUrl());
 
+        $media = $this->ticket->setMedia(UploadedFile::fake()->image('photo.png'), MediaType::Image, 'tickets/1');
+
+        $this->assertSame(
+            route('tickets.attachments.download', ['ticket' => $this->ticket, 'media' => $media]),
+            $this->ticket->getFirstImageUrl(),
+        );
+    }
+
+    public function test_a_file_stored_a_moment_ago_is_the_first_image(): void
+    {
+        $this->ticket->load('media');
+
         $this->ticket->setMedia(UploadedFile::fake()->image('photo.png'), MediaType::Image, 'tickets/1');
 
-        $url = $this->ticket->getFirstImageUrl();
+        $this->assertNotNull($this->ticket->getFirstImageUrl());
+    }
 
-        $this->assertNotNull($url);
-        $this->assertStringContainsString('/storage/tickets/1/', $url);
+    public function test_a_loaded_relation_answers_without_a_query(): void
+    {
+        $this->ticket->setMedia(UploadedFile::fake()->image('photo.png'), MediaType::Image, 'tickets/1');
+        $this->ticket->load('media');
+
+        $queries = 0;
+
+        DB::listen(function () use (&$queries): void {
+            $queries++;
+        });
+
+        $this->assertNotNull($this->ticket->getFirstImageUrl());
+        $this->assertSame(0, $queries);
     }
 
     public function test_deleting_the_row_removes_the_file(): void
