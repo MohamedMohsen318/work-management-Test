@@ -6,7 +6,7 @@ I am building it in the open as a portfolio project, one issue and one pull requ
 
 ## Status
 
-Early. The repository today has a login page and roles: the framework skeleton, the login and logout routes, three roles with a role-based menu, an admin-only users page behind a policy, a seeded account for each role, the tests that cover them, continuous integration and the repository files. There is no ticket, no task and no sprint yet. I keep this section honest as the work lands, so read the roadmap as the plan, not as a description of what exists.
+Early. The repository today has a login page, roles and the app shell: the framework skeleton, the login and logout routes, three roles with a role-based menu, an admin-only users page behind a policy, a dashboard with live counts and an empty state, one shared layout every page uses, a seeded account for each role, the tests that cover them, continuous integration and the repository files. There is no ticket, no task and no sprint yet. I keep this section honest as the work lands, so read the roadmap as the plan, not as a description of what exists.
 
 ## Who it is for
 
@@ -15,7 +15,7 @@ Small teams that run client work on tickets and sprints and still need to hand a
 ## Stack
 
 - PHP 8.2 or newer, Laravel 12
-- Blade views, Tailwind CSS 4 and Vite
+- Blade views and plain CSS in `public/css`, no build step. The Tailwind and Vite toolchain is installed but not used yet.
 - SQLite for a quick local start, MySQL 8 in CI
 - PHPUnit 11 for tests, Larastan at level 5 for static analysis, Pint for code style
 - GitHub Actions running the three gates on PHP 8.2 and 8.3

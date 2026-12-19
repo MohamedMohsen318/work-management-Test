@@ -1,0 +1,13 @@
+@props(['title', 'description'])
+
+<div class="empty">
+    <span class="empty-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="3" width="16" height="18" rx="3"></rect>
+            <path d="M8 8h8M8 12h8M8 16h5"></path>
+        </svg>
+    </span>
+
+    <h2>{{ $title }}</h2>
+    <p>{{ $description }}</p>
+</div>
