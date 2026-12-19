@@ -48,7 +48,10 @@
     <section class="panel">
         <div class="panel-head">
             <h2>كل التذاكر</h2>
-            <span class="muted">{{ $tickets->total() }} تذكرة</span>
+            <div class="panel-actions">
+                <span class="muted">{{ $tickets->total() }} تذكرة</span>
+                <a class="button" href="{{ route('tickets.create') }}">تذكرة جديدة</a>
+            </div>
         </div>
 
         <div class="table-wrap">

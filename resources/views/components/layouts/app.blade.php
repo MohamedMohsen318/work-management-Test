@@ -26,6 +26,10 @@
             </header>
 
             <main class="content">
+                @if (session('status'))
+                    <div class="alert" role="status">{{ session('status') }}</div>
+                @endif
+
                 {{ $slot }}
             </main>
         </div>

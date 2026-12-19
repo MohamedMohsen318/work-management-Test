@@ -17,6 +17,7 @@ No version is tagged yet, so everything sits under Unreleased. The first tag wil
 - Three roles with a role-based menu, an admin-only users page behind a policy and middleware, a seeded account for each role, and the tests that cover them.
 - One Blade layout with a sidebar, a header and a breadcrumb, a dashboard with live counts and a deliberate empty state, and styles that work down to phone width.
 - A tickets table with a number, title, status, priority, assignee and due date, filters and search that survive pagination, a policy that keeps a member to their own tickets, and fifty seeded tickets.
+- A create ticket page with validation in a form request, a service that numbers each ticket inside a transaction with a locking read, a success message with the number, and the tests that cover them.
 
 ### Changed
 
