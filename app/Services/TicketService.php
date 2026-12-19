@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Activity;
 use App\Models\Ticket;
 use App\Models\TicketCounter;
 use App\Models\User;
@@ -14,6 +15,10 @@ class TicketService
      * How many times a create is tried before the failure is raised.
      */
     private const ATTEMPTS = 3;
+
+    public function __construct(private readonly ActivityRecorder $activities = new ActivityRecorder)
+    {
+    }
 
     /**
      * @param  array<string, mixed>  $data
@@ -57,6 +62,8 @@ class TicketService
             ]);
 
             $this->storeTranslations($ticket, $data);
+
+            $this->activities->record($ticket, Activity::EVENT_CREATED, $user);
 
             return $ticket;
         });
