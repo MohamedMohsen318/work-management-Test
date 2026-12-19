@@ -12,6 +12,17 @@ The application is written in Arabic, so the columns hold the Arabic wording. A 
 
 Early. What exists today: a login page and logout, three roles with a role-based menu, one shared layout every page uses, an admin-only users page behind a policy, a dashboard that shows the tickets a person may see with a count per status and the five newest, a tickets table with filters, search and pagination, a create form that saves a category and numbers each ticket inside a transaction, and a ticket page with its own tabs, the attachments tab listing a ticket's files with an upload form and a delete, a description on a ticket with an English title and description beside it, and an English name for every category. One rule decides who sees what: an admin and a project manager see every ticket, a member sees only the tickets assigned to them. The seed gives each role an account, the pages have tests, and continuous integration runs the three gates. There is no task and no sprint yet. I keep this section honest as the work lands, so read the roadmap as the plan, not as a description of what exists.
 
+## How this is built
+
+I build this project with AI coding assistants, under the rules in
+[CONTRIBUTING.md](CONTRIBUTING.md#working-with-ai-assistants). The assistants
+draft code, tests and documentation. I decide what gets built, review each
+change before it is merged, and answer for the result.
+
+Every change follows the same path: an issue, a branch, a pull request and a
+green CI run (Pint, Larastan and PHPUnit). The commits carry my name because I
+am the one who merges and answers for them, not because no assistant took part.
+
 ## Who it is for
 
 Small teams that run client work on tickets and sprints and still need to hand a customer a simple status page. A team sees only its own tickets, roles decide what a person can do, and a customer gets a read-only link to their own ticket.
