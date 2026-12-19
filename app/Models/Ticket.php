@@ -4,17 +4,18 @@ namespace App\Models;
 
 use App\Enums\TicketPriority;
 use App\Enums\TicketStatus;
+use App\Models\Relations\HasTicketRelationsTrait;
 use App\Models\Traits\HasActivitiesTrait;
 use App\Models\Traits\HasMediaTrait;
 use App\Models\Traits\HasTicketScopesTrait;
 use App\Models\Traits\HasTranslationsTrait;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Ticket extends Model
 {
     use HasActivitiesTrait;
     use HasMediaTrait;
+    use HasTicketRelationsTrait;
     use HasTicketScopesTrait;
     use HasTranslationsTrait;
 
@@ -75,29 +76,5 @@ class Ticket extends Model
     public function priorityLabel(): string
     {
         return TicketPriority::tryFrom($this->priority)?->label() ?? $this->priority;
-    }
-
-    /**
-     * @return BelongsTo<Category, $this>
-     */
-    public function category(): BelongsTo
-    {
-        return $this->belongsTo(Category::class);
-    }
-
-    /**
-     * @return BelongsTo<User, $this>
-     */
-    public function assignee(): BelongsTo
-    {
-        return $this->belongsTo(User::class, 'assignee_id');
-    }
-
-    /**
-     * @return BelongsTo<User, $this>
-     */
-    public function creator(): BelongsTo
-    {
-        return $this->belongsTo(User::class, 'created_by');
     }
 }
