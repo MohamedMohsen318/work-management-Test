@@ -30,24 +30,17 @@ trait HasMediaTrait
     public function setMedia(UploadedFile|string $file, MediaType|string $type, string $directory): Media
     {
         $disk = Media::disk();
-        $uploaded = $file instanceof UploadedFile;
         $name = $file instanceof UploadedFile ? $file->getClientOriginalName() : basename($file);
-        $path = $file instanceof UploadedFile ? null : $file;
+        $path = $file instanceof UploadedFile ? (string) $file->store($directory, $disk) : $file;
 
         try {
-            return DB::transaction(function () use ($file, $type, $directory, $disk, $name, &$path): Media {
-                if ($file instanceof UploadedFile) {
-                    $path = (string) $file->store($directory, $disk);
-                }
-
-                return $this->media()->create([
-                    'name' => $name,
-                    'type' => $type instanceof MediaType ? $type : MediaType::from($type),
-                    'file' => $path,
-                ]);
-            });
+            return DB::transaction(fn (): Media => $this->media()->create([
+                'name' => $name,
+                'type' => $type instanceof MediaType ? $type : MediaType::from($type),
+                'file' => $path,
+            ]));
         } catch (Throwable $exception) {
-            if ($uploaded && $path !== null) {
+            if ($file instanceof UploadedFile) {
                 Storage::disk($disk)->delete($path);
             }
 
