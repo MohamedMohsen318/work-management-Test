@@ -69,7 +69,7 @@ class TicketController extends Controller
     {
         abort_unless(Gate::allows('view', $ticket), 404);
 
-        $ticket->load(['assignee', 'creator', 'category']);
+        $ticket->load(['assignee', 'creator', 'category', 'media']);
 
         $tabs = [
             'activity' => [

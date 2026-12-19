@@ -49,6 +49,55 @@
             @endforeach
         </nav>
 
-        <x-empty-state :title="$tabs[$current]['title']" :description="$tabs[$current]['description']" />
+        @if ($current === 'attachments')
+            @if ($ticket->media->isEmpty())
+                <x-empty-state :title="$tabs['attachments']['title']" :description="$tabs['attachments']['description']" />
+            @else
+                <div class="table-wrap">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th scope="col">الملف</th>
+                                <th scope="col">أُضيف</th>
+                                <th scope="col">إجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($ticket->media->sortByDesc('id') as $media)
+                                <tr>
+                                    <td><a class="link" href="{{ $media->url() }}" rel="noopener">{{ $media->name }}</a></td>
+                                    <td class="ltr">{{ $media->created_at?->format('Y-m-d') ?? '-' }}</td>
+                                    <td>
+                                        <form method="POST" action="{{ route('tickets.attachments.destroy', ['ticket' => $ticket, 'media' => $media]) }}">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="link">حذف</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            @endif
+
+            <form method="POST" action="{{ route('tickets.attachments.store', $ticket) }}" enctype="multipart/form-data" class="form" data-once data-saving-label="جارٍ الرفع…">
+                @csrf
+
+                <div class="field field-wide">
+                    <label for="file">ملف جديد</label>
+                    <input id="file" type="file" name="file" required>
+                    @error('file')
+                        <span class="field-error">{{ $message }}</span>
+                    @enderror
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit">رفع الملف</button>
+                </div>
+            </form>
+        @else
+            <x-empty-state :title="$tabs[$current]['title']" :description="$tabs[$current]['description']" />
+        @endif
     </section>
 </x-layouts.app>

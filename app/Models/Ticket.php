@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Traits\HasMediaTrait;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Ticket extends Model
 {
+    use HasMediaTrait;
+
     public const STATUS_OPEN = 'open';
 
     public const STATUS_IN_PROGRESS = 'in_progress';
