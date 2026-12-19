@@ -16,7 +16,7 @@ Small teams that run client work on tickets and sprints and still need to hand a
 
 - PHP 8.2 or newer, Laravel 12
 - Blade views and plain CSS in `public/css`, no build step. The Tailwind and Vite toolchain is installed but not used yet.
-- SQLite for a quick local start, MySQL 8 in CI
+- SQLite for a quick local start, MySQL 8 for the tests and in CI
 - PHPUnit 11 for tests, Larastan at level 5 for static analysis, Pint for code style
 - GitHub Actions running the three gates on PHP 8.2 and 8.3
 
@@ -38,13 +38,23 @@ The first `migrate` offers to create `database/database.sqlite`; answer yes. The
 
 To use MySQL instead, create an empty database, set the `DB_*` values in `.env`, and run `php artisan migrate` again.
 
+### The tests need MySQL
+
+The tests never run on SQLite. `phpunit.xml` sets `DB_CONNECTION=mysql` and the database `work_management_test`, and takes the host, the port, the user and the password from `.env`, so create that database once before the first run:
+
+```sql
+CREATE DATABASE work_management_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+The credentials it expects are `DB_USERNAME` and `DB_PASSWORD` from your `.env`; CI uses `root` and `root` against MySQL 8.0. The suite migrates that database from scratch on every run, so give it a database of its own and never point it at the one you work in.
+
 ## Seed the database
 
 ```powershell
 php artisan db:seed
 ```
 
-The seed always creates the three roles, the four categories and one admin. In `local` and `testing` it also creates a project manager, a member and fifty sample tickets. Production never gets the demo accounts or the sample tickets.
+The seed always creates the three roles, the four categories and one admin. In `local` and `testing` it also creates a project manager, a member and fifty sample tickets. Production never gets the demo accounts or the sample tickets, and asking for either seeder directly with `--class` refuses outside `local` and `testing` too.
 
 ### The first admin
 
@@ -60,6 +70,18 @@ On a server, seed with `php artisan db:seed --force`, because Laravel asks for c
 - Outside `local` and `testing`, `ADMIN_PASSWORD` is required to create the account, and the seed stops without it. Only local work and the tests fall back to a known password.
 - The seeder never changes an account that already exists. Seeding again keeps the password, so you can remove `ADMIN_PASSWORD` from `.env` after the first run.
 - If `ADMIN_EMAIL` belongs to an account that is not an admin, the seed stops instead of promoting it. Use a new address, or give that account the admin role yourself.
+
+### The demo accounts
+
+In `local` and `testing` the seed also creates one account per role, so a fresh clone can log in straight after `php artisan db:seed`:
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Admin | the address in `ADMIN_EMAIL`, `admin@work-management.test` by default | the value of `ADMIN_PASSWORD`, or `Admin@12345` when it is empty |
+| Project manager | `manager@work-management.test` | `Manager@12345` |
+| Member | `member@work-management.test` | `Member@12345` |
+
+Those passwords are written for local work only, which is why the two demo seeders refuse to run outside `local` and `testing`.
 
 ## The three gates
 

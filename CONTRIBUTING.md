@@ -6,7 +6,7 @@ Issues and pull requests are welcome. Keep a change small and say why in the pul
 
 ## Run it locally
 
-You need PHP 8.2 or newer and Composer. SQLite is the default and needs nothing extra.
+You need PHP 8.2 or newer and Composer. SQLite is the default for local work and needs nothing extra; the tests still need MySQL, as the gates below say.
 
 ```powershell
 git clone https://github.com/MohamedMohsen318/work-management-system.git
@@ -30,7 +30,7 @@ vendor/bin/phpstan analyse --memory-limit=512M
 php vendor/bin/phpunit
 ```
 
-`pint --test` checks the style (`vendor/bin/pint` fixes it), `phpstan analyse` runs Larastan at level 5 from `phpstan.neon`, and `phpunit` runs the tests. Locally the tests use the database in `.env`. CI runs all three on PHP 8.2 and 8.3 against MySQL 8.0.
+`pint --test` checks the style (`vendor/bin/pint` fixes it), `phpstan analyse` runs Larastan at level 5 from `phpstan.neon`, and `phpunit` runs the tests. The tests always run on MySQL: `phpunit.xml` sets the connection and the database `work_management_test`, and takes the credentials from `.env`. Create that database before the first run, and never point it at the database you work in. CI runs all three on PHP 8.2 and 8.3 against MySQL 8.0.
 
 A pull request with a failing gate is not ready.
 
