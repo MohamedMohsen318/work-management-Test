@@ -33,7 +33,7 @@ Types: `feat`, `fix`, `docs`, `test`, `refactor`, `ci`, `chore`, `build`, `style
 
 ## main
 
-Never push to `main`, never force push, never rewrite a branch someone else may have pulled. Every change goes through a pull request against `main`, with CI green, and is merged with a merge commit. The branch is deleted after the merge.
+Never push to `main`, never force push, never rewrite a branch someone else may have pulled. Every change goes through a pull request against `main`, with CI green, and is merged with a merge commit. The branch is kept after the merge, so a phase can be reviewed later.
 
 ## Where things live
 
