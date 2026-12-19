@@ -6,11 +6,14 @@ use App\Models\Category;
 use App\Models\Ticket;
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use RuntimeException;
 
 class TicketSeeder extends Seeder
 {
     public function run(): void
     {
+        $this->ensureEnvironment();
+
         $creator = User::query()->where('email', (string) config('app.admin_email'))->firstOrFail();
         $assigneeIds = User::query()->orderBy('id')->pluck('id')->all();
         $categoryIds = Category::query()->orderBy('id')->pluck('id')->all();
@@ -33,6 +36,17 @@ class TicketSeeder extends Seeder
                     'created_by' => $creator->id,
                 ],
             );
+        }
+    }
+
+    /**
+     * The sample tickets belong to a demo database, so the seeder refuses to run
+     * anywhere else, whoever calls it.
+     */
+    private function ensureEnvironment(): void
+    {
+        if (! app()->environment(['local', 'testing'])) {
+            throw new RuntimeException('The sample tickets seeder only runs in local and testing.');
         }
     }
 

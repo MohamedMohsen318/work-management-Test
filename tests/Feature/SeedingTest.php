@@ -8,6 +8,7 @@ use App\Models\User;
 use Database\Seeders\AdminUserSeeder;
 use Database\Seeders\CategorySeeder;
 use Database\Seeders\DatabaseSeeder;
+use Database\Seeders\DemoUserSeeder;
 use Database\Seeders\RoleSeeder;
 use Database\Seeders\TicketSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -163,6 +164,57 @@ class SeedingTest extends TestCase
         $owner = User::query()->where('email', 'owner@work-management.test')->firstOrFail();
 
         $this->assertSame(50, Ticket::query()->where('created_by', $owner->id)->count());
+    }
+
+    public function test_the_demo_account_seeder_stops_outside_local_and_testing(): void
+    {
+        $this->app->detectEnvironment(fn () => 'production');
+
+        $this->expectException(RuntimeException::class);
+
+        app(DemoUserSeeder::class)->run();
+    }
+
+    public function test_the_demo_account_seeder_creates_nothing_when_it_stops(): void
+    {
+        $this->app->detectEnvironment(fn () => 'production');
+
+        try {
+            app(DemoUserSeeder::class)->run();
+        } catch (RuntimeException) {
+            // The test above is the one that asserts the seeder stops.
+        }
+
+        $this->assertDatabaseMissing('users', ['email' => 'manager@work-management.test']);
+        $this->assertDatabaseMissing('users', ['email' => 'member@work-management.test']);
+    }
+
+    public function test_the_ticket_seeder_stops_outside_local_and_testing(): void
+    {
+        $this->seed(RoleSeeder::class);
+        $this->seed(AdminUserSeeder::class);
+
+        $this->app->detectEnvironment(fn () => 'production');
+
+        $this->expectException(RuntimeException::class);
+
+        app(TicketSeeder::class)->run();
+    }
+
+    public function test_the_ticket_seeder_creates_nothing_when_it_stops(): void
+    {
+        $this->seed(RoleSeeder::class);
+        $this->seed(AdminUserSeeder::class);
+
+        $this->app->detectEnvironment(fn () => 'production');
+
+        try {
+            app(TicketSeeder::class)->run();
+        } catch (RuntimeException) {
+            // The test above is the one that asserts the seeder stops.
+        }
+
+        $this->assertDatabaseCount('tickets', 0);
     }
 
     private function assertAdminPasswordIs(string $expected): void
