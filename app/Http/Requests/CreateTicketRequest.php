@@ -1,0 +1,55 @@
+<?php
+
+namespace App\Http\Requests;
+
+use App\Models\Ticket;
+use App\Models\User;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+
+class CreateTicketRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    /**
+     * @return array<string, array<int, mixed>>
+     */
+    public function rules(): array
+    {
+        $user = $this->user();
+
+        $mayChooseAssignee = $user instanceof User && $user->canSeeAllTickets();
+
+        return [
+            'title' => ['required', 'string', 'max:255'],
+            'status' => ['required', 'string', Rule::in(array_keys(Ticket::statuses()))],
+            'priority' => ['required', 'string', Rule::in(array_keys(Ticket::priorities()))],
+            'assignee_id' => $mayChooseAssignee
+                ? ['nullable', 'integer', Rule::exists('users', 'id')]
+                : ['prohibited'],
+            'due_date' => ['nullable', 'date'],
+        ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'title.required' => 'العنوان مطلوب.',
+            'title.max' => 'العنوان أطول من 255 حرف.',
+            'status.required' => 'الحالة مطلوبة.',
+            'status.in' => 'الحالة غير معروفة.',
+            'priority.required' => 'الأولوية مطلوبة.',
+            'priority.in' => 'الأولوية غير معروفة.',
+            'assignee_id.integer' => 'المسؤول المختار غير صحيح.',
+            'assignee_id.exists' => 'المسؤول المختار غير موجود.',
+            'assignee_id.prohibited' => 'لا يمكنك تعيين مسؤول لهذه التذكرة.',
+            'due_date.date' => 'تاريخ الاستحقاق غير صحيح.',
+        ];
+    }
+}
