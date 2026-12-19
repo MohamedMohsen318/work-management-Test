@@ -16,9 +16,7 @@ class TicketService
      */
     private const ATTEMPTS = 3;
 
-    public function __construct(private readonly ActivityRecorder $activities = new ActivityRecorder)
-    {
-    }
+    public function __construct(private readonly ActivityRecorder $activities = new ActivityRecorder) {}
 
     /**
      * @param  array<string, mixed>  $data
