@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\TicketPriority;
 use App\Enums\TicketStatus;
 use App\Models\Category;
 use App\Models\Ticket;
@@ -21,7 +22,7 @@ class TicketSeeder extends Seeder
         $categoryIds = Category::query()->orderBy('id')->pluck('id')->all();
 
         $statuses = TicketStatus::values();
-        $priorities = array_keys(Ticket::priorities());
+        $priorities = array_keys(TicketPriority::labels());
 
         $highest = 0;
 

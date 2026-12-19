@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Translations;
 
+use App\Enums\TicketPriority;
+use App\Enums\TicketStatus;
 use App\Models\Ticket;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -22,8 +24,8 @@ class TranslationStorageTest extends TestCase
         $this->ticket = Ticket::create([
             'number' => 1,
             'title' => 'الفاتورة لا تُحفظ عند إضافة خصم',
-            'status' => Ticket::STATUS_OPEN,
-            'priority' => Ticket::PRIORITY_MEDIUM,
+            'status' => TicketStatus::Open->value,
+            'priority' => TicketPriority::Medium->value,
         ]);
     }
 

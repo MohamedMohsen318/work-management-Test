@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Tickets;
 
+use App\Enums\TicketPriority;
+use App\Enums\TicketStatus;
 use App\Models\Role;
 use App\Models\Ticket;
 use App\Models\User;
@@ -53,8 +55,8 @@ class TicketListTest extends TestCase
         return Ticket::create(array_merge([
             'number' => is_int($next) ? $next + 1 : 1,
             'title' => 'تذكرة تجريبية',
-            'status' => Ticket::STATUS_OPEN,
-            'priority' => Ticket::PRIORITY_MEDIUM,
+            'status' => TicketStatus::Open->value,
+            'priority' => TicketPriority::Medium->value,
             'assignee_id' => $this->member->id,
             'due_date' => now()->addDays(5)->toDateString(),
             'created_by' => $this->admin->id,
@@ -97,8 +99,8 @@ class TicketListTest extends TestCase
 
     public function test_the_status_filter_narrows_the_list(): void
     {
-        $this->ticket(['number' => 1, 'title' => 'تذكرة مفتوحة', 'status' => Ticket::STATUS_OPEN]);
-        $this->ticket(['number' => 2, 'title' => 'تذكرة مغلقة', 'status' => Ticket::STATUS_CLOSED]);
+        $this->ticket(['number' => 1, 'title' => 'تذكرة مفتوحة', 'status' => TicketStatus::Open->value]);
+        $this->ticket(['number' => 2, 'title' => 'تذكرة مغلقة', 'status' => TicketStatus::Closed->value]);
 
         $response = $this->actingAs($this->admin)->get('/tickets?status=closed');
 
@@ -108,8 +110,8 @@ class TicketListTest extends TestCase
 
     public function test_the_priority_filter_narrows_the_list(): void
     {
-        $this->ticket(['number' => 1, 'title' => 'تذكرة عاجلة', 'priority' => Ticket::PRIORITY_URGENT]);
-        $this->ticket(['number' => 2, 'title' => 'تذكرة منخفضة', 'priority' => Ticket::PRIORITY_LOW]);
+        $this->ticket(['number' => 1, 'title' => 'تذكرة عاجلة', 'priority' => TicketPriority::Urgent->value]);
+        $this->ticket(['number' => 2, 'title' => 'تذكرة منخفضة', 'priority' => TicketPriority::Low->value]);
 
         $response = $this->actingAs($this->admin)->get('/tickets?priority=urgent');
 
@@ -197,7 +199,7 @@ class TicketListTest extends TestCase
     public function test_a_filter_survives_pagination(): void
     {
         for ($number = 1; $number <= 20; $number++) {
-            $this->ticket(['number' => $number, 'status' => Ticket::STATUS_OPEN]);
+            $this->ticket(['number' => $number, 'status' => TicketStatus::Open->value]);
         }
 
         $response = $this->actingAs($this->admin)->get('/tickets?status=open');

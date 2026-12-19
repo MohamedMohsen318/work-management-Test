@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Tickets;
 
+use App\Enums\TicketPriority;
+use App\Enums\TicketStatus;
 use App\Models\Category;
 use App\Models\Role;
 use App\Models\Ticket;
@@ -52,8 +54,8 @@ class CreateTicketTest extends TestCase
     {
         return array_merge([
             'title' => 'تذكرة جديدة',
-            'status' => Ticket::STATUS_OPEN,
-            'priority' => Ticket::PRIORITY_MEDIUM,
+            'status' => TicketStatus::Open->value,
+            'priority' => TicketPriority::Medium->value,
             'due_date' => now()->addDays(7)->toDateString(),
         ], $overrides);
     }
@@ -107,8 +109,8 @@ class CreateTicketTest extends TestCase
         $this->assertDatabaseHas('tickets', [
             'number' => 1,
             'title' => 'تذكرة جديدة',
-            'status' => Ticket::STATUS_OPEN,
-            'priority' => Ticket::PRIORITY_MEDIUM,
+            'status' => TicketStatus::Open->value,
+            'priority' => TicketPriority::Medium->value,
             'assignee_id' => $this->member->id,
             'created_by' => $this->member->id,
         ]);
@@ -180,7 +182,7 @@ class CreateTicketTest extends TestCase
 
     public function test_a_ticket_cannot_be_created_resolved_or_closed(): void
     {
-        foreach ([Ticket::STATUS_RESOLVED, Ticket::STATUS_CLOSED] as $status) {
+        foreach ([TicketStatus::Resolved->value, TicketStatus::Closed->value] as $status) {
             $this->actingAs($this->member)
                 ->post('/tickets', $this->payload(['status' => $status]))
                 ->assertSessionHasErrors('status');

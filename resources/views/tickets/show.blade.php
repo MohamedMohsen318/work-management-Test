@@ -1,3 +1,6 @@
+@use('App\Enums\TicketStatus')
+@use('App\Enums\TicketPriority')
+
 <x-layouts.app :title="'تذكرة #'.$ticket->number" :breadcrumbs="[['label' => 'التذاكر', 'url' => route('tickets.index')], ['label' => 'تذكرة #'.$ticket->number]]">
     <section class="panel">
         <div class="detail-head">
@@ -16,12 +19,12 @@
         <dl class="meta">
             <div class="meta-item">
                 <dt>الحالة</dt>
-                <dd><span class="badge {{ $ticket->status }}">{{ $ticket->statusLabel() }}</span></dd>
+                <dd><span class="badge {{ $ticket->status }}">{{ TicketStatus::labelFor($ticket->status) }}</span></dd>
             </div>
 
             <div class="meta-item">
                 <dt>الأولوية</dt>
-                <dd><span class="badge {{ $ticket->priority }}">{{ $ticket->priorityLabel() }}</span></dd>
+                <dd><span class="badge {{ $ticket->priority }}">{{ TicketPriority::labelFor($ticket->priority) }}</span></dd>
             </div>
 
             <div class="meta-item">

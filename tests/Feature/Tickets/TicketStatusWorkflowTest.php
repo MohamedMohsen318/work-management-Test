@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Tickets;
 
+use App\Enums\TicketPriority;
 use App\Enums\TicketStatus;
 use App\Models\Role;
 use App\Models\Ticket;
@@ -55,7 +56,7 @@ class TicketStatusWorkflowTest extends TestCase
             'number' => $this->numbers,
             'title' => 'تذكرة رقم '.$this->numbers,
             'status' => $status,
-            'priority' => Ticket::PRIORITY_MEDIUM,
+            'priority' => TicketPriority::Medium->value,
             'assignee_id' => ($assignee ?? $this->member)->id,
             'created_by' => $this->admin->id,
         ]);

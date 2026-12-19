@@ -3,6 +3,8 @@
 namespace Tests\Feature\Roles;
 
 use App\Enums\MediaType;
+use App\Enums\TicketPriority;
+use App\Enums\TicketStatus;
 use App\Models\Media;
 use App\Models\Role;
 use App\Models\Ticket;
@@ -61,8 +63,8 @@ class RoleEdgeCasesTest extends TestCase
         return Ticket::create([
             'number' => $number,
             'title' => $title,
-            'status' => Ticket::STATUS_OPEN,
-            'priority' => Ticket::PRIORITY_MEDIUM,
+            'status' => TicketStatus::Open->value,
+            'priority' => TicketPriority::Medium->value,
             'assignee_id' => $assigneeId,
             'created_by' => $this->admin->id,
         ]);
@@ -75,8 +77,8 @@ class RoleEdgeCasesTest extends TestCase
     {
         return [
             'title' => 'تذكرة جديدة',
-            'status' => Ticket::STATUS_OPEN,
-            'priority' => Ticket::PRIORITY_MEDIUM,
+            'status' => TicketStatus::Open->value,
+            'priority' => TicketPriority::Medium->value,
         ];
     }
 
