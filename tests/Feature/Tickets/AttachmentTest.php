@@ -103,6 +103,15 @@ class AttachmentTest extends TestCase
         $this->post(route('tickets.attachments.store', $this->ticket), [])->assertRedirect(route('login'));
     }
 
+    public function test_a_member_who_cannot_see_the_ticket_gets_404_before_the_body_is_validated(): void
+    {
+        $this->actingAs($this->other)
+            ->post(route('tickets.attachments.store', $this->ticket), [])
+            ->assertNotFound();
+
+        $this->assertDatabaseCount('media', 0);
+    }
+
     public function test_a_file_is_required(): void
     {
         $this->actingAs($this->admin)
