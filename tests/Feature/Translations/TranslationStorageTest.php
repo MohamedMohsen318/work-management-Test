@@ -36,7 +36,7 @@ class TranslationStorageTest extends TestCase
 
         $this->assertDatabaseHas('model_translations', [
             'model_id' => $this->ticket->id,
-            'model_type' => Ticket::class,
+            'model_type' => $this->ticket->getMorphClass(),
             'locale' => 'en',
         ]);
         $this->assertSame('The invoice is not saved when a discount is added', $this->ticket->translationValue('title', 'en'));

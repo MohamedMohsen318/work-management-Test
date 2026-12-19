@@ -42,7 +42,7 @@ class MediaStorageTest extends TestCase
         $this->assertSame('invoice.pdf', $media->name);
         $this->assertSame(MediaType::File, $media->type);
         $this->assertSame($this->ticket->id, (int) $media->model_id);
-        $this->assertSame(Ticket::class, $media->model_type);
+        $this->assertSame($this->ticket->getMorphClass(), $media->model_type);
         $this->assertTrue(Storage::disk(Media::disk())->exists((string) $media->file));
         $this->assertDatabaseHas('media', ['id' => $media->id, 'type' => MediaType::File->value]);
     }

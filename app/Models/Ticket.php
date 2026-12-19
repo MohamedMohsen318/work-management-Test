@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Traits\HasActivitiesTrait;
 use App\Models\Traits\HasMediaTrait;
 use App\Models\Traits\HasTranslationsTrait;
 use Illuminate\Database\Eloquent\Builder;
@@ -10,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Ticket extends Model
 {
+    use HasActivitiesTrait;
     use HasMediaTrait;
     use HasTranslationsTrait;
 
