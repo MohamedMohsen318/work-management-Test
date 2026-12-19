@@ -5,6 +5,7 @@ namespace App\Http\Requests;
 use App\Models\Ticket;
 use App\Models\User;
 use App\Rules\AssignableUser;
+use App\Support\TicketTransitions;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -29,7 +30,7 @@ class CreateTicketRequest extends FormRequest
             'description' => ['nullable', 'string', 'max:5000'],
             'title_en' => ['nullable', 'string', 'max:255'],
             'description_en' => ['nullable', 'string', 'max:5000'],
-            'status' => ['required', 'string', Rule::in(array_keys(Ticket::statuses()))],
+            'status' => ['required', 'string', Rule::in(array_keys(TicketTransitions::creatable()))],
             'priority' => ['required', 'string', Rule::in(array_keys(Ticket::priorities()))],
             'category_id' => ['nullable', 'integer', Rule::exists('categories', 'id')],
             'assignee_id' => $mayChooseAssignee

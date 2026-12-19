@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\TicketAttachmentController;
 use App\Http\Controllers\TicketController;
+use App\Http\Controllers\TicketStatusController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -33,6 +34,9 @@ Route::middleware('auth')->group(function () {
 
     Route::get('tickets/{ticket}', [TicketController::class, 'show'])
         ->name('tickets.show');
+
+    Route::post('tickets/{ticket}/status', [TicketStatusController::class, 'update'])
+        ->name('tickets.status.update');
 
     Route::post('tickets/{ticket}/attachments', [TicketAttachmentController::class, 'store'])
         ->name('tickets.attachments.store');

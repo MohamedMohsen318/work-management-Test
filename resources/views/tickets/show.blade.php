@@ -44,6 +44,34 @@
                 <dd class="ltr">{{ $ticket->created_at?->format('Y-m-d') ?? '-' }}</dd>
             </div>
         </dl>
+
+        @error('status')
+            <p class="field-error">{{ $message }}</p>
+        @enderror
+
+        @if ($moves !== [])
+            <div class="status-actions">
+                @foreach ($moves as $move)
+                    <form method="POST" action="{{ route('tickets.status.update', $ticket) }}" class="status-move" data-once data-saving-label="جارٍ الحفظ…">
+                        @csrf
+                        <input type="hidden" name="status" value="{{ $move['to'] }}">
+                        <input type="hidden" name="expected_status" value="{{ $ticket->status }}">
+
+                        @if ($move['reason'])
+                            <div class="field">
+                                <label for="reason-{{ $move['to'] }}">السبب</label>
+                                <textarea id="reason-{{ $move['to'] }}" name="reason" rows="2" required minlength="10" maxlength="500">{{ old('reason') }}</textarea>
+                                @error('reason')
+                                    <span class="field-error">{{ $message }}</span>
+                                @enderror
+                            </div>
+                        @endif
+
+                        <button type="submit">{{ $move['label'] }}</button>
+                    </form>
+                @endforeach
+            </div>
+        @endif
     </section>
 
     <section class="panel">
@@ -72,8 +100,8 @@
                                 <tr>
                                     <td>{{ $activity->eventLabel() }}</td>
                                     <td>
-                                        @if ($activity->old_value !== null || $activity->new_value !== null)
-                                            من {{ $activity->old_value ?? '-' }} إلى {{ $activity->new_value ?? '-' }}
+                                        @if ($activity->oldValueLabel() !== null || $activity->newValueLabel() !== null)
+                                            من {{ $activity->oldValueLabel() ?? '-' }} إلى {{ $activity->newValueLabel() ?? '-' }}
                                         @else
                                             -
                                         @endif

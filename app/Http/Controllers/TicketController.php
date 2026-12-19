@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\TicketStatus;
 use App\Http\Requests\CreateTicketRequest;
 use App\Models\Category;
 use App\Models\Ticket;
 use App\Models\User;
 use App\Services\TicketService;
+use App\Support\TicketTransitions;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -30,7 +32,7 @@ class TicketController extends Controller
         $assigneeIds = $assignable->pluck('id')->map(fn (int $id) => (string) $id)->all();
 
         $filters = [
-            'status' => $this->known($request->query('status'), array_keys(Ticket::statuses())),
+            'status' => $this->known($request->query('status'), TicketStatus::values()),
             'priority' => $this->known($request->query('priority'), array_keys(Ticket::priorities())),
             'assignee' => $canFilterByAssignee ? $this->known($request->query('assignee'), $assigneeIds) : '',
             'search' => is_string($request->query('search')) ? trim($request->query('search')) : '',
@@ -59,7 +61,7 @@ class TicketController extends Controller
         return view('tickets.index', [
             'tickets' => $tickets,
             'filters' => $filters,
-            'statuses' => Ticket::statuses(),
+            'statuses' => TicketStatus::labels(),
             'priorities' => Ticket::priorities(),
             'assignees' => $assignable,
         ]);
@@ -105,6 +107,7 @@ class TicketController extends Controller
             'tabs' => $tabs,
             'current' => $current,
             'activities' => $activities,
+            'moves' => $this->availableMoves($ticket),
         ]);
     }
 
@@ -117,7 +120,7 @@ class TicketController extends Controller
         }
 
         return view('tickets.create', [
-            'statuses' => Ticket::statuses(),
+            'statuses' => TicketTransitions::creatable(),
             'priorities' => Ticket::priorities(),
             'categories' => Category::query()->orderBy('name')->get(),
             'assignees' => $user->canAssignTickets() ? $this->assignable() : collect(),
@@ -141,6 +144,32 @@ class TicketController extends Controller
         return redirect()
             ->route('tickets.show', $ticket)
             ->with('status', 'تم إنشاء التذكرة رقم #'.$ticket->number);
+    }
+
+    /**
+     * The buttons the page offers: the moves the workflow allows from the status
+     * the ticket has now, narrowed to the ones this user may make.
+     *
+     * @return list<array{to: string, label: string, reason: bool}>
+     */
+    private function availableMoves(Ticket $ticket): array
+    {
+        $labels = TicketTransitions::labels();
+        $moves = [];
+
+        foreach (TicketTransitions::from((string) $ticket->status) as $to => $move) {
+            if (! Gate::allows('updateStatus', [$ticket, $move])) {
+                continue;
+            }
+
+            $moves[] = [
+                'to' => $to,
+                'label' => $labels[$move],
+                'reason' => TicketTransitions::requiresReason($move),
+            ];
+        }
+
+        return $moves;
     }
 
     /**
