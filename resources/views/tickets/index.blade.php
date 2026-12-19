@@ -1,3 +1,6 @@
+@use('App\Enums\TicketStatus')
+@use('App\Enums\TicketPriority')
+
 <x-layouts.app title="التذاكر" :breadcrumbs="[['label' => 'التذاكر']]">
     <section class="panel">
         <form method="GET" action="{{ route('tickets.index') }}" class="filters">
@@ -71,8 +74,8 @@
                         <tr>
                             <td class="ltr"><a href="{{ route('tickets.show', $ticket) }}" class="ticket-link">#{{ $ticket->number }}</a></td>
                             <td>{{ $ticket->title }}</td>
-                            <td><span class="badge {{ $ticket->status }}">{{ $ticket->statusLabel() }}</span></td>
-                            <td><span class="badge {{ $ticket->priority }}">{{ $ticket->priorityLabel() }}</span></td>
+                            <td><span class="badge {{ $ticket->status }}">{{ TicketStatus::labelFor($ticket->status) }}</span></td>
+                            <td><span class="badge {{ $ticket->priority }}">{{ TicketPriority::labelFor($ticket->priority) }}</span></td>
                             <td>{{ $ticket->assignee?->name ?? 'بدون مسؤول' }}</td>
                             <td class="ltr">{{ $ticket->due_date?->format('Y-m-d') ?? '-' }}</td>
                         </tr>

@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Dashboard;
 
+use App\Enums\TicketPriority;
+use App\Enums\TicketStatus;
 use App\Models\Role;
 use App\Models\Ticket;
 use App\Models\User;
@@ -97,13 +99,13 @@ class DashboardTest extends TestCase
         $response->assertSee($admin->email);
     }
 
-    private function ticket(User $assignee, int $number, string $title, string $status = Ticket::STATUS_OPEN): Ticket
+    private function ticket(User $assignee, int $number, string $title, TicketStatus $status = TicketStatus::Open): Ticket
     {
         return Ticket::create([
             'number' => $number,
             'title' => $title,
-            'status' => $status,
-            'priority' => Ticket::PRIORITY_MEDIUM,
+            'status' => $status->value,
+            'priority' => TicketPriority::Medium->value,
             'assignee_id' => $assignee->id,
             'created_by' => $assignee->id,
         ]);
@@ -161,14 +163,14 @@ class DashboardTest extends TestCase
 
         $this->ticket($admin, 1, 'تذكرة أولى');
         $this->ticket($admin, 2, 'تذكرة ثانية');
-        $this->ticket($admin, 3, 'تذكرة ثالثة', Ticket::STATUS_RESOLVED);
+        $this->ticket($admin, 3, 'تذكرة ثالثة', TicketStatus::Resolved);
 
         $response = $this->actingAs($admin)->get('/home');
 
         $response->assertViewHas('ticketTotal', 3);
-        $response->assertViewHas('statusCounts', fn (array $counts): bool => $counts[Ticket::STATUS_OPEN]['count'] === 2
-            && $counts[Ticket::STATUS_RESOLVED]['count'] === 1
-            && $counts[Ticket::STATUS_CLOSED]['count'] === 0);
+        $response->assertViewHas('statusCounts', fn (array $counts): bool => $counts[TicketStatus::Open->value]['count'] === 2
+            && $counts[TicketStatus::Resolved->value]['count'] === 1
+            && $counts[TicketStatus::Closed->value]['count'] === 0);
     }
 
     public function test_a_member_sees_only_their_own_tickets(): void

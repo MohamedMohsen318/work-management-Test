@@ -2,8 +2,6 @@
 
 namespace App\Models;
 
-use App\Enums\TicketPriority;
-use App\Enums\TicketStatus;
 use App\Models\Relations\HasTicketRelationsTrait;
 use App\Models\Traits\HasActivitiesTrait;
 use App\Models\Traits\HasMediaTrait;
@@ -18,22 +16,6 @@ class Ticket extends Model
     use HasTicketRelationsTrait;
     use HasTicketScopesTrait;
     use HasTranslationsTrait;
-
-    public const STATUS_OPEN = TicketStatus::Open->value;
-
-    public const STATUS_IN_PROGRESS = TicketStatus::InProgress->value;
-
-    public const STATUS_RESOLVED = TicketStatus::Resolved->value;
-
-    public const STATUS_CLOSED = TicketStatus::Closed->value;
-
-    public const PRIORITY_LOW = TicketPriority::Low->value;
-
-    public const PRIORITY_MEDIUM = TicketPriority::Medium->value;
-
-    public const PRIORITY_HIGH = TicketPriority::High->value;
-
-    public const PRIORITY_URGENT = TicketPriority::Urgent->value;
 
     /**
      * @var list<string>
@@ -58,23 +40,5 @@ class Ticket extends Model
         return [
             'due_date' => 'date',
         ];
-    }
-
-    /**
-     * @return array<string, string>
-     */
-    public static function priorities(): array
-    {
-        return TicketPriority::labels();
-    }
-
-    public function statusLabel(): string
-    {
-        return TicketStatus::tryFrom($this->status)?->label() ?? $this->status;
-    }
-
-    public function priorityLabel(): string
-    {
-        return TicketPriority::tryFrom($this->priority)?->label() ?? $this->priority;
     }
 }

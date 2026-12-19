@@ -1,3 +1,5 @@
+@use('App\Enums\TicketStatus')
+
 <x-layouts.app title="لوحة التحكم" :breadcrumbs="[['label' => 'نظرة عامة']]">
     @can('viewAny', App\Models\User::class)
         <section class="stats">
@@ -51,7 +53,7 @@
                             <tr>
                                 <td class="ltr"><a href="{{ route('tickets.show', $ticket) }}" class="ticket-link">#{{ $ticket->number }}</a></td>
                                 <td>{{ $ticket->title }}</td>
-                                <td><span class="badge {{ $ticket->status }}">{{ $ticket->statusLabel() }}</span></td>
+                                <td><span class="badge {{ $ticket->status }}">{{ TicketStatus::labelFor($ticket->status) }}</span></td>
                                 <td>{{ $ticket->assignee?->name ?? 'بدون مسؤول' }}</td>
                             </tr>
                         @endforeach

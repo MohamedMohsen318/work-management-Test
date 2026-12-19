@@ -23,6 +23,16 @@ enum TicketPriority: string
     }
 
     /**
+     * The label for a stored value, or the value itself when it is one this enum
+     * does not know, so a row written outside the application still reads as
+     * something rather than as a blank.
+     */
+    public static function labelFor(string $value): string
+    {
+        return self::tryFrom($value)?->label() ?? $value;
+    }
+
+    /**
      * @return list<string>
      */
     public static function values(): array

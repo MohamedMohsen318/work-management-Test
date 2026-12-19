@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Tickets;
 
+use App\Enums\TicketPriority;
+use App\Enums\TicketStatus;
 use App\Models\Role;
 use App\Models\Ticket;
 use App\Models\User;
@@ -55,8 +57,8 @@ class AssigneeTest extends TestCase
     {
         return array_merge([
             'title' => 'تذكرة جديدة',
-            'status' => Ticket::STATUS_OPEN,
-            'priority' => Ticket::PRIORITY_MEDIUM,
+            'status' => TicketStatus::Open->value,
+            'priority' => TicketPriority::Medium->value,
         ], $overrides);
     }
 
@@ -65,8 +67,8 @@ class AssigneeTest extends TestCase
         return Ticket::create([
             'number' => $number,
             'title' => $title,
-            'status' => Ticket::STATUS_OPEN,
-            'priority' => Ticket::PRIORITY_MEDIUM,
+            'status' => TicketStatus::Open->value,
+            'priority' => TicketPriority::Medium->value,
             'assignee_id' => $assignee->id,
             'created_by' => $this->admin->id,
         ]);

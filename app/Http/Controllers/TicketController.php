@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\TicketPriority;
 use App\Enums\TicketStatus;
 use App\Http\Requests\CreateTicketRequest;
 use App\Models\Category;
@@ -33,7 +34,7 @@ class TicketController extends Controller
 
         $filters = [
             'status' => $this->known($request->query('status'), TicketStatus::values()),
-            'priority' => $this->known($request->query('priority'), array_keys(Ticket::priorities())),
+            'priority' => $this->known($request->query('priority'), array_keys(TicketPriority::labels())),
             'assignee' => $canFilterByAssignee ? $this->known($request->query('assignee'), $assigneeIds) : '',
             'search' => is_string($request->query('search')) ? trim($request->query('search')) : '',
         ];
@@ -62,7 +63,7 @@ class TicketController extends Controller
             'tickets' => $tickets,
             'filters' => $filters,
             'statuses' => TicketStatus::labels(),
-            'priorities' => Ticket::priorities(),
+            'priorities' => TicketPriority::labels(),
             'assignees' => $assignable,
         ]);
     }
@@ -121,12 +122,12 @@ class TicketController extends Controller
 
         return view('tickets.create', [
             'statuses' => TicketTransitions::creatable(),
-            'priorities' => Ticket::priorities(),
+            'priorities' => TicketPriority::labels(),
             'categories' => Category::query()->orderBy('name')->get(),
             'assignees' => $user->canAssignTickets() ? $this->assignable() : collect(),
             'defaults' => [
-                'status' => Ticket::STATUS_OPEN,
-                'priority' => Ticket::PRIORITY_MEDIUM,
+                'status' => TicketStatus::Open->value,
+                'priority' => TicketPriority::Medium->value,
             ],
         ]);
     }

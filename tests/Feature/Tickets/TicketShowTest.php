@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Tickets;
 
+use App\Enums\TicketPriority;
+use App\Enums\TicketStatus;
 use App\Models\Category;
 use App\Models\Role;
 use App\Models\Ticket;
@@ -43,8 +45,8 @@ class TicketShowTest extends TestCase
         $this->ticket = Ticket::create([
             'number' => 1,
             'title' => 'الفاتورة لا تُحفظ عند إضافة خصم',
-            'status' => Ticket::STATUS_OPEN,
-            'priority' => Ticket::PRIORITY_HIGH,
+            'status' => TicketStatus::Open->value,
+            'priority' => TicketPriority::High->value,
             'assignee_id' => $this->member->id,
             'category_id' => $this->category->id,
             'due_date' => now()->addDays(3)->toDateString(),

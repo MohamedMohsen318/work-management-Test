@@ -3,6 +3,8 @@
 namespace Tests\Feature\Tickets;
 
 use App\Enums\MediaType;
+use App\Enums\TicketPriority;
+use App\Enums\TicketStatus;
 use App\Models\Media;
 use App\Models\Role;
 use App\Models\Ticket;
@@ -42,8 +44,8 @@ class AttachmentTest extends TestCase
         $this->ticket = Ticket::create([
             'number' => 1,
             'title' => 'الفاتورة لا تُحفظ عند إضافة خصم',
-            'status' => Ticket::STATUS_OPEN,
-            'priority' => Ticket::PRIORITY_HIGH,
+            'status' => TicketStatus::Open->value,
+            'priority' => TicketPriority::High->value,
             'assignee_id' => $this->member->id,
             'created_by' => $this->admin->id,
         ]);
@@ -196,8 +198,8 @@ class AttachmentTest extends TestCase
         $other = Ticket::create([
             'number' => 2,
             'title' => 'تذكرة أخرى',
-            'status' => Ticket::STATUS_OPEN,
-            'priority' => Ticket::PRIORITY_MEDIUM,
+            'status' => TicketStatus::Open->value,
+            'priority' => TicketPriority::Medium->value,
             'assignee_id' => $this->member->id,
             'created_by' => $this->admin->id,
         ]);
@@ -247,8 +249,8 @@ class AttachmentTest extends TestCase
         $other = Ticket::create([
             'number' => 2,
             'title' => 'تذكرة أخرى',
-            'status' => Ticket::STATUS_OPEN,
-            'priority' => Ticket::PRIORITY_MEDIUM,
+            'status' => TicketStatus::Open->value,
+            'priority' => TicketPriority::Medium->value,
             'assignee_id' => $this->member->id,
             'created_by' => $this->admin->id,
         ]);

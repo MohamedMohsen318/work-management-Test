@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Activity;
 
+use App\Enums\TicketPriority;
+use App\Enums\TicketStatus;
 use App\Models\Activity;
 use App\Models\Role;
 use App\Models\Ticket;
@@ -51,8 +53,8 @@ class ActivityLogTest extends TestCase
     {
         return [
             'title' => 'الفاتورة لا تُحفظ عند إضافة خصم',
-            'status' => Ticket::STATUS_OPEN,
-            'priority' => Ticket::PRIORITY_MEDIUM,
+            'status' => TicketStatus::Open->value,
+            'priority' => TicketPriority::Medium->value,
         ];
     }
 
@@ -143,8 +145,8 @@ class ActivityLogTest extends TestCase
         $ticket = Ticket::create([
             'number' => 1,
             'title' => 'تذكرة قديمة',
-            'status' => Ticket::STATUS_OPEN,
-            'priority' => Ticket::PRIORITY_MEDIUM,
+            'status' => TicketStatus::Open->value,
+            'priority' => TicketPriority::Medium->value,
             'assignee_id' => $this->admin->id,
             'created_by' => $this->admin->id,
         ]);

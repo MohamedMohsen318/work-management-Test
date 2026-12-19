@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Tickets;
 
+use App\Enums\TicketPriority;
+use App\Enums\TicketStatus;
 use App\Models\Role;
 use App\Models\Ticket;
 use App\Models\User;
@@ -44,8 +46,8 @@ class TicketCreatorTest extends TestCase
         return Ticket::create([
             'number' => 1,
             'title' => 'تذكرة صاحبها محذوف',
-            'status' => Ticket::STATUS_OPEN,
-            'priority' => Ticket::PRIORITY_MEDIUM,
+            'status' => TicketStatus::Open->value,
+            'priority' => TicketPriority::Medium->value,
             'assignee_id' => $this->member->id,
             'created_by' => $creator->id,
         ]);

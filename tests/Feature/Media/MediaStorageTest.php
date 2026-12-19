@@ -3,6 +3,8 @@
 namespace Tests\Feature\Media;
 
 use App\Enums\MediaType;
+use App\Enums\TicketPriority;
+use App\Enums\TicketStatus;
 use App\Models\Media;
 use App\Models\Ticket;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -26,8 +28,8 @@ class MediaStorageTest extends TestCase
         $this->ticket = Ticket::create([
             'number' => 1,
             'title' => 'الفاتورة لا تُحفظ عند إضافة خصم',
-            'status' => Ticket::STATUS_OPEN,
-            'priority' => Ticket::PRIORITY_MEDIUM,
+            'status' => TicketStatus::Open->value,
+            'priority' => TicketPriority::Medium->value,
         ]);
     }
 

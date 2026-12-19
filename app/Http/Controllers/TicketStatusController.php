@@ -31,6 +31,6 @@ class TicketStatusController extends Controller
 
         return redirect()
             ->route('tickets.show', $ticket)
-            ->with('status', 'تم تحديث حالة التذكرة إلى '.$moved->statusLabel().'.');
+            ->with('status', 'تم تحديث حالة التذكرة إلى '.TicketStatus::labelFor((string) $moved->status).'.');
     }
 }

@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Tickets;
 
+use App\Enums\TicketPriority;
+use App\Enums\TicketStatus;
 use App\Models\Role;
 use App\Models\Ticket;
 use App\Models\TicketCounter;
@@ -42,8 +44,8 @@ class TicketNumberRetryTest extends TestCase
     {
         return [
             'title' => 'تذكرة بعد خسارة السباق',
-            'status' => Ticket::STATUS_OPEN,
-            'priority' => Ticket::PRIORITY_MEDIUM,
+            'status' => TicketStatus::Open->value,
+            'priority' => TicketPriority::Medium->value,
         ];
     }
 
@@ -52,8 +54,8 @@ class TicketNumberRetryTest extends TestCase
         return Ticket::create([
             'number' => $number,
             'title' => $title,
-            'status' => Ticket::STATUS_OPEN,
-            'priority' => Ticket::PRIORITY_MEDIUM,
+            'status' => TicketStatus::Open->value,
+            'priority' => TicketPriority::Medium->value,
             'assignee_id' => $this->admin->id,
             'created_by' => $this->admin->id,
         ]);
