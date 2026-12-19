@@ -37,6 +37,7 @@ class AttachmentTest extends TestCase
         $this->other = $this->userWithRole(Role::MEMBER, 'هدى سليم', 'other@work-management.test');
 
         Storage::fake(Media::disk());
+        Storage::fake('public');
 
         $this->ticket = Ticket::create([
             'number' => 1,
@@ -144,6 +145,73 @@ class AttachmentTest extends TestCase
 
         $this->assertDatabaseCount('media', 0);
         $this->assertFalse(Storage::disk(Media::disk())->exists($path));
+    }
+
+    public function test_the_assignee_downloads_a_file_through_the_ticket_route(): void
+    {
+        $this->upload($this->admin);
+
+        $media = Media::query()->firstOrFail();
+
+        $this->actingAs($this->member)
+            ->get(route('tickets.attachments.download', ['ticket' => $this->ticket, 'media' => $media]))
+            ->assertOk()
+            ->assertDownload('invoice.pdf');
+    }
+
+    public function test_a_member_who_cannot_see_the_ticket_cannot_download_its_file(): void
+    {
+        $this->upload($this->admin);
+
+        $media = Media::query()->firstOrFail();
+
+        $this->actingAs($this->other)
+            ->get(route('tickets.attachments.download', ['ticket' => $this->ticket, 'media' => $media]))
+            ->assertNotFound();
+    }
+
+    public function test_a_guest_is_sent_to_the_login_page_when_downloading(): void
+    {
+        $this->upload($this->admin);
+
+        $media = Media::query()->firstOrFail();
+
+        $this->get(route('tickets.attachments.download', ['ticket' => $this->ticket, 'media' => $media]))
+            ->assertRedirect(route('login'));
+    }
+
+    public function test_a_file_of_another_ticket_cannot_be_downloaded_through_this_ticket(): void
+    {
+        $other = Ticket::create([
+            'number' => 2,
+            'title' => 'تذكرة أخرى',
+            'status' => Ticket::STATUS_OPEN,
+            'priority' => Ticket::PRIORITY_MEDIUM,
+            'assignee_id' => $this->member->id,
+            'created_by' => $this->admin->id,
+        ]);
+
+        $media = $other->setMedia(
+            UploadedFile::fake()->create('other.pdf', 4, 'application/pdf'),
+            MediaType::File,
+            'tickets/2',
+        );
+
+        $this->actingAs($this->member)
+            ->get(route('tickets.attachments.download', ['ticket' => $this->ticket, 'media' => $media]))
+            ->assertNotFound();
+    }
+
+    public function test_a_stored_file_is_not_on_the_public_disk_and_its_old_path_is_gone(): void
+    {
+        $this->upload($this->admin);
+
+        $media = Media::query()->firstOrFail();
+        $path = (string) $media->file;
+
+        $this->assertTrue(Storage::disk(Media::disk())->exists($path));
+        $this->assertFalse(Storage::disk('public')->exists($path));
+        $this->get('/storage/'.$path)->assertNotFound();
     }
 
     public function test_a_member_who_is_not_the_assignee_cannot_delete(): void

@@ -69,11 +69,18 @@ trait HasMediaTrait
         });
     }
 
+    /**
+     * The first image, linked through the ticket download route: a file has no
+     * public URL of its own, because the route is what runs the policy.
+     */
     public function getFirstImageUrl(): ?string
     {
-        $media = $this->media->firstWhere('type', MediaType::Image)
-            ?? $this->media()->where('type', MediaType::Image->value)->first();
+        $media = $this->media->firstWhere('type', MediaType::Image);
 
-        return $media?->url();
+        if (! $media instanceof Media) {
+            return null;
+        }
+
+        return route('tickets.attachments.download', ['ticket' => $this->getKey(), 'media' => $media]);
     }
 }

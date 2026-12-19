@@ -39,11 +39,6 @@ class Media extends Model
         return (string) config('media.disk');
     }
 
-    public function url(): ?string
-    {
-        return Storage::disk(self::disk())->url((string) $this->file);
-    }
-
     protected static function booted(): void
     {
         static::deleting(function (Media $media): void {

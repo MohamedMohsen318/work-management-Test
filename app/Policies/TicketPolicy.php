@@ -37,4 +37,13 @@ class TicketPolicy
     {
         return $this->view($user, $ticket);
     }
+
+    /**
+     * And for opening one: a file is part of the ticket, so whoever may not see
+     * the ticket may not read its files either.
+     */
+    public function downloadAttachment(User $user, Ticket $ticket): bool
+    {
+        return $this->view($user, $ticket);
+    }
 }

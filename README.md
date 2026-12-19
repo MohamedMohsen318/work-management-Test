@@ -51,7 +51,7 @@ php artisan serve
 
 The first `migrate` offers to create `database/database.sqlite`; answer yes. The application runs at http://localhost:8000.
 
-Attachments live on the `public` disk, so run `php artisan storage:link` once and their links resolve under `/storage`.
+Attachments live on the private `local` disk, under `storage/app/private`. They are served through `tickets/{ticket}/attachments/{media}/download`, which runs the ticket policy first, so a file has no public URL and `storage:link` is not needed for them. `MEDIA_DISK` moves them to another disk.
 
 To use MySQL instead, create an empty database, set the `DB_*` values in `.env`, and run `php artisan migrate` again.
 

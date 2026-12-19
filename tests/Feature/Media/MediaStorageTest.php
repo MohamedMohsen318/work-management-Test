@@ -54,16 +54,16 @@ class MediaStorageTest extends TestCase
         $this->assertSame('imported.pdf', $media->name);
     }
 
-    public function test_the_first_image_url_comes_from_the_configured_disk(): void
+    public function test_the_first_image_url_points_at_the_download_route(): void
     {
         $this->assertNull($this->ticket->getFirstImageUrl());
 
-        $this->ticket->setMedia(UploadedFile::fake()->image('photo.png'), MediaType::Image, 'tickets/1');
+        $media = $this->ticket->setMedia(UploadedFile::fake()->image('photo.png'), MediaType::Image, 'tickets/1');
 
-        $url = $this->ticket->getFirstImageUrl();
-
-        $this->assertNotNull($url);
-        $this->assertStringContainsString('/storage/tickets/1/', $url);
+        $this->assertSame(
+            route('tickets.attachments.download', ['ticket' => $this->ticket, 'media' => $media]),
+            $this->ticket->getFirstImageUrl(),
+        );
     }
 
     public function test_deleting_the_row_removes_the_file(): void
