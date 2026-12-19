@@ -32,6 +32,8 @@ No version is tagged yet, so everything sits under Unreleased. The first tag wil
 - The test suite runs against the `work_management_test` database, the way CI does.
 - The ticket list asks three separate role questions instead of one, and the roles of a user are read once per request instead of once per question.
 - The stylesheet writes the sidebar edge and the table alignment in logical properties, and its three button rules are one.
+- The rules for AI assistants moved from AGENTS.md into CONTRIBUTING.md.
+  AGENTS.md now points there.
 
 ### Fixed
 
