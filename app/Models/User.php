@@ -75,4 +75,9 @@ class User extends Authenticatable
             Role::where('name', $role)->firstOrFail()
         );
     }
+
+    public function canSeeAllTickets(): bool
+    {
+        return $this->hasAnyRole([Role::ADMIN, Role::PROJECT_MANAGER]);
+    }
 }
