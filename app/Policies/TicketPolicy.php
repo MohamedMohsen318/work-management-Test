@@ -4,6 +4,7 @@ namespace App\Policies;
 
 use App\Models\Ticket;
 use App\Models\User;
+use App\Support\TicketTransitions;
 
 class TicketPolicy
 {
@@ -39,7 +40,7 @@ class TicketPolicy
             return true;
         }
 
-        return in_array($move, ['start', 'resolve'], true);
+        return in_array($move, TicketTransitions::MEMBER_MOVES, true);
     }
 
     /**

@@ -7,6 +7,14 @@ use App\Enums\TicketStatus;
 class TicketTransitions
 {
     /**
+     * The moves someone without the wider ticket permission may make. They are
+     * named here so a rename in the table below cannot silently take them away.
+     *
+     * @var list<string>
+     */
+    public const MEMBER_MOVES = ['start', 'resolve'];
+
+    /**
      * The moves the workflow allows from one status, keyed by the status the ticket
      * enters. A status the workflow does not know has no moves, which is also what
      * a status read from a row the workflow never wrote answers.
