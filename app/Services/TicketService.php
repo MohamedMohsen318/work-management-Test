@@ -34,7 +34,7 @@ class TicketService
      */
     private function assigneeId(User $user, array $data): ?int
     {
-        if (! $user->canSeeAllTickets()) {
+        if (! $user->canAssignTickets()) {
             return $user->id;
         }
 

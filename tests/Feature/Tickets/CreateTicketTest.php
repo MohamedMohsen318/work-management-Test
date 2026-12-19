@@ -71,6 +71,13 @@ class CreateTicketTest extends TestCase
         }
     }
 
+    public function test_the_policy_answers_the_create_ability_for_every_role(): void
+    {
+        foreach ([$this->admin, $this->manager, $this->member] as $user) {
+            $this->assertTrue($user->can('create', Ticket::class));
+        }
+    }
+
     public function test_the_form_has_the_fields(): void
     {
         $this->actingAs($this->member)->get('/tickets/create')
