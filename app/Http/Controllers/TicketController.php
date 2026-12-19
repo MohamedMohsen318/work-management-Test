@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\CreateTicketRequest;
 use App\Models\Ticket;
 use App\Models\User;
+use App\Services\TicketService;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -51,6 +54,40 @@ class TicketController extends Controller
             'priorities' => Ticket::priorities(),
             'assignees' => $user->canSeeAllTickets() ? $this->assignees() : [],
         ]);
+    }
+
+    public function create(Request $request): View
+    {
+        $user = $request->user();
+
+        if (! $user instanceof User) {
+            abort(403);
+        }
+
+        return view('tickets.create', [
+            'statuses' => Ticket::statuses(),
+            'priorities' => Ticket::priorities(),
+            'assignees' => $user->canSeeAllTickets() ? $this->assignees() : [],
+            'defaults' => [
+                'status' => Ticket::STATUS_OPEN,
+                'priority' => Ticket::PRIORITY_MEDIUM,
+            ],
+        ]);
+    }
+
+    public function store(CreateTicketRequest $request, TicketService $service): RedirectResponse
+    {
+        $user = $request->user();
+
+        if (! $user instanceof User) {
+            abort(403);
+        }
+
+        $ticket = $service->create($user, $request->validated());
+
+        return redirect()
+            ->route('tickets.index')
+            ->with('status', 'تم إنشاء التذكرة رقم #'.$ticket->number);
     }
 
     /**

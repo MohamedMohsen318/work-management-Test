@@ -22,6 +22,14 @@ Route::middleware('auth')->group(function () {
         ->middleware('can:viewAny,App\Models\Ticket')
         ->name('tickets.index');
 
+    Route::get('tickets/create', [TicketController::class, 'create'])
+        ->middleware('can:viewAny,App\Models\Ticket')
+        ->name('tickets.create');
+
+    Route::post('tickets', [TicketController::class, 'store'])
+        ->middleware('can:viewAny,App\Models\Ticket')
+        ->name('tickets.store');
+
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 });
 
