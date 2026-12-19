@@ -25,6 +25,13 @@ class Ticket extends Model
     public const PRIORITY_URGENT = 'urgent';
 
     /**
+     * The escape character the search pattern carries itself, because MySQL
+     * reads a backslash in a LIKE pattern as an escape and SQLite reads none.
+     * ! needs no doubling inside an SQL string.
+     */
+    private const LIKE_ESCAPE = '!';
+
+    /**
      * @var list<string>
      */
     protected $fillable = [
@@ -160,14 +167,24 @@ class Ticket extends Model
             $term = substr($term, 1);
         }
 
-        $pattern = '%'.addcslashes($term, '%_\\').'%';
+        $pattern = '%'.$this->escapeLike($term).'%';
+        $like = sprintf("title LIKE ? ESCAPE '%s'", self::LIKE_ESCAPE);
 
         if (ctype_digit($term)) {
-            return $query->where(function (Builder $query) use ($term, $pattern) {
-                $query->where('number', (int) $term)->orWhere('title', 'like', $pattern);
+            return $query->where(function (Builder $query) use ($term, $like, $pattern) {
+                $query->where('number', (int) $term)->orWhereRaw($like, [$pattern]);
             });
         }
 
-        return $query->where('title', 'like', $pattern);
+        return $query->whereRaw($like, [$pattern]);
+    }
+
+    private function escapeLike(string $term): string
+    {
+        return str_replace(
+            [self::LIKE_ESCAPE, '%', '_'],
+            [self::LIKE_ESCAPE.self::LIKE_ESCAPE, self::LIKE_ESCAPE.'%', self::LIKE_ESCAPE.'_'],
+            $term,
+        );
     }
 }
