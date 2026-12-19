@@ -24,6 +24,7 @@ No version is tagged yet, so everything sits under Unreleased. The first tag wil
 - A script that stops the create form being sent twice: the first submit disables its button and gives it a label that says it is saving.
 - The current menu item and the current ticket tab marked with `aria-current`, scoped table headers, a label on the pager, and an error alert beside the status alert.
 - Attachments on a ticket: a media table with a polymorphic owner, a trait that writes the file and its row together and removes both, and an attachments tab that lists a ticket's files, uploads one and deletes one.
+- Translations: a `model_translations` table with a polymorphic owner and one row per locale, a trait that reads and writes the fields a model names and shadows none of its columns, a description on a ticket with an English title and description beside it, and an English name for each category.
 
 ### Changed
 

@@ -4,9 +4,13 @@ A work management system for a small software team: tickets, tasks, a backlog an
 
 I am building it in the open as a portfolio project, one issue and one pull request at a time.
 
+## Languages
+
+The application is written in Arabic, so the columns hold the Arabic wording. A record can also carry a translation for another locale in `model_translations`: a ticket keeps an English title and description beside the Arabic ones, and every category keeps an English name. A page shows the translation of the reader's locale, then the configured fallback locale, then the column, so a missing translation never leaves a blank.
+
 ## Status
 
-Early. What exists today: a login page and logout, three roles with a role-based menu, one shared layout every page uses, an admin-only users page behind a policy, a dashboard that shows the tickets a person may see with a count per status and the five newest, a tickets table with filters, search and pagination, a create form that saves a category and numbers each ticket inside a transaction, and a ticket page with its own tabs, the attachments tab listing a ticket's files with an upload form and a delete. One rule decides who sees what: an admin and a project manager see every ticket, a member sees only the tickets assigned to them. The seed gives each role an account, the pages have tests, and continuous integration runs the three gates. There is no task and no sprint yet. I keep this section honest as the work lands, so read the roadmap as the plan, not as a description of what exists.
+Early. What exists today: a login page and logout, three roles with a role-based menu, one shared layout every page uses, an admin-only users page behind a policy, a dashboard that shows the tickets a person may see with a count per status and the five newest, a tickets table with filters, search and pagination, a create form that saves a category and numbers each ticket inside a transaction, and a ticket page with its own tabs, the attachments tab listing a ticket's files with an upload form and a delete, a description on a ticket with an English title and description beside it, and an English name for every category. One rule decides who sees what: an admin and a project manager see every ticket, a member sees only the tickets assigned to them. The seed gives each role an account, the pages have tests, and continuous integration runs the three gates. There is no task and no sprint yet. I keep this section honest as the work lands, so read the roadmap as the plan, not as a description of what exists.
 
 ## Who it is for
 
