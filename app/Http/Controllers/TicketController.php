@@ -71,6 +71,13 @@ class TicketController extends Controller
 
         $ticket->load(['assignee', 'creator', 'category', 'media']);
 
+        // The row already carries the actor's name, so the list needs no relation
+        // loaded beside it.
+        $activities = $ticket->activities()
+            ->orderByDesc('id')
+            ->paginate(15)
+            ->withQueryString();
+
         $tabs = [
             'activity' => [
                 'label' => 'النشاط',
@@ -97,6 +104,7 @@ class TicketController extends Controller
             'ticket' => $ticket,
             'tabs' => $tabs,
             'current' => $current,
+            'activities' => $activities,
         ]);
     }
 
