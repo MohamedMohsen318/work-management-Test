@@ -154,16 +154,10 @@ class TicketController extends Controller
      */
     private function availableMoves(Ticket $ticket): array
     {
-        $from = TicketStatus::tryFrom((string) $ticket->status);
-
-        if (! $from instanceof TicketStatus) {
-            return [];
-        }
-
         $labels = TicketTransitions::labels();
         $moves = [];
 
-        foreach (TicketTransitions::from($from) as $to => $move) {
+        foreach (TicketTransitions::from((string) $ticket->status) as $to => $move) {
             if (! Gate::allows('updateStatus', [$ticket, $move])) {
                 continue;
             }

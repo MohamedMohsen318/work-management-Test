@@ -29,10 +29,10 @@ class TicketStatusService
                 ]);
             }
 
-            $from = TicketStatus::tryFrom((string) $locked->status);
-            $move = $from instanceof TicketStatus ? TicketTransitions::move($from, $to) : null;
+            $from = (string) $locked->status;
+            $move = TicketTransitions::move($from, $to->value);
 
-            if (! $from instanceof TicketStatus || $move === null) {
+            if ($move === null) {
                 throw ValidationException::withMessages([
                     'status' => 'لا يمكن نقل التذكرة من حالتها الحالية إلى هذه الحالة.',
                 ]);
@@ -46,7 +46,7 @@ class TicketStatusService
 
             $locked->update(['status' => $to->value]);
 
-            $this->activities->record($locked, $move, $user, $from->value, $to->value, $reason);
+            $this->activities->record($locked, $move, $user, $from, $to->value, $reason);
 
             return $locked;
         });

@@ -134,7 +134,7 @@ class TicketStatusWorkflowTest extends TestCase
     {
         foreach (TicketStatus::values() as $from) {
             foreach (TicketStatus::values() as $to) {
-                if (TicketTransitions::move(TicketStatus::from($from), TicketStatus::from($to)) !== null) {
+                if (TicketTransitions::move($from, $to) !== null) {
                     continue;
                 }
 

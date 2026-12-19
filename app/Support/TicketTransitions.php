@@ -7,30 +7,32 @@ use App\Enums\TicketStatus;
 class TicketTransitions
 {
     /**
-     * The moves the workflow allows, keyed by the status the ticket leaves and the
-     * status it enters. A move outside this table is refused.
+     * The moves the workflow allows from one status, keyed by the status the ticket
+     * enters. A status the workflow does not know has no moves, which is also what
+     * a status read from a row the workflow never wrote answers.
      *
      * @return array<string, string> the target status => the name of the move
      */
-    public static function from(TicketStatus $status): array
+    public static function from(string $status): array
     {
         return match ($status) {
-            TicketStatus::Open => [
+            TicketStatus::Open->value => [
                 TicketStatus::InProgress->value => 'start',
                 TicketStatus::Closed->value => 'close',
             ],
-            TicketStatus::InProgress => [
+            TicketStatus::InProgress->value => [
                 TicketStatus::Resolved->value => 'resolve',
                 TicketStatus::Open->value => 'return_to_open',
                 TicketStatus::Closed->value => 'close',
             ],
-            TicketStatus::Resolved => [
+            TicketStatus::Resolved->value => [
                 TicketStatus::InProgress->value => 'reject',
                 TicketStatus::Closed->value => 'close',
             ],
-            TicketStatus::Closed => [
+            TicketStatus::Closed->value => [
                 TicketStatus::Open->value => 'reopen',
             ],
+            default => [],
         };
     }
 
@@ -38,9 +40,9 @@ class TicketTransitions
      * The name of the move that takes a ticket from one status to another, or null
      * when the workflow has no such move.
      */
-    public static function move(TicketStatus $from, TicketStatus $to): ?string
+    public static function move(string $from, string $to): ?string
     {
-        return self::from($from)[$to->value] ?? null;
+        return self::from($from)[$to] ?? null;
     }
 
     /**

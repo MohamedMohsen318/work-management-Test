@@ -47,14 +47,10 @@ class UpdateTicketStatusRequest extends FormRequest
      */
     private function move(): ?string
     {
-        $from = TicketStatus::tryFrom((string) $this->input('expected_status'));
-        $to = TicketStatus::tryFrom((string) $this->input('status'));
-
-        if (! $from instanceof TicketStatus || ! $to instanceof TicketStatus) {
-            return null;
-        }
-
-        return TicketTransitions::move($from, $to);
+        return TicketTransitions::move(
+            (string) $this->input('expected_status'),
+            (string) $this->input('status'),
+        );
     }
 
     /**
