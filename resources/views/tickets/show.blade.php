@@ -31,7 +31,7 @@
 
             <div class="meta-item">
                 <dt>التصنيف</dt>
-                <dd>{{ $ticket->category?->name ?? 'بدون تصنيف' }}</dd>
+                <dd>{{ $ticket->category?->translated('name') ?? 'بدون تصنيف' }}</dd>
             </div>
 
             <div class="meta-item">

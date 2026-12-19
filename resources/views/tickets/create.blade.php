@@ -53,7 +53,7 @@
                 <select id="category_id" name="category_id">
                     <option value="">بدون تصنيف</option>
                     @foreach ($categories as $category)
-                        <option value="{{ $category->id }}" @selected((string) old('category_id') === (string) $category->id)>{{ $category->name }}</option>
+                        <option value="{{ $category->id }}" @selected((string) old('category_id') === (string) $category->id)>{{ $category->translated('name') }}</option>
                     @endforeach
                 </select>
                 @error('category_id')
