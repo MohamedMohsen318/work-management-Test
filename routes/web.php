@@ -1,10 +1,11 @@
 <?php
 
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    return auth()->check() ? redirect()->route('home') : redirect()->route('login');
 });
 
 Route::middleware('guest')->group(function () {
@@ -15,4 +16,10 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::view('home', 'home')->name('home');
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
+});
+
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
+    Route::get('users', [UserController::class, 'index'])
+        ->middleware('can:viewAny,App\Models\User')
+        ->name('admin.users.index');
 });
