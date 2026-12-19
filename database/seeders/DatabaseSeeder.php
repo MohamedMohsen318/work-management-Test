@@ -14,8 +14,11 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(RoleSeeder::class);
         $this->call(AdminUserSeeder::class);
-        $this->call(DemoUserSeeder::class);
         $this->call(CategorySeeder::class);
-        $this->call(TicketSeeder::class);
+
+        if (app()->environment(['local', 'testing'])) {
+            $this->call(DemoUserSeeder::class);
+            $this->call(TicketSeeder::class);
+        }
     }
 }

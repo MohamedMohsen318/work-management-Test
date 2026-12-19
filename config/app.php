@@ -17,6 +17,20 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Seeded Admin Account
+    |--------------------------------------------------------------------------
+    |
+    | The account the admin seeder creates. A production seed refuses to run
+    | without ADMIN_PASSWORD, so a deployment never ships with a known one.
+    |
+    */
+
+    'admin_email' => env('ADMIN_EMAIL', 'admin@work-management.test'),
+
+    'admin_password' => env('ADMIN_PASSWORD'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Environment
     |--------------------------------------------------------------------------
     |
