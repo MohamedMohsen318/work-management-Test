@@ -29,7 +29,7 @@ class TicketStatusService
                 ]);
             }
 
-            $from = TicketStatus::tryFrom($locked->status);
+            $from = TicketStatus::tryFrom((string) $locked->status);
             $move = $from instanceof TicketStatus ? TicketTransitions::move($from, $to) : null;
 
             if (! $from instanceof TicketStatus || $move === null) {

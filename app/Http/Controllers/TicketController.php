@@ -154,7 +154,7 @@ class TicketController extends Controller
      */
     private function availableMoves(Ticket $ticket): array
     {
-        $from = TicketStatus::tryFrom($ticket->status);
+        $from = TicketStatus::tryFrom((string) $ticket->status);
 
         if (! $from instanceof TicketStatus) {
             return [];
