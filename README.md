@@ -6,7 +6,7 @@ I am building it in the open as a portfolio project, one issue and one pull requ
 
 ## Status
 
-Early. What exists today: a login page and logout, three roles with a role-based menu, one shared layout every page uses, an admin-only users page behind a policy, a dashboard that shows the tickets a person may see with a count per status and the five newest, a tickets table with filters, search and pagination, a create form that saves a category and numbers each ticket inside a transaction, and a ticket page with its own tabs. One rule decides who sees what: an admin and a project manager see every ticket, a member sees only the tickets assigned to them. The seed gives each role an account, the pages have tests, and continuous integration runs the three gates. There is no task and no sprint yet. I keep this section honest as the work lands, so read the roadmap as the plan, not as a description of what exists.
+Early. What exists today: a login page and logout, three roles with a role-based menu, one shared layout every page uses, an admin-only users page behind a policy, a dashboard that shows the tickets a person may see with a count per status and the five newest, a tickets table with filters, search and pagination, a create form that saves a category and numbers each ticket inside a transaction, and a ticket page with its own tabs, the attachments tab listing a ticket's files with an upload form and a delete. One rule decides who sees what: an admin and a project manager see every ticket, a member sees only the tickets assigned to them. The seed gives each role an account, the pages have tests, and continuous integration runs the three gates. There is no task and no sprint yet. I keep this section honest as the work lands, so read the roadmap as the plan, not as a description of what exists.
 
 ## Who it is for
 
@@ -35,6 +35,8 @@ php artisan serve
 ```
 
 The first `migrate` offers to create `database/database.sqlite`; answer yes. The application runs at http://localhost:8000.
+
+Attachments live on the `public` disk, so run `php artisan storage:link` once and their links resolve under `/storage`.
 
 To use MySQL instead, create an empty database, set the `DB_*` values in `.env`, and run `php artisan migrate` again.
 
