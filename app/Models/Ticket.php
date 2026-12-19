@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\TicketPriority;
 use App\Enums\TicketStatus;
 use App\Models\Traits\HasActivitiesTrait;
 use App\Models\Traits\HasMediaTrait;
@@ -24,13 +25,13 @@ class Ticket extends Model
 
     public const STATUS_CLOSED = TicketStatus::Closed->value;
 
-    public const PRIORITY_LOW = 'low';
+    public const PRIORITY_LOW = TicketPriority::Low->value;
 
-    public const PRIORITY_MEDIUM = 'medium';
+    public const PRIORITY_MEDIUM = TicketPriority::Medium->value;
 
-    public const PRIORITY_HIGH = 'high';
+    public const PRIORITY_HIGH = TicketPriority::High->value;
 
-    public const PRIORITY_URGENT = 'urgent';
+    public const PRIORITY_URGENT = TicketPriority::Urgent->value;
 
     /**
      * The escape character the search pattern carries itself, because MySQL
@@ -67,22 +68,9 @@ class Ticket extends Model
     /**
      * @return array<string, string>
      */
-    public static function statuses(): array
-    {
-        return TicketStatus::labels();
-    }
-
-    /**
-     * @return array<string, string>
-     */
     public static function priorities(): array
     {
-        return [
-            self::PRIORITY_LOW => 'منخفضة',
-            self::PRIORITY_MEDIUM => 'متوسطة',
-            self::PRIORITY_HIGH => 'عالية',
-            self::PRIORITY_URGENT => 'عاجلة',
-        ];
+        return TicketPriority::labels();
     }
 
     public function statusLabel(): string
@@ -92,7 +80,7 @@ class Ticket extends Model
 
     public function priorityLabel(): string
     {
-        return self::priorities()[$this->priority] ?? $this->priority;
+        return TicketPriority::tryFrom($this->priority)?->label() ?? $this->priority;
     }
 
     /**
