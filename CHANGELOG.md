@@ -37,9 +37,6 @@ No version is tagged yet, so everything sits under Unreleased. The first tag wil
 - Searching for a ticket number written as `#12` finds it, and `%` and `_` in a search are matched as characters instead of acting as wildcards.
 - Seeding creates the demo accounts and the sample tickets only in `local` and `testing`, and the admin password comes from `ADMIN_PASSWORD`.
 - AGENTS.md lets a commit that only adds a failing test stand when the fix follows in the same pull request; the last commit of a branch stays green.
-
-### Fixed
-
 - Seeding again no longer resets the admin password: the admin is created once and an existing account is left alone. An existing account that is not an admin stops the seed instead of being promoted, `ADMIN_PASSWORD` is needed only to create the account, and the known fallback password works only in `local` and `testing`.
 - The ticket seeder takes the creator from `ADMIN_EMAIL` instead of a fixed address.
 - The assignee picker and its validation agree: only a user who holds a role can be assigned, and a member no longer runs the assignee query to see a filter they do not get.

@@ -9,7 +9,7 @@ Closes #
 ## How I tested it
 
 - [ ] `vendor/bin/pint --test`
-- [ ] `vendor/bin/phpstan analyse`
+- [ ] `vendor/bin/phpstan analyse --memory-limit=512M`
 - [ ] `php vendor/bin/phpunit`
 - [ ] Opened the affected pages in the browser
 
