@@ -8,17 +8,8 @@ use Illuminate\Database\Eloquent\Builder;
 
 trait HasTicketScopesTrait
 {
-    /**
-     * The escape character the search pattern carries itself, because MySQL
-     * reads a backslash in a LIKE pattern as an escape and SQLite reads none.
-     * ! needs no doubling inside an SQL string.
-     */
     private const LIKE_ESCAPE = '!';
 
-    /**
-     * @param  Builder<Ticket>  $query
-     * @return Builder<Ticket>
-     */
     public function scopeVisibleTo(Builder $query, User $user): Builder
     {
         if (! $user->mayUseTickets()) {
@@ -32,37 +23,21 @@ trait HasTicketScopesTrait
         return $query->where('assignee_id', $user->id);
     }
 
-    /**
-     * @param  Builder<Ticket>  $query
-     * @return Builder<Ticket>
-     */
     public function scopeStatus(Builder $query, string $status): Builder
     {
         return $query->where('status', $status);
     }
 
-    /**
-     * @param  Builder<Ticket>  $query
-     * @return Builder<Ticket>
-     */
     public function scopePriority(Builder $query, string $priority): Builder
     {
         return $query->where('priority', $priority);
     }
 
-    /**
-     * @param  Builder<Ticket>  $query
-     * @return Builder<Ticket>
-     */
     public function scopeAssignee(Builder $query, int $assigneeId): Builder
     {
         return $query->where('assignee_id', $assigneeId);
     }
 
-    /**
-     * @param  Builder<Ticket>  $query
-     * @return Builder<Ticket>
-     */
     public function scopeSearch(Builder $query, string $term): Builder
     {
         $term = trim($term);

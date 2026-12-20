@@ -9,17 +9,11 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 trait HasActivityRelationsTrait
 {
-    /**
-     * @return MorphTo<Model, $this>
-     */
     public function subject(): MorphTo
     {
         return $this->morphTo();
     }
 
-    /**
-     * @return BelongsTo<User, $this>
-     */
     public function actor(): BelongsTo
     {
         return $this->belongsTo(User::class, 'actor_id');
