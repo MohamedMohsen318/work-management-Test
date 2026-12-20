@@ -1,4 +1,44 @@
 @use('App\Enums\TicketStatus')
+@use('App\Models\Role')
+@use('App\Models\Ticket')
+@use('App\Models\User')
+@use('Illuminate\Support\Facades\DB')
+
+@php
+    $user = auth()->user();
+
+    $byStatus = Ticket::query()
+        ->visibleTo($user)
+        ->select('status', DB::raw('count(*) as total'))
+        ->groupBy('status')
+        ->pluck('total', 'status');
+
+    $statusCounts = [];
+
+    foreach (TicketStatus::labels() as $status => $label) {
+        $statusCounts[$status] = [
+            'label' => $label,
+            'count' => (int) ($byStatus[$status] ?? 0),
+        ];
+    }
+
+    $ticketTotal = array_sum(array_column($statusCounts, 'count'));
+
+    $counts = $user->can('viewAny', User::class) ? [
+        'users' => User::query()->count(),
+        'roles' => Role::query()->count(),
+        'admins' => User::query()
+            ->whereHas('roles', fn ($query) => $query->where('name', Role::ADMIN))
+            ->count(),
+    ] : null;
+
+    $latestTickets = $ticketTotal === 0 ? collect() : Ticket::query()
+        ->visibleTo($user)
+        ->with('assignee')
+        ->orderByDesc('number')
+        ->limit(5)
+        ->get();
+@endphp
 
 <x-layouts.app title="لوحة التحكم" :breadcrumbs="[['label' => 'نظرة عامة']]">
     @can('viewAny', App\Models\User::class)
