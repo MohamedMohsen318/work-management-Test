@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\Models\Traits\HasRoleNamesTrait;
+use App\Traits\HasRoleNamesTrait;
 use Illuminate\Database\Eloquent\Model;
 
 class Role extends Model

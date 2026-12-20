@@ -2,9 +2,9 @@
 
 namespace App\Models;
 
-use App\Models\Traits\HasRolesTrait;
-use App\Models\Traits\HasTicketPermissionsTrait;
-use App\Models\Traits\HasUserScopesTrait;
+use App\Traits\HasRolesTrait;
+use App\Traits\HasTicketPermissionsTrait;
+use App\Traits\HasUserScopesTrait;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;

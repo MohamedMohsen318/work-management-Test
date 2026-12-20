@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models\Relations;
+namespace App\Traits;
 
 use App\Models\User;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
