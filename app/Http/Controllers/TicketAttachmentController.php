@@ -57,10 +57,6 @@ class TicketAttachmentController extends Controller
             ->with('status', 'تم حذف الملف.');
     }
 
-    /**
-     * A file has no public URL: this route is the only way to it, and it runs the
-     * same view rule the ticket page runs before a byte leaves the disk.
-     */
     public function download(Request $request, Ticket $ticket, Media $media): StreamedResponse
     {
         $user = $request->user();
@@ -80,10 +76,6 @@ class TicketAttachmentController extends Controller
         return $disk->download($path, (string) $media->name);
     }
 
-    /**
-     * A file id from another ticket must not be deletable through this ticket,
-     * even for someone who may delete its own files.
-     */
     private function belongsTo(Ticket $ticket, Media $media): bool
     {
         return (int) $media->model_id === $ticket->id

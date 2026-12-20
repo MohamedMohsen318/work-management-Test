@@ -13,11 +13,6 @@ class TicketStatusService
 {
     public function __construct(private readonly ActivityRecorder $activities = new ActivityRecorder) {}
 
-    /**
-     * The move runs in one transaction that holds the ticket row, so the status it
-     * reads is the status it writes from. A page that went stale is refused instead
-     * of being applied to a state the user never saw.
-     */
     public function move(User $user, Ticket $ticket, TicketStatus $to, TicketStatus $expected, ?string $reason): Ticket
     {
         return DB::transaction(function () use ($user, $ticket, $to, $expected, $reason): Ticket {

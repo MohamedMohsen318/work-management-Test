@@ -74,8 +74,6 @@ class TicketController extends Controller
 
         $ticket->load(['assignee', 'creator', 'category', 'media']);
 
-        // The row already carries the actor's name, so the list needs no relation
-        // loaded beside it.
         $activities = $ticket->activities()
             ->orderByDesc('id')
             ->paginate(15)
@@ -147,12 +145,6 @@ class TicketController extends Controller
             ->with('status', 'تم إنشاء التذكرة رقم #'.$ticket->number);
     }
 
-    /**
-     * The buttons the page offers: the moves the workflow allows from the status
-     * the ticket has now, narrowed to the ones this user may make.
-     *
-     * @return list<array{to: string, label: string, reason: bool}>
-     */
     private function availableMoves(Ticket $ticket): array
     {
         $labels = TicketTransitions::labels();
@@ -173,9 +165,6 @@ class TicketController extends Controller
         return $moves;
     }
 
-    /**
-     * @param  array<int, string>  $allowed
-     */
     private function known(mixed $value, array $allowed): string
     {
         if (! is_string($value) || ! in_array($value, $allowed, true)) {
@@ -185,9 +174,6 @@ class TicketController extends Controller
         return $value;
     }
 
-    /**
-     * @return Collection<int, User>
-     */
     private function assignable(): Collection
     {
         return User::query()->assignable()->orderBy('name')->get();

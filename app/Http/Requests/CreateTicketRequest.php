@@ -16,9 +16,6 @@ class CreateTicketRequest extends FormRequest
         return true;
     }
 
-    /**
-     * @return array<string, array<int, mixed>>
-     */
     public function rules(): array
     {
         $user = $this->user();
@@ -40,9 +37,6 @@ class CreateTicketRequest extends FormRequest
         ];
     }
 
-    /**
-     * @return array<string, string>
-     */
     public function messages(): array
     {
         return [

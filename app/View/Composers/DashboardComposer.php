@@ -42,11 +42,6 @@ class DashboardComposer
         ]);
     }
 
-    /**
-     * Only someone who may see users needs these, so nobody else runs the query.
-     *
-     * @return array<string, int>|null
-     */
     private function counts(User $user): ?array
     {
         if (! $user->can('viewAny', User::class)) {
@@ -62,11 +57,6 @@ class DashboardComposer
         ];
     }
 
-    /**
-     * One grouped query for every status.
-     *
-     * @return array<string, int>
-     */
     private function ticketsByStatus(User $user): array
     {
         $rows = Ticket::query()
@@ -84,9 +74,6 @@ class DashboardComposer
         return $counts;
     }
 
-    /**
-     * @return Collection<int, Ticket>
-     */
     private function latestTickets(User $user): Collection
     {
         return Ticket::query()

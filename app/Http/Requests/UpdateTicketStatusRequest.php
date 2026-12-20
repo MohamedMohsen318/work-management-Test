@@ -12,13 +12,6 @@ use Illuminate\Validation\Rule;
 
 class UpdateTicketStatusRequest extends FormRequest
 {
-    /**
-     * The policy runs before the rules do, so a ticket the user may not see answers
-     * 404 and a move the user may not make answers 403, whatever the body says. The
-     * move is read from the status the user saw, not the one the ticket has now: a
-     * page that went stale is refused by the service, and reading the status here
-     * would let a stale form skip the question of who may make the move.
-     */
     public function authorize(): bool
     {
         $ticket = $this->route('ticket');
@@ -41,10 +34,6 @@ class UpdateTicketStatusRequest extends FormRequest
         return true;
     }
 
-    /**
-     * The move the form asked for, read from the status the user saw. Null when
-     * either status is unknown or the workflow has no such move.
-     */
     private function move(): ?string
     {
         return TicketTransitions::move(
@@ -53,9 +42,6 @@ class UpdateTicketStatusRequest extends FormRequest
         );
     }
 
-    /**
-     * @return array<string, array<int, mixed>>
-     */
     public function rules(): array
     {
         $move = $this->move();
@@ -71,9 +57,6 @@ class UpdateTicketStatusRequest extends FormRequest
         ];
     }
 
-    /**
-     * @return array<string, string>
-     */
     public function messages(): array
     {
         return [
