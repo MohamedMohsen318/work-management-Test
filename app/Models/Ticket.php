@@ -2,9 +2,9 @@
 
 namespace App\Models;
 
-use App\Traits\HasTicketRelationsTrait;
 use App\Traits\HasActivitiesTrait;
 use App\Traits\HasMediaTrait;
+use App\Traits\HasTicketRelationsTrait;
 use App\Traits\HasTicketScopesTrait;
 use App\Traits\HasTranslationsTrait;
 use Illuminate\Database\Eloquent\Model;
