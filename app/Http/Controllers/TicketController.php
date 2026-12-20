@@ -74,11 +74,6 @@ class TicketController extends Controller
 
         $ticket->load(['assignee', 'creator', 'category', 'media']);
 
-        $activities = $ticket->activities()
-            ->orderByDesc('id')
-            ->paginate(15)
-            ->withQueryString();
-
         $tabs = [
             'activity' => [
                 'label' => 'النشاط',
@@ -95,17 +90,31 @@ class TicketController extends Controller
                 'title' => 'لا توجد مرفقات بعد',
                 'description' => 'ستظهر هنا الملفات والصور المرفقة بهذه التذكرة، مع حجم كل ملف ومن رفعه.',
             ],
+            'comments' => [
+                'label' => 'التعليقات',
+                'title' => 'لا توجد تعليقات بعد',
+                'description' => 'ستظهر هنا تعليقات الفريق على هذه التذكرة، مع كاتب كل تعليق ومتى كُتب.',
+            ],
         ];
 
         $requested = $request->query('tab');
 
         $current = is_string($requested) && array_key_exists($requested, $tabs) ? $requested : 'activity';
 
+        $activities = $current === 'activity'
+            ? $ticket->activities()->orderByDesc('id')->paginate(15)->withQueryString()
+            : null;
+
+        $comments = $current === 'comments'
+            ? $ticket->comments()->orderBy('id')->paginate(15, ['*'], 'comments_page')->withQueryString()
+            : null;
+
         return view('tickets.show', [
             'ticket' => $ticket,
             'tabs' => $tabs,
             'current' => $current,
             'activities' => $activities,
+            'comments' => $comments,
             'moves' => $this->availableMoves($ticket),
         ]);
     }
