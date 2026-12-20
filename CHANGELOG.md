@@ -26,6 +26,7 @@ No version is tagged yet, so everything sits under Unreleased. The first tag wil
 - Translations: a `model_translations` table with a polymorphic owner and one row per locale, a trait that reads and writes the fields a model names and shadows none of its columns, a description on a ticket with an English title and description beside it, and an English name for each category.
 - An activity log: an `activities` table with a polymorphic subject, the actor's name copied onto the row, a recorder the ticket creation writes through, and the ticket's activity tab listing the rows newest first, fifteen a page. A row is never changed or removed.
 - A ticket moves through its statuses by buttons on its own page: start, resolve, put it back in the queue, reject the fix, close and reopen. The legal moves live in one class, who may make each one is a policy rule, a member is held to starting and resolving their own ticket, a close or a reopen needs a reason, a page that went stale is refused, and every move is written to the activity log with the status it left, the status it entered and the reason.
+- Comments on a ticket: a `comments` table with a polymorphic subject, the author's name copied onto the row, and a comments tab that lists a ticket's comments oldest first, fifteen a page, with a form to add one. Anyone who can see the ticket can comment, a comment is never changed or removed, and posting one writes nothing to the activity log.
 
 ### Changed
 

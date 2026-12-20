@@ -760,3 +760,37 @@ h1 {
 .status-move button:hover {
     background: var(--brand-dark);
 }
+
+.comments {
+    display: grid;
+    gap: 12px;
+    margin: 0 0 18px;
+    padding: 0;
+    list-style: none;
+}
+
+.comment {
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+}
+
+.comment-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.comment-author {
+    font-weight: 600;
+}
+
+.comment-body {
+    margin: 6px 0 0;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}

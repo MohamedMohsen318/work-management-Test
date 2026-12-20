@@ -186,6 +186,56 @@
                     <button type="submit">رفع الملف</button>
                 </div>
             </form>
+        @elseif ($current === 'comments')
+            @if ($comments->isEmpty())
+                <x-empty-state :title="$tabs['comments']['title']" :description="$tabs['comments']['description']" />
+            @else
+                <ol class="comments">
+                    @foreach ($comments as $comment)
+                        <li class="comment">
+                            <div class="comment-head">
+                                <span class="comment-author">{{ $comment->author_name }}</span>
+                                <span class="muted ltr">{{ $comment->created_at?->format('Y-m-d H:i') ?? '-' }}</span>
+                            </div>
+                            <p class="comment-body">{{ $comment->body }}</p>
+                        </li>
+                    @endforeach
+                </ol>
+
+                @if ($comments->hasPages())
+                    <nav class="pager" aria-label="ترقيم صفحات التعليقات">
+                        @if ($comments->onFirstPage())
+                            <span class="pager-item disabled">السابق</span>
+                        @else
+                            <a class="pager-item" href="{{ $comments->previousPageUrl() }}" rel="prev">السابق</a>
+                        @endif
+
+                        <span class="pager-info">صفحة {{ $comments->currentPage() }} من {{ $comments->lastPage() }}</span>
+
+                        @if ($comments->hasMorePages())
+                            <a class="pager-item" href="{{ $comments->nextPageUrl() }}" rel="next">التالي</a>
+                        @else
+                            <span class="pager-item disabled">التالي</span>
+                        @endif
+                    </nav>
+                @endif
+            @endif
+
+            <form method="POST" action="{{ route('tickets.comments.store', $ticket) }}" class="form" data-once data-saving-label="جارٍ الإرسال…">
+                @csrf
+
+                <div class="field field-wide">
+                    <label for="comment-body">تعليق جديد</label>
+                    <textarea id="comment-body" name="body" rows="3" required maxlength="2000">{{ old('body') }}</textarea>
+                    @error('body')
+                        <span class="field-error">{{ $message }}</span>
+                    @enderror
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit">إضافة التعليق</button>
+                </div>
+            </form>
         @else
             <x-empty-state :title="$tabs[$current]['title']" :description="$tabs[$current]['description']" />
         @endif

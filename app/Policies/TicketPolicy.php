@@ -24,6 +24,11 @@ class TicketPolicy
             && ($user->canSeeAllTickets() || $ticket->assignee_id === $user->id);
     }
 
+    public function comment(User $user, Ticket $ticket): bool
+    {
+        return $this->view($user, $ticket);
+    }
+
     public function updateStatus(User $user, Ticket $ticket, string $move): bool
     {
         if (! $this->view($user, $ticket)) {
