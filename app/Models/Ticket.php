@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Traits\HasActivitiesTrait;
 use App\Traits\HasCommentsTrait;
 use App\Traits\HasMediaTrait;
+use App\Traits\HasTasksTrait;
 use App\Traits\HasTicketRelationsTrait;
 use App\Traits\HasTicketScopesTrait;
 use App\Traits\HasTranslationsTrait;
@@ -15,6 +16,7 @@ class Ticket extends Model
     use HasActivitiesTrait;
     use HasCommentsTrait;
     use HasMediaTrait;
+    use HasTasksTrait;
     use HasTicketRelationsTrait;
     use HasTicketScopesTrait;
     use HasTranslationsTrait;

@@ -9,6 +9,7 @@ use App\Models\Category;
 use App\Models\Ticket;
 use App\Models\User;
 use App\Services\TicketService;
+use App\Support\TaskStates;
 use App\Support\TicketTransitions;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -109,12 +110,32 @@ class TicketController extends Controller
             ? $ticket->comments()->orderBy('id')->paginate(Ticket::COMMENTS_PER_PAGE, ['*'], 'comments_page')->withQueryString()
             : null;
 
+        $tasks = null;
+        $progress = null;
+        $taskAssignees = collect();
+
+        if ($current === 'tasks') {
+            $tasks = $ticket->tasks()->with('assignee')->orderBy('id')->get();
+
+            $ticket->setRelation('tasks', $tasks);
+
+            $progress = $ticket->taskProgress();
+
+            $user = $request->user();
+
+            $taskAssignees = $user instanceof User && $user->canAssignTickets() ? $this->assignable() : collect();
+        }
+
         return view('tickets.show', [
             'ticket' => $ticket,
             'tabs' => $tabs,
             'current' => $current,
             'activities' => $activities,
             'comments' => $comments,
+            'tasks' => $tasks,
+            'progress' => $progress,
+            'taskAssignees' => $taskAssignees,
+            'taskStatuses' => TaskStates::creatable(),
             'moves' => $this->availableMoves($ticket),
         ]);
     }
