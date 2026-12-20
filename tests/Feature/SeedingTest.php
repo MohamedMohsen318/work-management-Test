@@ -181,9 +181,7 @@ class SeedingTest extends TestCase
 
         try {
             app(DemoUserSeeder::class)->run();
-        } catch (RuntimeException) {
-            // The test above is the one that asserts the seeder stops.
-        }
+        } catch (RuntimeException) {}
 
         $this->assertDatabaseMissing('users', ['email' => 'manager@work-management.test']);
         $this->assertDatabaseMissing('users', ['email' => 'member@work-management.test']);
@@ -210,9 +208,7 @@ class SeedingTest extends TestCase
 
         try {
             app(TicketSeeder::class)->run();
-        } catch (RuntimeException) {
-            // The test above is the one that asserts the seeder stops.
-        }
+        } catch (RuntimeException) {}
 
         $this->assertDatabaseCount('tickets', 0);
     }

@@ -85,7 +85,6 @@ class TicketShowTest extends TestCase
 
     public function test_a_member_cannot_open_another_members_ticket(): void
     {
-        // A ticket the user may not see answers 404, so the response does not reveal which ids exist.
         $this->actingAs($this->other)->get('/tickets/'.$this->ticket->id)->assertNotFound();
     }
 

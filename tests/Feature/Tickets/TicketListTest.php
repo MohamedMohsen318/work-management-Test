@@ -45,9 +45,6 @@ class TicketListTest extends TestCase
         return $user;
     }
 
-    /**
-     * @param  array<string, mixed>  $attributes
-     */
     private function ticket(array $attributes = []): Ticket
     {
         $next = Ticket::query()->max('number');

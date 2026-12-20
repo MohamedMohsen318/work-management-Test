@@ -62,9 +62,6 @@ class TicketStatusWorkflowTest extends TestCase
         ]);
     }
 
-    /**
-     * @param  array<string, string>  $body
-     */
     private function move(User $user, Ticket $ticket, string $to, ?string $reason = null, ?string $expected = null): TestResponse
     {
         $body = [
@@ -79,12 +76,6 @@ class TicketStatusWorkflowTest extends TestCase
         return $this->actingAs($user)->post('/tickets/'.$ticket->id.'/status', $body);
     }
 
-    /**
-     * The approved table: the status left, the status entered, the roles that may
-     * make the move and the name the log records it under.
-     *
-     * @return list<array{0: string, 1: string, 2: list<string>, 3: string}>
-     */
     private function table(): array
     {
         return [
@@ -255,7 +246,6 @@ class TicketStatusWorkflowTest extends TestCase
 
         $this->move($this->admin, $ticket, 'in_progress')->assertRedirect();
 
-        // The same page, still showing the ticket as open, is sent again.
         $this->move($this->admin, $ticket, 'in_progress', null, 'open')
             ->assertSessionHasErrors('status');
 

@@ -31,9 +31,6 @@ class TicketCounterTest extends TestCase
         $this->admin->assignRole(Role::ADMIN);
     }
 
-    /**
-     * @return array<string, mixed>
-     */
     private function payload(string $title): array
     {
         return [
