@@ -32,10 +32,6 @@ class DemoUserSeeder extends Seeder
         }
     }
 
-    /**
-     * These accounts carry known passwords, so the seeder refuses to run where
-     * someone could log in with them, whoever calls it.
-     */
     private function ensureEnvironment(): void
     {
         if (! app()->environment(['local', 'testing'])) {

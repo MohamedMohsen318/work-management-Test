@@ -9,9 +9,6 @@ class Role extends Model
 {
     use HasRoleNamesTrait;
 
-    /**
-     * @var list<string>
-     */
     protected $fillable = [
         'name',
         'label',

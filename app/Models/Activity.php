@@ -13,14 +13,8 @@ class Activity extends Model
 
     public const EVENT_CREATED = 'created';
 
-    /**
-     * A row is written once and never changed, so there is no updated_at column.
-     */
     public const UPDATED_AT = null;
 
-    /**
-     * @var list<string>
-     */
     protected $fillable = [
         'actor_id',
         'actor_name',
@@ -30,10 +24,6 @@ class Activity extends Model
         'note',
     ];
 
-    /**
-     * The log is history: a row that is written is never changed and never
-     * removed, whoever calls.
-     */
     protected static function booted(): void
     {
         static::updating(fn (): bool => false);

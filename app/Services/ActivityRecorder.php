@@ -8,10 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class ActivityRecorder
 {
-    /**
-     * One row for one thing that happened. The actor's name is copied onto the
-     * row, so the log still reads after the account is gone.
-     */
     public function record(
         Model $subject,
         string $event,

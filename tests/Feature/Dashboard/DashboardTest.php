@@ -17,12 +17,6 @@ class DashboardTest extends TestCase
 {
     use RefreshDatabase;
 
-    /**
-     * The dashboard asks for its data in a fixed number of queries: one grouped
-     * count, one for the five newest tickets, one for their assignees, three for
-     * the user counts and the request itself. The ceiling leaves room for that
-     * without hiding a query per ticket.
-     */
     private const QUERY_CEILING = 15;
 
     protected function setUp(): void
@@ -111,14 +105,6 @@ class DashboardTest extends TestCase
         ]);
     }
 
-    /**
-     * Every measurement starts from a fresh user instance. The page reads the roles
-     * twice, once for the header that prints them and once for the permission check,
-     * and both reads stay on the instance. Reusing one instance would pay for them
-     * in the first measurement only, which makes the second look cheaper than it is.
-     *
-     * @return Collection<int, string>
-     */
     private function queriesFor(User $user): Collection
     {
         $fresh = User::query()->findOrFail($user->id);

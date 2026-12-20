@@ -7,10 +7,6 @@ use App\Support\TicketTransitions;
 
 trait HasActivityLabelsTrait
 {
-    /**
-     * The old value as a reader of the app sees it: a status is shown by its Arabic
-     * label, and anything else is shown as it was stored.
-     */
     public function oldValueLabel(): ?string
     {
         return $this->valueLabel($this->old_value);

@@ -9,9 +9,6 @@ class Category extends Model
 {
     use HasTranslationsTrait;
 
-    /**
-     * @var list<string>
-     */
     protected $fillable = [
         'name',
     ];

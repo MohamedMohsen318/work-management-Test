@@ -37,9 +37,6 @@ class TicketNumberRetryTest extends TestCase
         return $user;
     }
 
-    /**
-     * @return array<string, mixed>
-     */
     private function payload(): array
     {
         return [
@@ -63,14 +60,9 @@ class TicketNumberRetryTest extends TestCase
 
     public function test_a_lost_race_on_the_number_is_tried_again(): void
     {
-        // The first attempt answers with 2, which a row written outside the counter
-        // already took, so the insert collides on the unique index.
         $this->ticket(1, 'التذكرة الأولى');
         $this->ticket(2, 'التذكرة التي سبقت');
 
-        // The two rows above are written by hand, so the counter is moved past them
-        // the way the seeder does it. A number still collides when it was written by
-        // something other than the counter, and the retry is what recovers from that.
         TicketCounter::syncWithTickets();
 
         $service = new StaleNumberOnceTicketService;

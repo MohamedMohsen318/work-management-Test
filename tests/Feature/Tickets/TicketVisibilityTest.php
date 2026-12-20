@@ -53,11 +53,6 @@ class TicketVisibilityTest extends TestCase
         ]);
     }
 
-    /**
-     * The list and the ticket page answer from the same rule: a ticket the list
-     * hands out has to open, and a ticket it leaves out has to be not found.
-     * The two drifted apart when the refusal became a 404.
-     */
     public function test_every_ticket_the_list_returns_opens_and_every_other_one_is_not_found(): void
     {
         $this->ticket($this->member, 1, 'تذكرة عضو الفريق الأولى');

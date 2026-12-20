@@ -46,10 +46,6 @@ class CreateTicketTest extends TestCase
         return $user;
     }
 
-    /**
-     * @param  array<string, mixed>  $overrides
-     * @return array<string, mixed>
-     */
     private function payload(array $overrides = []): array
     {
         return array_merge([

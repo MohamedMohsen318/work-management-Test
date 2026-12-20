@@ -70,9 +70,6 @@ class RoleEdgeCasesTest extends TestCase
         ]);
     }
 
-    /**
-     * @return array<string, mixed>
-     */
     private function payload(): array
     {
         return [

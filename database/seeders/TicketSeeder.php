@@ -47,10 +47,6 @@ class TicketSeeder extends Seeder
         TicketCounter::advancePast($highest);
     }
 
-    /**
-     * The sample tickets belong to a demo database, so the seeder refuses to run
-     * anywhere else, whoever calls it.
-     */
     private function ensureEnvironment(): void
     {
         if (! app()->environment(['local', 'testing'])) {
@@ -58,9 +54,6 @@ class TicketSeeder extends Seeder
         }
     }
 
-    /**
-     * @return array<int, string>
-     */
     private function titles(): array
     {
         return [

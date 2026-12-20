@@ -8,11 +8,6 @@ use Illuminate\Support\Facades\Gate;
 
 class StoreAttachmentRequest extends FormRequest
 {
-    /**
-     * The policy runs before the rules do, so a ticket the user may not see
-     * answers 404 whether or not the body is valid. Answering 422 there would
-     * confirm that the ticket exists.
-     */
     public function authorize(): bool
     {
         $ticket = $this->route('ticket');
@@ -26,9 +21,6 @@ class StoreAttachmentRequest extends FormRequest
         return true;
     }
 
-    /**
-     * @return array<string, array<int, string>>
-     */
     public function rules(): array
     {
         return [
@@ -36,9 +28,6 @@ class StoreAttachmentRequest extends FormRequest
         ];
     }
 
-    /**
-     * @return array<string, string>
-     */
     public function messages(): array
     {
         return [

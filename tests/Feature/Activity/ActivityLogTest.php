@@ -46,9 +46,6 @@ class ActivityLogTest extends TestCase
         return $user;
     }
 
-    /**
-     * @return array<string, mixed>
-     */
     private function payload(): array
     {
         return [

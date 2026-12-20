@@ -11,16 +11,10 @@ use Illuminate\Support\Facades\DB;
 
 class TicketService
 {
-    /**
-     * How many times a create is tried before the failure is raised.
-     */
     private const ATTEMPTS = 3;
 
     public function __construct(private readonly ActivityRecorder $activities = new ActivityRecorder) {}
 
-    /**
-     * @param  array<string, mixed>  $data
-     */
     public function create(User $user, array $data): Ticket
     {
         $attempt = 0;
@@ -38,12 +32,6 @@ class TicketService
         }
     }
 
-    /**
-     * One transaction per attempt, so a failed attempt leaves nothing behind and
-     * the next one reads the number again.
-     *
-     * @param  array<string, mixed>  $data
-     */
     private function store(User $user, array $data): Ticket
     {
         return DB::transaction(function () use ($user, $data): Ticket {
@@ -67,12 +55,6 @@ class TicketService
         });
     }
 
-    /**
-     * The English fields of the form, written only when the user filled one. A
-     * ticket with no translation keeps the column as its only wording.
-     *
-     * @param  array<string, mixed>  $data
-     */
     private function storeTranslations(Ticket $ticket, array $data): void
     {
         $fields = [
@@ -87,9 +69,6 @@ class TicketService
         $ticket->setTranslation('en', $fields);
     }
 
-    /**
-     * @param  array<string, mixed>  $data
-     */
     private function optionalString(array $data, string $key): ?string
     {
         $value = $data[$key] ?? null;
@@ -103,12 +82,6 @@ class TicketService
         return $value === '' ? null : $value;
     }
 
-    /**
-     * The number this create takes. It is read from the counter row and the row is
-     * held until the transaction ends, so two creates take turns instead of reading
-     * the same value. The number comes from the counter, not from the highest row
-     * in the tickets table, so a deleted ticket does not give its number back.
-     */
     protected function nextNumber(): int
     {
         $counter = TicketCounter::query()->orderBy('id')->lockForUpdate()->first();
@@ -126,20 +99,12 @@ class TicketService
         return $number;
     }
 
-    /**
-     * A lost race arrives as a deadlock or a lock wait timeout when two creates want
-     * the counter row, and as a duplicate on the number if a number ever comes from
-     * somewhere other than the counter. Nothing else is tried again: a foreign key
-     * or any other integrity error is a real failure and is raised.
-     */
     private function lostTheRace(QueryException $exception): bool
     {
         $code = $exception->errorInfo[1] ?? null;
         $message = $exception->getMessage();
 
         if ($code === 1062) {
-            // MySQL names the index tickets_number_unique, older builds name the
-            // column instead.
             return str_contains($message, 'tickets_number_unique') || str_contains($message, "key 'number'");
         }
 
@@ -151,9 +116,6 @@ class TicketService
             || str_contains($message, 'database is locked');
     }
 
-    /**
-     * @param  array<string, mixed>  $data
-     */
     private function assigneeId(User $user, array $data): ?int
     {
         if (! $user->canAssignTickets()) {
@@ -163,9 +125,6 @@ class TicketService
         return $this->optionalId($data, 'assignee_id');
     }
 
-    /**
-     * @param  array<string, mixed>  $data
-     */
     private function optionalId(array $data, string $key): ?int
     {
         $value = $data[$key] ?? null;

@@ -226,8 +226,6 @@ class AttachmentTest extends TestCase
         $this->assertFalse(Storage::disk('public')->exists($path));
         $this->assertSame([], Storage::disk('public')->allFiles());
 
-        // No route serves a stored file by path, so the old public address
-        // cannot hand one out, whatever status the application answers with.
         $this->assertNotSame(200, $this->get('/storage/'.$path)->getStatusCode());
     }
 

@@ -5,11 +5,6 @@ use App\Models\Ticket;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
-/**
- * The morph map names a ticket and a category by a short alias, so the rows that
- * were written before it carry a class name and would stop resolving. Move them
- * onto the alias the map uses now.
- */
 return new class extends Migration
 {
     public function up(): void

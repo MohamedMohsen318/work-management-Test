@@ -6,21 +6,8 @@ use App\Enums\TicketStatus;
 
 class TicketTransitions
 {
-    /**
-     * The moves someone without the wider ticket permission may make. They are
-     * named here so a rename in the table below cannot silently take them away.
-     *
-     * @var list<string>
-     */
     public const MEMBER_MOVES = ['start', 'resolve'];
 
-    /**
-     * The moves the workflow allows from one status, keyed by the status the ticket
-     * enters. A status the workflow does not know has no moves, which is also what
-     * a status read from a row the workflow never wrote answers.
-     *
-     * @return array<string, string> the target status => the name of the move
-     */
     public static function from(string $status): array
     {
         return match ($status) {
@@ -44,29 +31,16 @@ class TicketTransitions
         };
     }
 
-    /**
-     * The name of the move that takes a ticket from one status to another, or null
-     * when the workflow has no such move.
-     */
     public static function move(string $from, string $to): ?string
     {
         return self::from($from)[$to] ?? null;
     }
 
-    /**
-     * A close and a reopen change what the team has decided, so both carry a reason.
-     */
     public static function requiresReason(string $move): bool
     {
         return in_array($move, ['close', 'reopen'], true);
     }
 
-    /**
-     * The statuses a new ticket may start in, with their labels. The rest come only
-     * from a move, so a ticket cannot be born closed with no reason in the log.
-     *
-     * @return array<string, string>
-     */
     public static function creatable(): array
     {
         $labels = TicketStatus::labels();
@@ -77,9 +51,6 @@ class TicketTransitions
         ]));
     }
 
-    /**
-     * @return array<string, string>
-     */
     public static function labels(): array
     {
         return [

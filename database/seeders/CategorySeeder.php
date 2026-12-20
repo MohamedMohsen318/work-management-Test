@@ -16,11 +16,6 @@ class CategorySeeder extends Seeder
         }
     }
 
-    /**
-     * The Arabic name the app writes, and the English wording beside it.
-     *
-     * @return array<string, string>
-     */
     private function names(): array
     {
         return [

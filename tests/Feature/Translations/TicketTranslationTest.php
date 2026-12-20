@@ -29,10 +29,6 @@ class TicketTranslationTest extends TestCase
         $this->admin->assignRole(Role::ADMIN);
     }
 
-    /**
-     * @param  array<string, mixed>  $overrides
-     * @return array<string, mixed>
-     */
     private function payload(array $overrides = []): array
     {
         return array_merge([

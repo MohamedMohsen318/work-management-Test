@@ -31,10 +31,6 @@ class AdminUserSeeder extends Seeder
         $admin->assignRole(Role::ADMIN);
     }
 
-    /**
-     * A seed that finds the account must leave it alone. Promoting a
-     * stranger to admin by accident is worse than a seed that stops.
-     */
     private function ensureIsAdmin(User $user): void
     {
         if ($user->hasRole(Role::ADMIN)) {
@@ -47,11 +43,6 @@ class AdminUserSeeder extends Seeder
         );
     }
 
-    /**
-     * Only a new account needs a password, so ADMIN_PASSWORD can leave the
-     * environment once the admin exists. The known fallback is for local
-     * work and tests, never for another environment.
-     */
     private function passwordForNewAdmin(): string
     {
         $password = config('app.admin_password');

@@ -17,9 +17,6 @@ class Ticket extends Model
     use HasTicketScopesTrait;
     use HasTranslationsTrait;
 
-    /**
-     * @var list<string>
-     */
     protected $fillable = [
         'number',
         'title',
@@ -32,9 +29,6 @@ class Ticket extends Model
         'created_by',
     ];
 
-    /**
-     * @return array<string, string>
-     */
     protected function casts(): array
     {
         return [
