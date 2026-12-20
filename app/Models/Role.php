@@ -13,4 +13,12 @@ class Role extends Model
         'name',
         'label',
     ];
+
+    public function translatedLabel(): string
+    {
+        $key = 'roles.'.$this->name;
+        $label = __($key);
+
+        return is_string($label) && $label !== $key ? $label : (string) $this->label;
+    }
 }

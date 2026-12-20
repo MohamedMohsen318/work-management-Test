@@ -1,11 +1,12 @@
 @props(['title' => '', 'breadcrumbs' => []])
+@use('App\Support\Locales')
 
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="{{ app()->getLocale() }}" dir="{{ Locales::direction(app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $title }} | نظام إدارة العمل</title>
+    <title>{{ $title }} | {{ __('app.name') }}</title>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body>
@@ -20,8 +21,9 @@
                 </div>
 
                 <div class="who">
+                    <x-language-switch />
                     <span class="who-name">{{ auth()->user()->name }}</span>
-                    <span class="who-role">{{ auth()->user()->roles->pluck('label')->join('، ') ?: 'بدون صلاحية' }}</span>
+                    <span class="who-role">{{ auth()->user()->roles->map(fn ($role) => $role->translatedLabel())->join(__('app.role_separator')) ?: __('app.no_role') }}</span>
                 </div>
             </header>
 

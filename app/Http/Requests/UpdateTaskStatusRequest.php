@@ -36,8 +36,8 @@ class UpdateTaskStatusRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'status.required' => 'حالة المهمة الجديدة مطلوبة.',
-            'status.in' => 'حالة المهمة الجديدة غير معروفة.',
+            'status.required' => __('tickets.validation.task_move_status_required'),
+            'status.in' => __('tickets.validation.task_move_status_in'),
         ];
     }
 }

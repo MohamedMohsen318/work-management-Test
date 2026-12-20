@@ -25,7 +25,7 @@ class TicketTaskController extends Controller
 
         return redirect()
             ->route('tickets.show', ['ticket' => $ticket, 'tab' => 'tasks'])
-            ->with('status', 'تمت إضافة المهمة.');
+            ->with('status', __('tickets.flash.task_added'));
     }
 
     public function update(UpdateTaskStatusRequest $request, Ticket $ticket, Task $task, TaskService $service): RedirectResponse
@@ -42,6 +42,6 @@ class TicketTaskController extends Controller
 
         return redirect()
             ->route('tickets.show', ['ticket' => $ticket, 'tab' => 'tasks'])
-            ->with('status', 'تم تحديث حالة المهمة إلى '.$to->label().'.');
+            ->with('status', __('tickets.flash.task_status', ['status' => $to->label()]));
     }
 }

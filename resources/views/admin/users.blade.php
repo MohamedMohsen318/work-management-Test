@@ -1,17 +1,17 @@
-<x-layouts.app title="المستخدمون" :breadcrumbs="[['label' => 'المستخدمون']]">
+<x-layouts.app :title="__('users.title')" :breadcrumbs="[['label' => __('users.title')]]">
     <section class="panel">
         <div class="panel-head">
-            <h2>كل الحسابات</h2>
-            <span class="muted">{{ $users->count() }} حساب</span>
+            <h2>{{ __('users.heading') }}</h2>
+            <span class="muted">{{ trans_choice('users.count', $users->count()) }}</span>
         </div>
 
         <div class="table-wrap">
             <table class="table">
                 <thead>
                     <tr>
-                        <th>الاسم</th>
-                        <th>البريد الإلكتروني</th>
-                        <th>الصلاحية</th>
+                        <th>{{ __('users.name') }}</th>
+                        <th>{{ __('users.email') }}</th>
+                        <th>{{ __('users.role') }}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -21,9 +21,9 @@
                             <td class="ltr">{{ $user->email }}</td>
                             <td>
                                 @forelse ($user->roles as $role)
-                                    <span class="badge">{{ $role->label }}</span>
+                                    <span class="badge">{{ $role->translatedLabel() }}</span>
                                 @empty
-                                    <span class="badge muted">بدون صلاحية</span>
+                                    <span class="badge muted">{{ __('app.no_role') }}</span>
                                 @endforelse
                             </td>
                         </tr>

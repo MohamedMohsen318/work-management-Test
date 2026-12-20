@@ -27,9 +27,9 @@ class LoginRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'email.required' => 'البريد الإلكتروني مطلوب.',
-            'email.email' => 'اكتب بريدًا إلكترونيًا صحيحًا.',
-            'password.required' => 'كلمة المرور مطلوبة.',
+            'email.required' => __('auth.validation.email_required'),
+            'email.email' => __('auth.validation.email_email'),
+            'password.required' => __('auth.validation.password_required'),
         ];
     }
 
@@ -41,7 +41,7 @@ class LoginRequest extends FormRequest
             RateLimiter::hit($this->throttleKey(), 60);
 
             throw ValidationException::withMessages([
-                'email' => 'البريد الإلكتروني أو كلمة المرور غير صحيحة.',
+                'email' => __('auth.failed'),
             ]);
         }
 
@@ -59,7 +59,7 @@ class LoginRequest extends FormRequest
         $seconds = RateLimiter::availableIn($this->throttleKey());
 
         throw ValidationException::withMessages([
-            'email' => 'محاولات دخول كثيرة. جرّب مرة أخرى بعد '.$seconds.' ثانية.',
+            'email' => __('auth.throttled', ['seconds' => $seconds]),
         ]);
     }
 

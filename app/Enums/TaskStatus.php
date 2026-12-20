@@ -17,9 +17,9 @@ enum TaskStatus: string
     public function label(): string
     {
         return match ($this) {
-            self::Draft => 'مسودة',
-            self::Open => 'مفتوحة',
-            self::Completed => 'مكتملة',
+            self::Draft => __('enums.task_status.draft'),
+            self::Open => __('enums.task_status.open'),
+            self::Completed => __('enums.task_status.completed'),
         };
     }
 }

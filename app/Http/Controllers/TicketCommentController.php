@@ -22,6 +22,6 @@ class TicketCommentController extends Controller
 
         return redirect()
             ->route('tickets.show', ['ticket' => $ticket, 'tab' => 'comments', 'comments_page' => $ticket->commentPages()])
-            ->with('status', 'تم إضافة التعليق.');
+            ->with('status', __('tickets.flash.comment_added'));
     }
 }

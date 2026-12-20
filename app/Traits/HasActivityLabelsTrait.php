@@ -29,7 +29,7 @@ trait HasActivityLabelsTrait
     public function eventLabel(): string
     {
         return match ($this->event) {
-            self::EVENT_CREATED => 'أُنشئت التذكرة',
+            self::EVENT_CREATED => __('tickets.activity.created'),
             default => TicketTransitions::labels()[$this->event] ?? $this->event,
         };
     }

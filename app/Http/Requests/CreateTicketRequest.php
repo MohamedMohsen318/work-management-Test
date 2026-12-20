@@ -40,21 +40,21 @@ class CreateTicketRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'title.required' => 'العنوان مطلوب.',
-            'title.max' => 'العنوان أطول من 255 حرف.',
-            'description.max' => 'الوصف أطول من 5000 حرف.',
-            'title_en.max' => 'العنوان الإنجليزي أطول من 255 حرف.',
-            'description_en.max' => 'الوصف الإنجليزي أطول من 5000 حرف.',
-            'status.required' => 'الحالة مطلوبة.',
-            'status.in' => 'الحالة غير معروفة.',
-            'priority.required' => 'الأولوية مطلوبة.',
-            'priority.in' => 'الأولوية غير معروفة.',
-            'category_id.integer' => 'التصنيف المختار غير صحيح.',
-            'category_id.exists' => 'التصنيف المختار غير موجود.',
-            'assignee_id.integer' => 'المسؤول المختار غير صحيح.',
-            'assignee_id.assignable_user' => 'المسؤول المختار غير موجود.',
-            'assignee_id.prohibited' => 'لا يمكنك تعيين مسؤول لهذه التذكرة.',
-            'due_date.date' => 'تاريخ الاستحقاق غير صحيح.',
+            'title.required' => __('tickets.validation.title_required'),
+            'title.max' => __('tickets.validation.title_max'),
+            'description.max' => __('tickets.validation.description_max'),
+            'title_en.max' => __('tickets.validation.title_en_max'),
+            'description_en.max' => __('tickets.validation.description_en_max'),
+            'status.required' => __('tickets.validation.status_required'),
+            'status.in' => __('tickets.validation.status_in'),
+            'priority.required' => __('tickets.validation.priority_required'),
+            'priority.in' => __('tickets.validation.priority_in'),
+            'category_id.integer' => __('tickets.validation.category_integer'),
+            'category_id.exists' => __('tickets.validation.category_exists'),
+            'assignee_id.integer' => __('tickets.validation.assignee_integer'),
+            'assignee_id.assignable_user' => __('tickets.validation.assignee_missing'),
+            'assignee_id.prohibited' => __('tickets.validation.assignee_prohibited'),
+            'due_date.date' => __('tickets.validation.due_date'),
         ];
     }
 }

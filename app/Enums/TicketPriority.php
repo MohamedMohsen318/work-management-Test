@@ -19,10 +19,10 @@ enum TicketPriority: string
     public function label(): string
     {
         return match ($this) {
-            self::Low => 'منخفضة',
-            self::Medium => 'متوسطة',
-            self::High => 'عالية',
-            self::Urgent => 'عاجلة',
+            self::Low => __('enums.ticket_priority.low'),
+            self::Medium => __('enums.ticket_priority.medium'),
+            self::High => __('enums.ticket_priority.high'),
+            self::Urgent => __('enums.ticket_priority.urgent'),
         };
     }
 }

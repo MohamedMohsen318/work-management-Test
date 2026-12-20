@@ -40,36 +40,36 @@
         ->get();
 @endphp
 
-<x-layouts.app title="لوحة التحكم" :breadcrumbs="[['label' => 'نظرة عامة']]">
+<x-layouts.app :title="__('dashboard.title')" :breadcrumbs="[['label' => __('dashboard.overview')]]">
     @can('viewAny', App\Models\User::class)
         <section class="stats">
-            <x-stat-card label="المستخدمون" :value="$counts['users']" hint="كل الحسابات في النظام" />
-            <x-stat-card label="الأدوار" :value="$counts['roles']" hint="الصلاحيات المعرّفة" />
-            <x-stat-card label="مديرو النظام" :value="$counts['admins']" hint="حسابات كاملة الصلاحية" />
+            <x-stat-card :label="__('dashboard.users')" :value="$counts['users']" :hint="__('dashboard.users_hint')" />
+            <x-stat-card :label="__('dashboard.roles')" :value="$counts['roles']" :hint="__('dashboard.roles_hint')" />
+            <x-stat-card :label="__('dashboard.admins')" :value="$counts['admins']" :hint="__('dashboard.admins_hint')" />
         </section>
     @endcan
 
     @cannot('viewAny', App\Models\User::class)
         @if ($ticketTotal === 0)
             <section class="panel">
-                <h2>أهلًا {{ auth()->user()->name }}</h2>
-                <p class="muted">مساحة عملك ستظهر هنا أول ما تبدأ التذاكر والمهام.</p>
+                <h2>{{ __('dashboard.welcome', ['name' => auth()->user()->name]) }}</h2>
+                <p class="muted">{{ __('dashboard.workspace') }}</p>
             </section>
         @endif
     @endcannot
 
     <section class="panel">
         <div class="panel-head">
-            <h2>التذاكر</h2>
+            <h2>{{ __('dashboard.tickets') }}</h2>
             <div class="panel-actions">
-                <a href="{{ route('tickets.index') }}" class="link">كل التذاكر</a>
+                <a href="{{ route('tickets.index') }}" class="link">{{ __('dashboard.all_tickets') }}</a>
             </div>
         </div>
 
         @if ($ticketTotal === 0)
             <x-empty-state
-                title="لا توجد تذاكر بعد"
-                description="أول ما تُضاف تذاكر، ستجد هنا آخر ما تحرّك عليها. النظام ما زال في بدايته."
+                :title="__('dashboard.empty_title')"
+                :description="__('dashboard.empty_description')"
             />
         @else
             <section class="stats">
@@ -82,10 +82,10 @@
                 <table class="table">
                     <thead>
                         <tr>
-                            <th>الرقم</th>
-                            <th>العنوان</th>
-                            <th>الحالة</th>
-                            <th>المسؤول</th>
+                            <th>{{ __('dashboard.number') }}</th>
+                            <th>{{ __('dashboard.title_column') }}</th>
+                            <th>{{ __('dashboard.status') }}</th>
+                            <th>{{ __('dashboard.assignee') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -94,7 +94,7 @@
                                 <td class="ltr"><a href="{{ route('tickets.show', $ticket) }}" class="ticket-link">#{{ $ticket->number }}</a></td>
                                 <td>{{ $ticket->title }}</td>
                                 <td><span class="badge {{ $ticket->status }}">{{ TicketStatus::labelFor($ticket->status) }}</span></td>
-                                <td>{{ $ticket->assignee?->name ?? 'بدون مسؤول' }}</td>
+                                <td>{{ $ticket->assignee?->name ?? __('app.no_assignee') }}</td>
                             </tr>
                         @endforeach
                     </tbody>

@@ -44,14 +44,14 @@ class StoreTaskRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'title.required' => 'عنوان المهمة مطلوب.',
-            'title.max' => 'عنوان المهمة أطول من 255 حرف.',
-            'status.required' => 'حالة المهمة مطلوبة.',
-            'status.in' => 'حالة المهمة غير معروفة.',
-            'assignee_id.integer' => 'المسؤول المختار غير صحيح.',
-            'assignee_id.assignable_user' => 'المسؤول المختار غير موجود.',
-            'assignee_id.prohibited' => 'لا يمكنك تعيين مسؤول لهذه المهمة.',
-            'due_date.date' => 'تاريخ استحقاق المهمة غير صحيح.',
+            'title.required' => __('tickets.validation.task_title_required'),
+            'title.max' => __('tickets.validation.task_title_max'),
+            'status.required' => __('tickets.validation.task_status_required'),
+            'status.in' => __('tickets.validation.task_status_in'),
+            'assignee_id.integer' => __('tickets.validation.assignee_integer'),
+            'assignee_id.assignable_user' => __('tickets.validation.assignee_missing'),
+            'assignee_id.prohibited' => __('tickets.validation.task_assignee_prohibited'),
+            'due_date.date' => __('tickets.validation.task_due_date'),
         ];
     }
 }
