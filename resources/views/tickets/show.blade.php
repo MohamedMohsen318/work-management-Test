@@ -1,5 +1,7 @@
+@use('App\Enums\TaskStatus')
 @use('App\Enums\TicketStatus')
 @use('App\Enums\TicketPriority')
+@use('App\Support\TaskStates')
 
 <x-layouts.app :title="'تذكرة #'.$ticket->number" :breadcrumbs="[['label' => 'التذاكر', 'url' => route('tickets.index')], ['label' => 'تذكرة #'.$ticket->number]]">
     <section class="panel">
@@ -139,6 +141,115 @@
                     </nav>
                 @endif
             @endif
+        @elseif ($current === 'tasks')
+            @if ($tasks->isEmpty())
+                <x-empty-state :title="$tabs['tasks']['title']" :description="$tabs['tasks']['description']" />
+            @else
+                <div class="task-progress">
+                    <div class="task-progress-head">
+                        <span>الإنجاز</span>
+                        <span class="ltr">{{ $progress['percent'] }}%</span>
+                    </div>
+
+                    <progress max="100" value="{{ $progress['percent'] }}">{{ $progress['percent'] }}%</progress>
+
+                    <p class="muted">
+                        مكتملة {{ $progress['done'] }} من {{ $progress['total'] }}
+                        @if ($tasks->where('status', TaskStatus::Draft->value)->count() > 0)
+                            · المسودات لا تُحتسب في النسبة
+                        @endif
+                    </p>
+                </div>
+
+                <div class="table-wrap">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th scope="col">المهمة</th>
+                                <th scope="col">المسؤول</th>
+                                <th scope="col">الاستحقاق</th>
+                                <th scope="col">الحالة</th>
+                                <th scope="col">إجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($tasks as $task)
+                                <tr>
+                                    <td>{{ $task->title }}</td>
+                                    <td>{{ $task->assignee?->name ?? 'بدون مسؤول' }}</td>
+                                    <td>
+                                        <span class="ltr">{{ $task->due_date?->format('Y-m-d') ?? '-' }}</span>
+                                        @if ($task->isOverdue())
+                                            <span class="badge overdue">متأخرة</span>
+                                        @endif
+                                    </td>
+                                    <td><span class="badge {{ $task->status }}">{{ TaskStatus::labelFor($task->status) }}</span></td>
+                                    <td class="task-actions">
+                                        @foreach (TaskStates::from($task->status) as $to => $label)
+                                            <form method="POST" action="{{ route('tickets.tasks.status.update', ['ticket' => $ticket, 'task' => $task]) }}">
+                                                @csrf
+                                                <input type="hidden" name="status" value="{{ $to }}">
+                                                <button type="submit" class="link">{{ $label }}</button>
+                                            </form>
+                                        @endforeach
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            @endif
+
+            <form method="POST" action="{{ route('tickets.tasks.store', $ticket) }}" class="form" data-once data-saving-label="جارٍ الحفظ…">
+                @csrf
+
+                <div class="field field-wide">
+                    <label for="task-title">مهمة جديدة</label>
+                    <input id="task-title" type="text" name="title" value="{{ old('title') }}" maxlength="255" required>
+                    @error('title')
+                        <span class="field-error">{{ $message }}</span>
+                    @enderror
+                </div>
+
+                <div class="field">
+                    <label for="task-status">الحالة</label>
+                    <select id="task-status" name="status">
+                        @foreach ($taskStatuses as $value => $label)
+                            <option value="{{ $value }}" @selected(old('status', TaskStatus::Open->value) === $value)>{{ $label }}</option>
+                        @endforeach
+                    </select>
+                    @error('status')
+                        <span class="field-error">{{ $message }}</span>
+                    @enderror
+                </div>
+
+                @if ($taskAssignees->isNotEmpty())
+                    <div class="field">
+                        <label for="task-assignee">المسؤول</label>
+                        <select id="task-assignee" name="assignee_id">
+                            <option value="">بدون مسؤول</option>
+                            @foreach ($taskAssignees as $assignee)
+                                <option value="{{ $assignee->id }}" @selected((string) old('assignee_id') === (string) $assignee->id)>{{ $assignee->name }}</option>
+                            @endforeach
+                        </select>
+                        @error('assignee_id')
+                            <span class="field-error">{{ $message }}</span>
+                        @enderror
+                    </div>
+                @endif
+
+                <div class="field">
+                    <label for="task-due-date">الاستحقاق</label>
+                    <input id="task-due-date" type="date" name="due_date" value="{{ old('due_date') }}">
+                    @error('due_date')
+                        <span class="field-error">{{ $message }}</span>
+                    @enderror
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit">إضافة المهمة</button>
+                </div>
+            </form>
         @elseif ($current === 'attachments')
             @if ($ticket->media->isEmpty())
                 <x-empty-state :title="$tabs['attachments']['title']" :description="$tabs['attachments']['description']" />
