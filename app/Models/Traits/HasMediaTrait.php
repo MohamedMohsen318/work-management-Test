@@ -13,6 +13,9 @@ use Throwable;
 
 trait HasMediaTrait
 {
+    /**
+     * @return MorphMany<Media, $this>
+     */
     public function media(): MorphMany
     {
         return $this->morphMany(Media::class, 'model');

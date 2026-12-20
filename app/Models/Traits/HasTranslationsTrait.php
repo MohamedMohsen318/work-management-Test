@@ -7,6 +7,9 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 trait HasTranslationsTrait
 {
+    /**
+     * @return MorphMany<ModelTranslation, $this>
+     */
     public function translations(): MorphMany
     {
         return $this->morphMany(ModelTranslation::class, 'model');

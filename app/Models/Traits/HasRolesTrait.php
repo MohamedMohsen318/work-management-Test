@@ -9,6 +9,9 @@ trait HasRolesTrait
 {
     private ?array $cachedRoleNames = null;
 
+    /**
+     * @return BelongsToMany<Role, $this>
+     */
     public function roles(): BelongsToMany
     {
         return $this->belongsToMany(Role::class)->withTimestamps();
