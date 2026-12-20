@@ -9,22 +9,19 @@ trait HasLabelsTrait
         return self::tryFrom($value)?->label() ?? $value;
     }
 
-    /**
-     * @return list<string>
-     */
     public static function values(): array
     {
-        return array_map(static fn (self $case): string => $case->value, self::cases());
+        return array_column(self::cases(), 'value');
     }
 
-    /**
-     * @return array<string, string>
-     */
     public static function labels(): array
     {
-        return array_combine(
-            self::values(),
-            array_map(static fn (self $case): string => $case->label(), self::cases()),
-        );
+        $labels = [];
+
+        foreach (self::cases() as $case) {
+            $labels[$case->value] = $case->label();
+        }
+
+        return $labels;
     }
 }
