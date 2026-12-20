@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\Models\Traits\HasTranslationContentTrait;
+use App\Traits\HasTranslationContentTrait;
 use Illuminate\Database\Eloquent\Model;
 
 class ModelTranslation extends Model

@@ -2,6 +2,8 @@
 
 namespace App\Enums;
 
+use App\Traits\HasLabelsTrait;
+
 enum TicketStatus: string
 {
     use HasLabelsTrait;

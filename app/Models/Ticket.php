@@ -2,11 +2,11 @@
 
 namespace App\Models;
 
-use App\Models\Relations\HasTicketRelationsTrait;
-use App\Models\Traits\HasActivitiesTrait;
-use App\Models\Traits\HasMediaTrait;
-use App\Models\Traits\HasTicketScopesTrait;
-use App\Models\Traits\HasTranslationsTrait;
+use App\Traits\HasActivitiesTrait;
+use App\Traits\HasMediaTrait;
+use App\Traits\HasTicketRelationsTrait;
+use App\Traits\HasTicketScopesTrait;
+use App\Traits\HasTranslationsTrait;
 use Illuminate\Database\Eloquent\Model;
 
 class Ticket extends Model

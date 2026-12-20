@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use App\Models\Relations\HasActivityRelationsTrait;
-use App\Models\Traits\HasActivityLabelsTrait;
+use App\Traits\HasActivityLabelsTrait;
+use App\Traits\HasActivityRelationsTrait;
 use Illuminate\Database\Eloquent\Model;
 
 class Activity extends Model

@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\Models\Traits\HasTranslationsTrait;
+use App\Traits\HasTranslationsTrait;
 use Illuminate\Database\Eloquent\Model;
 
 class Category extends Model

@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\Models\Traits\AdvancesTicketNumbersTrait;
+use App\Traits\AdvancesTicketNumbersTrait;
 use Illuminate\Database\Eloquent\Model;
 
 class TicketCounter extends Model

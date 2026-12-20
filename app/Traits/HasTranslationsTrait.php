@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models\Traits;
+namespace App\Traits;
 
 use App\Models\ModelTranslation;
 use Illuminate\Database\Eloquent\Relations\MorphMany;

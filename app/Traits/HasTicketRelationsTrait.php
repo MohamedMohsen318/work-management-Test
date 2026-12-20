@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models\Relations;
+namespace App\Traits;
 
 use App\Models\Category;
 use App\Models\User;
