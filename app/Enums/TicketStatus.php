@@ -19,10 +19,10 @@ enum TicketStatus: string
     public function label(): string
     {
         return match ($this) {
-            self::Open => 'مفتوحة',
-            self::InProgress => 'قيد التنفيذ',
-            self::Resolved => 'تم الحل',
-            self::Closed => 'مغلقة',
+            self::Open => __('enums.ticket_status.open'),
+            self::InProgress => __('enums.ticket_status.in_progress'),
+            self::Resolved => __('enums.ticket_status.resolved'),
+            self::Closed => __('enums.ticket_status.closed'),
         };
     }
 }

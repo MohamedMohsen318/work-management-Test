@@ -11,7 +11,7 @@ class AssignableUser implements ValidationRule
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         if (! User::query()->assignable()->whereKey($value)->exists()) {
-            $fail('The selected assignee is not valid.');
+            $fail(__('tickets.validation.assignee_missing'));
         }
     }
 }

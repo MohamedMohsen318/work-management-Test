@@ -147,6 +147,33 @@ body {
     font-size: 13px;
 }
 
+.language-switch {
+    display: inline-flex;
+    gap: 2px;
+    padding: 2px;
+    background: var(--canvas);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+}
+
+.language-option {
+    padding: 2px 10px;
+    background: none;
+    border: 0;
+    border-radius: 999px;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 1.6;
+    cursor: pointer;
+}
+
+.language-option.active {
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 600;
+}
+
 .breadcrumb {
     display: flex;
     align-items: center;

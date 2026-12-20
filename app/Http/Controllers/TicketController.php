@@ -77,24 +77,24 @@ class TicketController extends Controller
 
         $tabs = [
             'activity' => [
-                'label' => 'النشاط',
-                'title' => 'لا يوجد نشاط بعد',
-                'description' => 'ستظهر هنا التذكرة عند إنشائها وكل تغيير على حالتها، مع من غيّره ومتى، والسبب إن ذُكر.',
+                'label' => __('tickets.tabs.activity.label'),
+                'title' => __('tickets.tabs.activity.title'),
+                'description' => __('tickets.tabs.activity.description'),
             ],
             'tasks' => [
-                'label' => 'المهام',
-                'title' => 'لا توجد مهام بعد',
-                'description' => 'ستظهر هنا المهام المرتبطة بهذه التذكرة، ولكل مهمة مسؤول وموعد استحقاق وحالة.',
+                'label' => __('tickets.tabs.tasks.label'),
+                'title' => __('tickets.tabs.tasks.title'),
+                'description' => __('tickets.tabs.tasks.description'),
             ],
             'attachments' => [
-                'label' => 'المرفقات',
-                'title' => 'لا توجد مرفقات بعد',
-                'description' => 'ستظهر هنا الملفات والصور المرفقة بهذه التذكرة، مع حجم كل ملف ومن رفعه.',
+                'label' => __('tickets.tabs.attachments.label'),
+                'title' => __('tickets.tabs.attachments.title'),
+                'description' => __('tickets.tabs.attachments.description'),
             ],
             'comments' => [
-                'label' => 'التعليقات',
-                'title' => 'لا توجد تعليقات بعد',
-                'description' => 'ستظهر هنا تعليقات الفريق على هذه التذكرة، مع كاتب كل تعليق ومتى كُتب.',
+                'label' => __('tickets.tabs.comments.label'),
+                'title' => __('tickets.tabs.comments.title'),
+                'description' => __('tickets.tabs.comments.description'),
             ],
         ];
 
@@ -172,7 +172,7 @@ class TicketController extends Controller
 
         return redirect()
             ->route('tickets.show', $ticket)
-            ->with('status', 'تم إنشاء التذكرة رقم #'.$ticket->number);
+            ->with('status', __('tickets.flash.created', ['number' => $ticket->number]));
     }
 
     private function availableMoves(Ticket $ticket): array

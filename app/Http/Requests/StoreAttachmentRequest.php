@@ -31,10 +31,10 @@ class StoreAttachmentRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'file.required' => 'اختر ملفًا لرفعه.',
-            'file.file' => 'الملف المرفوع غير صالح.',
-            'file.max' => 'حجم الملف أكبر من 5 ميجابايت.',
-            'file.mimes' => 'نوع الملف غير مسموح.',
+            'file.required' => __('tickets.validation.file_required'),
+            'file.file' => __('tickets.validation.file_invalid'),
+            'file.max' => __('tickets.validation.file_max'),
+            'file.mimes' => __('tickets.validation.file_mimes'),
         ];
     }
 }

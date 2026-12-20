@@ -9,9 +9,9 @@ class TaskStates
     public static function from(string $status): array
     {
         return match ($status) {
-            TaskStatus::Draft->value => [TaskStatus::Open->value => 'بدء'],
-            TaskStatus::Open->value => [TaskStatus::Completed->value => 'إكمال'],
-            TaskStatus::Completed->value => [TaskStatus::Open->value => 'إعادة إلى مفتوحة'],
+            TaskStatus::Draft->value => [TaskStatus::Open->value => __('enums.task_move.start')],
+            TaskStatus::Open->value => [TaskStatus::Completed->value => __('enums.task_move.complete')],
+            TaskStatus::Completed->value => [TaskStatus::Open->value => __('enums.task_move.reopen')],
             default => [],
         };
     }

@@ -60,13 +60,13 @@ class UpdateTicketStatusRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'status.required' => 'الحالة الجديدة مطلوبة.',
-            'status.in' => 'الحالة الجديدة غير معروفة.',
-            'expected_status.required' => 'أعد تحميل الصفحة ثم حاول مرة أخرى.',
-            'expected_status.in' => 'أعد تحميل الصفحة ثم حاول مرة أخرى.',
-            'reason.required' => 'السبب مطلوب لهذا التغيير.',
-            'reason.min' => 'السبب أقصر من 10 أحرف.',
-            'reason.max' => 'السبب أطول من 500 حرف.',
+            'status.required' => __('tickets.validation.move_status_required'),
+            'status.in' => __('tickets.validation.move_status_in'),
+            'expected_status.required' => __('tickets.validation.move_expected_required'),
+            'expected_status.in' => __('tickets.validation.move_expected_required'),
+            'reason.required' => __('tickets.validation.move_reason_required'),
+            'reason.min' => __('tickets.validation.move_reason_min'),
+            'reason.max' => __('tickets.validation.move_reason_max'),
         ];
     }
 }

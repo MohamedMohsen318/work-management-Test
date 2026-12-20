@@ -31,8 +31,8 @@ class StoreCommentRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'body.required' => 'اكتب نص التعليق أولًا.',
-            'body.max' => 'التعليق أطول من 2000 حرف.',
+            'body.required' => __('tickets.validation.comment_body_required'),
+            'body.max' => __('tickets.validation.comment_body_max'),
         ];
     }
 }

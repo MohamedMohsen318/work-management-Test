@@ -54,12 +54,12 @@ class TicketTransitions
     public static function labels(): array
     {
         return [
-            'start' => 'بدء العمل',
-            'resolve' => 'تم الحل',
-            'return_to_open' => 'إعادة إلى مفتوحة',
-            'reject' => 'رفض الحل',
-            'close' => 'إغلاق',
-            'reopen' => 'إعادة الفتح',
+            'start' => __('enums.ticket_move.start'),
+            'resolve' => __('enums.ticket_move.resolve'),
+            'return_to_open' => __('enums.ticket_move.return_to_open'),
+            'reject' => __('enums.ticket_move.reject'),
+            'close' => __('enums.ticket_move.close'),
+            'reopen' => __('enums.ticket_move.reopen'),
         ];
     }
 }

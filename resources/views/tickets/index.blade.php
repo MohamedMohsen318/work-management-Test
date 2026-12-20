@@ -1,18 +1,18 @@
 @use('App\Enums\TicketStatus')
 @use('App\Enums\TicketPriority')
 
-<x-layouts.app title="التذاكر" :breadcrumbs="[['label' => 'التذاكر']]">
+<x-layouts.app :title="__('tickets.index.title')" :breadcrumbs="[['label' => __('tickets.index.title')]]">
     <section class="panel">
         <form method="GET" action="{{ route('tickets.index') }}" class="filters">
             <div class="filter">
-                <label for="search">بحث</label>
-                <input id="search" type="search" name="search" value="{{ $filters['search'] }}" placeholder="رقم التذكرة أو العنوان">
+                <label for="search">{{ __('tickets.index.search') }}</label>
+                <input id="search" type="search" name="search" value="{{ $filters['search'] }}" placeholder="{{ __('tickets.index.search_placeholder') }}">
             </div>
 
             <div class="filter">
-                <label for="status">الحالة</label>
+                <label for="status">{{ __('tickets.index.status') }}</label>
                 <select id="status" name="status">
-                    <option value="">الكل</option>
+                    <option value="">{{ __('app.all') }}</option>
                     @foreach ($statuses as $value => $label)
                         <option value="{{ $value }}" @selected($filters['status'] === $value)>{{ $label }}</option>
                     @endforeach
@@ -20,9 +20,9 @@
             </div>
 
             <div class="filter">
-                <label for="priority">الأولوية</label>
+                <label for="priority">{{ __('tickets.index.priority') }}</label>
                 <select id="priority" name="priority">
-                    <option value="">الكل</option>
+                    <option value="">{{ __('app.all') }}</option>
                     @foreach ($priorities as $value => $label)
                         <option value="{{ $value }}" @selected($filters['priority'] === $value)>{{ $label }}</option>
                     @endforeach
@@ -31,9 +31,9 @@
 
             @if (count($assignees) > 0)
                 <div class="filter">
-                    <label for="assignee">المسؤول</label>
+                    <label for="assignee">{{ __('tickets.index.assignee') }}</label>
                     <select id="assignee" name="assignee">
-                        <option value="">الكل</option>
+                        <option value="">{{ __('app.all') }}</option>
                         @foreach ($assignees as $assignee)
                             <option value="{{ $assignee->id }}" @selected($filters['assignee'] === (string) $assignee->id)>{{ $assignee->name }}</option>
                         @endforeach
@@ -42,18 +42,18 @@
             @endif
 
             <div class="filter-actions">
-                <button type="submit">تصفية</button>
-                <a href="{{ route('tickets.index') }}" class="link">إعادة الضبط</a>
+                <button type="submit">{{ __('tickets.index.filter') }}</button>
+                <a href="{{ route('tickets.index') }}" class="link">{{ __('tickets.index.reset') }}</a>
             </div>
         </form>
     </section>
 
     <section class="panel">
         <div class="panel-head">
-            <h2>كل التذاكر</h2>
+            <h2>{{ __('tickets.index.heading') }}</h2>
             <div class="panel-actions">
-                <span class="muted">{{ $tickets->total() }} تذكرة</span>
-                <a class="button" href="{{ route('tickets.create') }}">تذكرة جديدة</a>
+                <span class="muted">{{ trans_choice('tickets.index.count', $tickets->total()) }}</span>
+                <a class="button" href="{{ route('tickets.create') }}">{{ __('tickets.index.create') }}</a>
             </div>
         </div>
 
@@ -61,12 +61,12 @@
             <table class="table">
                 <thead>
                     <tr>
-                        <th scope="col">الرقم</th>
-                        <th scope="col">العنوان</th>
-                        <th scope="col">الحالة</th>
-                        <th scope="col">الأولوية</th>
-                        <th scope="col">المسؤول</th>
-                        <th scope="col">الاستحقاق</th>
+                        <th scope="col">{{ __('tickets.index.number') }}</th>
+                        <th scope="col">{{ __('tickets.index.title_column') }}</th>
+                        <th scope="col">{{ __('tickets.index.status') }}</th>
+                        <th scope="col">{{ __('tickets.index.priority') }}</th>
+                        <th scope="col">{{ __('tickets.index.assignee') }}</th>
+                        <th scope="col">{{ __('tickets.index.due') }}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -76,13 +76,13 @@
                             <td>{{ $ticket->title }}</td>
                             <td><span class="badge {{ $ticket->status }}">{{ TicketStatus::labelFor($ticket->status) }}</span></td>
                             <td><span class="badge {{ $ticket->priority }}">{{ TicketPriority::labelFor($ticket->priority) }}</span></td>
-                            <td>{{ $ticket->assignee?->name ?? 'بدون مسؤول' }}</td>
+                            <td>{{ $ticket->assignee?->name ?? __('app.no_assignee') }}</td>
                             <td class="ltr">{{ $ticket->due_date?->format('Y-m-d') ?? '-' }}</td>
                         </tr>
                     @empty
                         <tr>
                             <td colspan="6">
-                                <x-empty-state title="لا توجد تذاكر مطابقة" description="جرّب تغيير التصفية أو إعادة الضبط." />
+                                <x-empty-state :title="__('tickets.index.empty_title')" :description="__('tickets.index.empty_description')" />
                             </td>
                         </tr>
                     @endforelse
@@ -91,19 +91,19 @@
         </div>
 
         @if ($tickets->hasPages())
-            <nav class="pager" aria-label="ترقيم الصفحات">
+            <nav class="pager" aria-label="{{ __('app.pager.label') }}">
                 @if ($tickets->onFirstPage())
-                    <span class="pager-item disabled">السابق</span>
+                    <span class="pager-item disabled">{{ __('app.pager.previous') }}</span>
                 @else
-                    <a class="pager-item" href="{{ $tickets->previousPageUrl() }}" rel="prev">السابق</a>
+                    <a class="pager-item" href="{{ $tickets->previousPageUrl() }}" rel="prev">{{ __('app.pager.previous') }}</a>
                 @endif
 
-                <span class="pager-info">صفحة {{ $tickets->currentPage() }} من {{ $tickets->lastPage() }}</span>
+                <span class="pager-info">{{ __('app.pager.page', ['current' => $tickets->currentPage(), 'last' => $tickets->lastPage()]) }}</span>
 
                 @if ($tickets->hasMorePages())
-                    <a class="pager-item" href="{{ $tickets->nextPageUrl() }}" rel="next">التالي</a>
+                    <a class="pager-item" href="{{ $tickets->nextPageUrl() }}" rel="next">{{ __('app.pager.next') }}</a>
                 @else
-                    <span class="pager-item disabled">التالي</span>
+                    <span class="pager-item disabled">{{ __('app.pager.next') }}</span>
                 @endif
             </nav>
         @endif

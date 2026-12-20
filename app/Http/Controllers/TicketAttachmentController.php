@@ -36,7 +36,7 @@ class TicketAttachmentController extends Controller
 
         return redirect()
             ->route('tickets.show', ['ticket' => $ticket, 'tab' => 'attachments'])
-            ->with('status', 'تم رفع الملف.');
+            ->with('status', __('tickets.flash.attachment_uploaded'));
     }
 
     public function destroy(Request $request, Ticket $ticket, Media $media, AttachmentService $service): RedirectResponse
@@ -54,7 +54,7 @@ class TicketAttachmentController extends Controller
 
         return redirect()
             ->route('tickets.show', ['ticket' => $ticket, 'tab' => 'attachments'])
-            ->with('status', 'تم حذف الملف.');
+            ->with('status', __('tickets.flash.attachment_deleted'));
     }
 
     public function download(Request $request, Ticket $ticket, Media $media): StreamedResponse
