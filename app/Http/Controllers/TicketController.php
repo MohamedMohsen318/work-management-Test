@@ -106,7 +106,7 @@ class TicketController extends Controller
             : null;
 
         $comments = $current === 'comments'
-            ? $ticket->comments()->orderBy('id')->paginate(15, ['*'], 'comments_page')->withQueryString()
+            ? $ticket->comments()->orderBy('id')->paginate(Ticket::COMMENTS_PER_PAGE, ['*'], 'comments_page')->withQueryString()
             : null;
 
         return view('tickets.show', [

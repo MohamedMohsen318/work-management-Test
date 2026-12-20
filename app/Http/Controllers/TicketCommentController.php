@@ -21,7 +21,7 @@ class TicketCommentController extends Controller
         $service->write($ticket, $user, (string) $request->validated('body'));
 
         return redirect()
-            ->route('tickets.show', ['ticket' => $ticket, 'tab' => 'comments'])
+            ->route('tickets.show', ['ticket' => $ticket, 'tab' => 'comments', 'comments_page' => $ticket->commentPages()])
             ->with('status', 'تم إضافة التعليق.');
     }
 }

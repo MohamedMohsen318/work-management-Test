@@ -63,7 +63,7 @@ class CommentTest extends TestCase
     {
         $this->actingAs($this->member)
             ->post('/tickets/'.$this->ticket->id.'/comments', ['body' => 'أعدت المحاولة على النسخة الجديدة.'])
-            ->assertRedirect(route('tickets.show', ['ticket' => $this->ticket, 'tab' => 'comments']));
+            ->assertRedirect(route('tickets.show', ['ticket' => $this->ticket, 'tab' => 'comments', 'comments_page' => 1]));
 
         $this->assertDatabaseCount('comments', 1);
         $this->assertDatabaseHas('comments', [
@@ -79,7 +79,7 @@ class CommentTest extends TestCase
     {
         $this->actingAs($this->admin)
             ->post('/tickets/'.$this->ticket->id.'/comments', ['body' => 'نتابعها غدًا.'])
-            ->assertRedirect(route('tickets.show', ['ticket' => $this->ticket, 'tab' => 'comments']));
+            ->assertRedirect(route('tickets.show', ['ticket' => $this->ticket, 'tab' => 'comments', 'comments_page' => 1]));
 
         $this->assertDatabaseHas('comments', [
             'subject_id' => $this->ticket->id,
@@ -147,6 +147,23 @@ class CommentTest extends TestCase
             ->assertOk()
             ->assertSee('لا يوجد نشاط بعد')
             ->assertDontSee('تعليق لا يخص النشاط');
+    }
+
+    public function test_a_new_comment_opens_the_page_that_shows_it(): void
+    {
+        for ($index = 1; $index <= 15; $index++) {
+            $this->sendComment('تعليق رقم '.$index);
+        }
+
+        $this->actingAs($this->member)
+            ->post('/tickets/'.$this->ticket->id.'/comments', ['body' => 'التعليق السادس عشر'])
+            ->assertRedirect(route('tickets.show', ['ticket' => $this->ticket, 'tab' => 'comments', 'comments_page' => 2]));
+
+        $this->actingAs($this->member)
+            ->get('/tickets/'.$this->ticket->id.'?tab=comments&comments_page=2')
+            ->assertOk()
+            ->assertSee('التعليق السادس عشر')
+            ->assertDontSee('تعليق رقم 1');
     }
 
     public function test_a_comment_cannot_be_changed_or_removed(): void
