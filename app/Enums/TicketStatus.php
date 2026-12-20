@@ -4,6 +4,8 @@ namespace App\Enums;
 
 enum TicketStatus: string
 {
+    use HasLabelsTrait;
+
     case Open = 'open';
 
     case InProgress = 'in_progress';
@@ -20,26 +22,5 @@ enum TicketStatus: string
             self::Resolved => 'تم الحل',
             self::Closed => 'مغلقة',
         };
-    }
-
-    public static function labelFor(string $value): string
-    {
-        return self::tryFrom($value)?->label() ?? $value;
-    }
-
-    public static function values(): array
-    {
-        return array_map(fn (self $status): string => $status->value, self::cases());
-    }
-
-    public static function labels(): array
-    {
-        $labels = [];
-
-        foreach (self::cases() as $status) {
-            $labels[$status->value] = $status->label();
-        }
-
-        return $labels;
     }
 }
