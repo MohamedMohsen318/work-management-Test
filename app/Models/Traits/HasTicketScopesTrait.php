@@ -2,7 +2,6 @@
 
 namespace App\Models\Traits;
 
-use App\Models\Ticket;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 
