@@ -48,12 +48,7 @@ class DashboardTest extends TestCase
         $response = $this->actingAs($admin)->get('/home');
 
         $response->assertOk();
-        $response->assertViewHas('counts', [
-            'users' => 2,
-            'roles' => 3,
-            'admins' => 1,
-        ]);
-        $response->assertSee('مديرو النظام');
+        $response->assertSeeInOrder(['المستخدمون', '2', 'الأدوار', '3', 'مديرو النظام', '1']);
     }
 
     public function test_the_dashboard_shows_the_empty_state(): void
@@ -153,10 +148,7 @@ class DashboardTest extends TestCase
 
         $response = $this->actingAs($admin)->get('/home');
 
-        $response->assertViewHas('ticketTotal', 3);
-        $response->assertViewHas('statusCounts', fn (array $counts): bool => $counts[TicketStatus::Open->value]['count'] === 2
-            && $counts[TicketStatus::Resolved->value]['count'] === 1
-            && $counts[TicketStatus::Closed->value]['count'] === 0);
+        $response->assertSeeInOrder(['مفتوحة', '2', 'قيد التنفيذ', '0', 'تم الحل', '1', 'مغلقة', '0']);
     }
 
     public function test_a_member_sees_only_their_own_tickets(): void
@@ -171,7 +163,7 @@ class DashboardTest extends TestCase
 
         $response->assertSee('تذكرة العضو');
         $response->assertDontSee('تذكرة زميل');
-        $response->assertViewHas('ticketTotal', 1);
+        $response->assertSeeInOrder(['مفتوحة', '1']);
     }
 
     public function test_a_member_with_tickets_is_not_told_their_workspace_is_empty(): void
